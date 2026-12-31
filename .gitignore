@@ -1,0 +1,29 @@
+# Secretos y firma
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+
+# Editores y sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Ajustes locales de Claude
+.claude/settings.local.json
+CLAUDE.local.md
