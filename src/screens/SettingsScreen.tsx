@@ -1,13 +1,14 @@
-import { ArrowLeft, Download, FlaskConical, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, Download, FlaskConical, Trash2, Upload, UserPlus } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { go, href } from '../app/router';
 import { useTrip } from '../app/trip';
 import { setDemo } from '../data/demo';
-import { eraseAll, getData, LIMITS, parseData, replaceData, updateProfile, type AppData } from '../data/store';
+import { eraseAll, getData, LIMITS, parseData, replaceData, updateProfile, useData, type AppData } from '../data/store';
 import { isDateKey } from '../domain/dates';
 import { plural } from '../domain/format';
 import { estimateStride } from '../domain/journey';
 import { CloakPicker } from '../ui/CloakPicker';
+import { CompanySheet } from '../ui/Company';
 import { NumberField } from '../ui/NumberField';
 import { Sheet } from '../ui/Sheet';
 import { Walker } from '../ui/Walker';
@@ -17,6 +18,8 @@ export function SettingsScreen() {
   const [message, setMessage] = useState('');
   const [incoming, setIncoming] = useState<AppData | null>(null);
   const [erasing, setErasing] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  const { companions } = useData();
   const fileRef = useRef<HTMLInputElement>(null);
   const estimate = estimateStride(profile.heightCm);
   const [name, setName] = useState(profile.name);
@@ -101,8 +104,17 @@ export function SettingsScreen() {
       </section>
 
       <section className="block">
+        <h2>Compañía</h2>
+        <p>{companions.length ? `Tienes a ${plural(companions.length, 'persona', 'personas')} en tu mapa.` : 'Comparte tu posición con quien quieras y añade la suya a tu mapa.'}</p>
+        <button type="button" className="button" onClick={() => setInviting(true)}>
+          <UserPlus aria-hidden="true" />
+          {companions.length ? 'Ver e invitar' : 'Invitar o añadir'}
+        </button>
+      </section>
+
+      <section className="block">
         <h2>Modo de prueba</h2>
-        <p>Recorre las 15 etapas a cualquier hora y con cualquier tiempo. Tus pasos no cambian.</p>
+        <p>Recorre las 15 etapas a cualquier hora y con cualquier tiempo, o salta de suceso en suceso. Tus pasos no cambian.</p>
         <button
           type="button"
           className="button"
@@ -135,7 +147,7 @@ export function SettingsScreen() {
 
       <section className="block">
         <h2>Empezar de cero</h2>
-        <p>Borra tu caminante, tus pasos y tus notas de este dispositivo.</p>
+        <p>Borra tu caminante, tus pasos, tus notas y tu compañía de este dispositivo.</p>
         <button type="button" className="button danger" onClick={() => setErasing(true)}>
           <Trash2 aria-hidden="true" />
           Borrar todo
@@ -143,8 +155,11 @@ export function SettingsScreen() {
       </section>
 
       <section className="about">
-        <p>Proyecto personal de aficionados, sin relación con los titulares de El Señor de los Anillos. Las ilustraciones y los textos son originales. Las distancias entre lugares son aproximadas.</p>
+        <p>Proyecto personal de aficionados, sin relación con los titulares de El Señor de los Anillos. Las ilustraciones, el mapa y los textos son originales. Las distancias y las fechas son aproximadas.</p>
+        <p>La letra de los títulos es Ringbearer, de Pete Klassen.</p>
       </section>
+
+      <CompanySheet open={inviting} onClose={() => setInviting(false)} />
 
       <Sheet open={incoming !== null} onClose={() => setIncoming(null)} title="¿Recuperar esta copia?">
         {incoming && (
@@ -169,7 +184,7 @@ export function SettingsScreen() {
 
       <Sheet open={erasing} onClose={() => setErasing(false)} title="¿Borrar todo?">
         <div className="form">
-          <p>Vas a borrar {plural(Object.keys(getData().days).length, 'día', 'días')} de pasos y todas tus notas. No se puede deshacer.</p>
+          <p>Vas a borrar {plural(Object.keys(getData().days).length, 'día', 'días')} de pasos y todas tus notas. También se quitará a quien tengas en tu mapa. No se puede deshacer.</p>
           <button
             type="button"
             className="button danger wide"

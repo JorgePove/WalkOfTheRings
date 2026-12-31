@@ -1,3 +1,6 @@
 * text=auto
 gradlew text eol=lf
 *.bat text eol=crlf
+
+# Fuente Ringbearer: la licencia exige el archivo original sin cambios.
+public/fonts/ringbearer/** -text

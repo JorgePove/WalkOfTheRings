@@ -2,10 +2,13 @@ import { useSyncExternalStore } from 'react';
 import { isDateKey, toKey, type DateKey } from '../domain/dates';
 import { estimateStride, type DayLog } from '../domain/journey';
 import { isCloak, type CloakId } from './cloaks';
+import { isId, NAME_MAX, newId, parseCompanion, type Companion } from './invite';
 
 /** Datos de la persona. Se guardan solo en este dispositivo. */
 
 export interface Profile {
+  /** Identifica a esta persona en los enlaces que comparte. Es aleatorio y no dice nada de ella. */
+  id: string;
   name: string;
   cloak: CloakId;
   heightCm: number;
@@ -29,7 +32,9 @@ export interface AppData {
   profile: Profile | null;
   days: DayLog;
   notes: Note[];
-  /** Último kilómetro que se ha visto en pantalla: desde ahí se anima el avance. */
+  /** Amigos y familia, con la posición que mandaron por última vez. */
+  companions: Companion[];
+  /** Último kilómetro que se ha visto en pantalla: desde ahí se anima el avance. Es −1 hasta que se enseña el comienzo. */
   seenKm: number;
 }
 
@@ -38,12 +43,12 @@ export const LIMITS = {
   stride: [30, 130],
   goal: [1000, 50_000],
   steps: [0, 150_000],
-  name: 24,
+  name: NAME_MAX,
   note: 1000,
 } as const;
 
 const KEY = 'walk-of-the-rings';
-const EMPTY: AppData = { version: 1, profile: null, days: {}, notes: [], seenKm: 0 };
+const EMPTY: AppData = { version: 1, profile: null, days: {}, notes: [], companions: [], seenKm: 0 };
 
 const within = (value: unknown, [min, max]: readonly [number, number]): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
@@ -53,6 +58,7 @@ function parseProfile(raw: unknown): Profile | null {
   const p = raw as Record<string, unknown>;
   if (typeof p.name !== 'string' || !within(p.heightCm, LIMITS.height) || !isDateKey(p.startDate)) return null;
   return {
+    id: isId(p.id) ? p.id : newId(),
     name: p.name.trim().slice(0, LIMITS.name),
     cloak: isCloak(p.cloak) ? p.cloak : 'arcilla',
     heightCm: p.heightCm,
@@ -88,7 +94,16 @@ export function parseData(raw: unknown): AppData | null {
     }
   }
 
-  return { version: 1, profile, days, notes, seenKm: typeof data.seenKm === 'number' && data.seenKm >= 0 ? data.seenKm : 0 };
+  const companions = new Map<string, Companion>();
+  if (Array.isArray(data.companions)) {
+    for (const raw of data.companions) {
+      const companion = parseCompanion(raw);
+      if (companion && companion.id !== profile?.id) companions.set(companion.id, companion);
+    }
+  }
+
+  const seenKm = typeof data.seenKm === 'number' && data.seenKm >= -1 ? data.seenKm : 0;
+  return { version: 1, profile, days, notes, companions: [...companions.values()], seenKm };
 }
 
 function parseText(text: string): AppData | null {
@@ -104,7 +119,11 @@ function load(): AppData {
     const text = localStorage.getItem(KEY);
     if (!text) return EMPTY;
     const data = parseText(text);
-    if (data) return data;
+    if (data) {
+      // Los datos de versiones anteriores no traen identificador: se guarda el que se acaba de crear.
+      if (data.profile && !text.includes(`"id":"${data.profile.id}"`)) localStorage.setItem(KEY, JSON.stringify(data));
+      return data;
+    }
     // Datos ilegibles: se apartan en lugar de sobrescribirlos.
     localStorage.setItem(`${KEY}-ilegible`, text);
   } catch {
@@ -159,7 +178,8 @@ if (typeof window !== 'undefined') {
 export function createProfile(input: { name: string; cloak: CloakId; heightCm: number }) {
   update(() => ({
     ...EMPTY,
-    profile: { ...input, name: input.name.trim(), strideCm: null, goal: 8000, startDate: toKey(new Date()), seed: Math.floor(Math.random() * 1_000_000) },
+    seenKm: -1,
+    profile: { ...input, id: newId(), name: input.name.trim(), strideCm: null, goal: 8000, startDate: toKey(new Date()), seed: Math.floor(Math.random() * 1_000_000) },
   }));
 }
 
@@ -191,6 +211,20 @@ export function editNote(id: string, text: string) {
 
 export function deleteNote(id: string) {
   update((data) => ({ ...data, notes: data.notes.filter((n) => n.id !== id) }));
+}
+
+/** Añade a alguien o pone al día su posición. Un enlace antiguo no pisa uno más reciente. */
+export function saveCompanion(companion: Companion) {
+  update((data) => {
+    const known = data.companions.find((c) => c.id === companion.id);
+    if (known && known.updatedAt > companion.updatedAt) return data;
+    const companions = known ? data.companions.map((c) => (c === known ? companion : c)) : [...data.companions, companion];
+    return { ...data, companions };
+  });
+}
+
+export function removeCompanion(id: string) {
+  update((data) => ({ ...data, companions: data.companions.filter((c) => c.id !== id) }));
 }
 
 export function replaceData(data: AppData) {

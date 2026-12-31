@@ -1,0 +1,695 @@
+/* ------------------------------------------------- Mapa de la Tierra Media */
+
+:root {
+  --table: #c3d1c8;
+  --paper: #f0e7cf;
+  --map-ink: #3b3121;
+  --map-water: #3f6d6f;
+  --map-doom: #7b2a1c;
+  --route: #b4371b;
+  --route-walked: #d9541e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --table: #0a1211;
+    --paper: #1b2c29;
+    --map-ink: #f0dca6;
+    --map-water: #8fc3c4;
+    --map-doom: #ffa27a;
+    --route: #ff9b70;
+    --route-walked: #ffc05c;
+  }
+}
+
+.map-screen[data-view='world'] {
+  position: fixed;
+  inset: var(--banner, 0px) 0 0;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+}
+
+.map-screen[data-view='world'] .map-head {
+  position: static;
+  width: 100%;
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+.world-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--table);
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline-offset: -4px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.world:active {
+  cursor: grabbing;
+}
+
+.world-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* El papel entero, posado en la mesa. */
+.world-layer:first-child {
+  box-shadow: 0 6px 40px rgb(8 20 17 / 0.4);
+}
+
+.world-route {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.world-route path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.route-halo {
+  stroke: var(--paper);
+  stroke-width: 7;
+  opacity: 0.6;
+}
+
+.route-ahead {
+  stroke: var(--route);
+  stroke-width: 3.6;
+  stroke-dasharray: 0 7.5;
+}
+
+.route-walked-edge {
+  stroke: var(--paper);
+  stroke-width: 9;
+}
+
+.route-walked {
+  stroke: var(--route-walked);
+  stroke-width: 5;
+}
+
+.route-track {
+  stroke: var(--map-water);
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+
+.world-pins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transition: opacity 160ms;
+}
+
+.pin[data-off] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pin-body {
+  position: absolute;
+  width: max-content;
+}
+
+.pin button {
+  pointer-events: auto;
+}
+
+/* Rótulos */
+
+.map-label .pin-body {
+  translate: -50% -50%;
+  rotate: var(--turn, 0deg);
+  color: var(--map-ink);
+  font: 400 1.0625rem/1.05 var(--title);
+  font-kerning: normal;
+  text-shadow:
+    0 0 3px var(--paper),
+    0 0 3px var(--paper),
+    0 0 6px var(--paper),
+    0 0 9px var(--paper);
+  white-space: nowrap;
+}
+
+.map-label.realm .pin-body {
+  font-size: 1.375rem;
+  letter-spacing: 0.05em;
+}
+
+.map-label.land .pin-body,
+.map-label.range .pin-body {
+  opacity: 0.9;
+}
+
+.map-label.sea .pin-body,
+.map-label.water .pin-body {
+  color: var(--map-water);
+}
+
+.map-label.sea .pin-body {
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+}
+
+.map-label.site .pin-body,
+.map-label.place .pin-body {
+  translate: -50% 5px;
+  font: 700 0.9375rem/1.1 var(--sans);
+}
+
+.map-label.site .pin-body {
+  font-weight: 500;
+}
+
+.map-label.place .pin-body {
+  translate: -50% 9px;
+}
+
+.map-label button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-shadow: inherit;
+}
+
+/* Puntos de la ruta: 36 px de zona táctil alrededor de un dibujo pequeño. */
+
+.place-dot,
+.story-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  translate: -50% -50%;
+}
+
+.place-dot::before {
+  width: 13px;
+  height: 13px;
+  border: 2.5px solid var(--map-ink);
+  border-radius: 50%;
+  background: var(--paper);
+  content: '';
+}
+
+.place-dot[data-kind='waypoint']::before {
+  width: 10px;
+  height: 10px;
+  border-width: 2px;
+}
+
+.place-dot[data-reached='true']::before {
+  background: var(--lantern);
+}
+
+.story-dot::before {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #5a2b13;
+  border-radius: 2px;
+  background: #f8f1de;
+  rotate: 45deg;
+  content: '';
+}
+
+.story-dot[data-reached='true']::before {
+  background: #d9541e;
+}
+
+/* Personas y personajes */
+
+.medal,
+.figure {
+  display: block;
+  flex: none;
+}
+
+.medal {
+  border: 2.5px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--map-ink);
+}
+
+.medal svg,
+.figure canvas {
+  display: block;
+}
+
+.figure canvas {
+  filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 3px var(--paper));
+}
+
+.token .pin-body {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  translate: -50% -52px;
+}
+
+.token .pin-body:has([data-side='above']) {
+  gap: 2px;
+  translate: -50% -73px;
+}
+
+.token-faces {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Punta que señala el sitio exacto. */
+.token-faces[data-tip='true']::after {
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-top-color: var(--map-ink);
+  border-bottom: 0;
+  content: '';
+}
+
+.token-faces > * + * {
+  margin-left: -19px;
+}
+
+.token-faces [data-picked='true'].figure canvas {
+  filter: drop-shadow(0 0 1.5px var(--lantern)) drop-shadow(0 0 3px var(--lantern)) drop-shadow(0 0 4px var(--lantern));
+}
+
+.token-faces > :first-child {
+  z-index: 1;
+}
+
+.token-faces [data-picked='true'].medal {
+  z-index: 2;
+  box-shadow:
+    0 0 0 1.5px var(--map-ink),
+    0 0 0 5px var(--lantern);
+}
+
+.token-more {
+  position: absolute;
+  top: 0;
+  right: -7px;
+  z-index: 2;
+  padding: 0 0.3125rem;
+  border-radius: 9px;
+  background: var(--map-ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.375;
+}
+
+.token-name {
+  max-width: 190px;
+  padding: 0 0.4375rem;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.375;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.token-name[data-side='above'] {
+  order: -1;
+}
+
+.token-name[data-me='true'] {
+  background: var(--lantern);
+  color: var(--on-lantern);
+}
+
+/* Botones y panel */
+
+/* A la izquierda: en la vista general, ahí solo hay mar. */
+.map-tools {
+  position: absolute;
+  left: 0.75rem;
+  z-index: 2;
+  display: grid;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 14px rgb(12 28 24 / 0.28);
+  overflow: hidden;
+}
+
+.map-tools button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.map-tools button + button {
+  border-top: 1px solid var(--line);
+}
+
+.map-tools button:active {
+  background: var(--surface-2);
+}
+
+.map-tools button:focus-visible {
+  outline-offset: -4px;
+}
+
+.roster {
+  z-index: 2;
+  gap: 0.625rem;
+  padding: 0 1rem 0.75rem;
+  overflow: hidden;
+}
+
+.roster .segments > * {
+  min-height: 38px;
+}
+
+.roster-handle {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  margin: 0 -1rem -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+}
+
+.roster-handle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.roster[data-open='false'] .roster-handle svg {
+  rotate: 180deg;
+}
+
+.roster-handle:focus-visible {
+  outline-offset: -4px;
+}
+
+.roster-text {
+  min-height: calc(1.3em * 3);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.cards {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 -1rem;
+  padding: 3px 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  max-width: 220px;
+  min-height: 58px;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+}
+
+.card[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+
+.card strong,
+.card small {
+  display: block;
+  line-height: 1.2;
+}
+
+.card small {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.invite-card {
+  padding-inline: 0.875rem;
+  border-style: dashed;
+  border-color: var(--field-line);
+}
+
+/* ------------------------------------------------------------- Compañía */
+
+/* De pie al lado del sendero, a la altura de su kilómetro. */
+.fellow {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  translate: -50% -100%;
+}
+
+.fellow > svg,
+.fellow > canvas {
+  filter: drop-shadow(0 0 2.5px #fff8e4) drop-shadow(0 0 2.5px #fff8e4);
+}
+
+.fellow > span {
+  position: absolute;
+  top: calc(100% + 2px);
+  width: max-content;
+  max-width: 96px;
+  padding: 0 0.375rem;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.paste {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.paste input {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint:empty {
+  display: none;
+}
+
+.companions {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.companions li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.companions li > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.companions strong,
+.companions small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.companions small {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.invite {
+  justify-items: center;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------- Historia */
+
+.story-picture {
+  position: relative;
+}
+
+.cast {
+  display: flex;
+}
+
+.cast > svg {
+  border: 2.5px solid var(--surface);
+  border-radius: 50%;
+}
+
+.cast > svg + svg {
+  margin-left: -9px;
+}
+
+.story-picture .cast {
+  position: absolute;
+  bottom: -12px;
+  left: 12px;
+}
+
+.story-picture:has(.cast) + * {
+  margin-top: 0.5rem;
+}
+
+.story-where {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.story-inline {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.logo {
+  font-size: clamp(2.375rem, 11.5vw, 3.25rem);
+  line-height: 1;
+}
+
+/* En pantallas anchas el panel flota sobre el mar y los botones van al otro lado. */
+@media (min-width: 700px) {
+  .roster {
+    right: auto;
+    left: 1.5rem;
+  }
+
+  .map-tools {
+    right: 1.5rem;
+    left: auto;
+  }
+}
+
+/* En pantallas bajas, menos marco y más mapa. */
+@media (max-height: 720px) {
+  .map-screen[data-view='world'] .map-head {
+    gap: 0.25rem 1rem;
+    padding-block: calc(var(--safe-top) + 0.375rem) 0.5rem;
+  }
+
+  .map-screen[data-view='world'] .map-head h1 {
+    font-size: 1.5rem;
+  }
+
+  .map-screen[data-view='world'] .segments > * {
+    min-height: 34px;
+  }
+
+  .roster {
+    gap: 0.375rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .roster-text {
+    min-height: calc(1.3em * 2);
+  }
+}
+
+/* Con poco alto y pantalla táctil, el zoom se hace con los dedos. */
+@media (max-height: 720px) and (pointer: coarse) {
+  .map-tools .zoom {
+    display: none;
+  }
+}
+
+.stop-nav {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.invited {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.3;
+}
+
+.invited canvas {
+  flex: none;
+}
+
+.entry.story > svg {
+  flex: none;
+  border-radius: 50%;
+}
+
+.entry.story h3 {
+  font-size: 1.375rem;
+  line-height: 1.15;
+}

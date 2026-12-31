@@ -4,7 +4,7 @@ Convierte los pasos de cada día en un viaje a pie de 2.863 km, de Hobbiton al M
 
 **Web:** https://jorgepove.github.io/WalkOfTheRings/
 
-**Estado:** primera versión web. Los pasos se anotan a mano; la app para Android que los lea sola vendrá después.
+**Estado:** segunda versión web, con el mapa de la Tierra Media y los sucesos de la historia. Los pasos se anotan a mano; la app para Android que los lea sola vendrá después.
 
 ## Desarrollo
 
@@ -26,11 +26,14 @@ Cada subida a `main` ejecuta los tests, compila y publica la web ([deploy.yml](.
 | [docs/PROYECTO.md](docs/PROYECTO.md) | Objetivo, alcance y preguntas abiertas |
 | [docs/ESTADO.md](docs/ESTADO.md) | En qué punto está el proyecto y qué toca ahora |
 | [docs/DECISIONES.md](docs/DECISIONES.md) | Decisiones tomadas y su motivo |
-| [docs/RUTA.md](docs/RUTA.md) | De dónde salen las distancias y las etapas |
+| [docs/RUTA.md](docs/RUTA.md) | De dónde salen las distancias, las fechas y los sucesos |
+| [docs/IDEAS.md](docs/IDEAS.md) | Ideas para más adelante |
 | [CLAUDE.md](CLAUDE.md) | Instrucciones para Claude, incluida la sincronización con GitHub |
 
 ## Créditos
 
-Proyecto de aficionados, sin relación con los titulares de *El Señor de los Anillos*. Las ilustraciones y los textos son originales.
+Proyecto de aficionados, sin relación con los titulares de *El Señor de los Anillos*. Las ilustraciones, el mapa y los textos son originales.
 
-Tipografías [Alegreya y Alegreya Sans](https://github.com/huertatipografica/Alegreya), de Juan Pablo del Peral (Huerta Tipográfica), con licencia SIL OFL 1.1. Iconos de [Lucide](https://lucide.dev), con licencia ISC.
+Los títulos usan Ringbearer, de Pete Klassen: solo para uso privado y gratuito, sin modificarla. Sus archivos originales, con la licencia, están en [public/fonts/ringbearer](public/fonts/ringbearer/readme.html).
+
+El resto de la letra es [Alegreya y Alegreya Sans](https://github.com/huertatipografica/Alegreya), de Juan Pablo del Peral (Huerta Tipográfica), con licencia SIL OFL 1.1. Iconos de [Lucide](https://lucide.dev), con licencia ISC.

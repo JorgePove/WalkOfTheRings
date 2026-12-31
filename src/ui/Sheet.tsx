@@ -5,11 +5,13 @@ interface Props {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Título con la letra grande, para lugares y sucesos. */
+  grand?: boolean;
   children: ReactNode;
 }
 
 /** Hoja inferior. Se cierra con la X, tocando fuera o con Escape. */
-export function Sheet({ open, onClose, title, children }: Props) {
+export function Sheet({ open, onClose, title, grand, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
 
@@ -22,12 +24,20 @@ export function Sheet({ open, onClose, title, children }: Props) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  // Al pasar a otro contenido se empieza a leer desde arriba.
+  useEffect(() => {
+    ref.current!.scrollTop = 0;
+  }, [title]);
+
   return (
-    <dialog ref={ref} className="sheet" aria-labelledby={id} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    // El aviso de cierre llega un fotograma tarde: si la hoja ya se ha vuelto a abrir, no es para ella.
+    <dialog ref={ref} className="sheet" aria-labelledby={id} onClose={(e) => !e.currentTarget.open && onClose()} onClick={(e) => e.target === e.currentTarget && onClose()}>
       {open && (
         <div className="sheet-body">
           <header className="sheet-head">
-            <h2 id={id}>{title}</h2>
+            <h2 id={id} className={grand ? 'title' : undefined}>
+              {title}
+            </h2>
             <button type="button" className="icon-button" onClick={onClose} aria-label="Cerrar">
               <X aria-hidden="true" />
             </button>

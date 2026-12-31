@@ -1,5 +1,9 @@
 import { CloudRain, Gem, Handshake, Signpost, Tent, type LucideIcon } from 'lucide-react';
 import type { EventKind } from '../domain/events';
+import { storyTimeAt } from '../domain/fellowship';
+import type { StoryEvent } from '../domain/story';
+import { Portrait } from './Portrait';
+import { isWhite } from './Story';
 
 const ICONS: Record<EventKind, LucideIcon> = {
   clima: CloudRain,
@@ -16,4 +20,9 @@ export function EventIcon({ kind }: { kind: EventKind }) {
       <Icon />
     </span>
   );
+}
+
+/** El personaje principal de un suceso de la historia. */
+export function StoryIcon({ story }: { story: StoryEvent }) {
+  return <Portrait who={story.who[0]} white={isWhite(storyTimeAt(story.km))} size={44} />;
 }

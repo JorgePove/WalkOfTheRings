@@ -1,4 +1,15 @@
 /*
+ * Ringbearer (Pete Klassen, 2002), para los títulos. Su licencia solo permite uso privado y gratuito, sin modificarla
+ * y repartida con el archivo original completo: por eso va en public/ con todo lo que traía, sin convertir ni recortar.
+ */
+@font-face {
+  font-family: 'Ringbearer';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ringbearer/RINGM___.TTF') format('truetype');
+}
+
+/*
  * Alegreya y Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), licencia SIL OFL 1.1.
  * Solo el juego latino, que cubre el español: el resto no hace falta y pesaría en el APK.
  */

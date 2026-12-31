@@ -1,8 +1,10 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTrip } from '../app/trip';
+import { frodoDayAt, frodoKm, LAST_DAY } from '../domain/fellowship';
 import { formatDay, formatFullDay, formatInt, formatKm, formatLongDay, formatMonth, formatShortMonth, weekdayLetter } from '../domain/format';
 import { dailyAverage, estimateArrival, stepsToKm } from '../domain/journey';
+import { ROUTE_KM } from '../domain/route';
 import { bestDay, buildBuckets, streak, weeklyRings, type Bucket, type Period } from '../domain/stats';
 import { BarChart, type Bar } from '../ui/BarChart';
 import { TreeRings } from '../ui/TreeRings';
@@ -17,7 +19,7 @@ const tickOf = (period: Period, b: Bucket) => (period === 'day' ? weekdayLetter(
 const nameOf = (period: Period, b: Bucket) => (period === 'day' ? `el ${formatLongDay(b.start)}` : period === 'week' ? `la semana del ${formatDay(b.start)}` : `en ${formatMonth(b.start)}`);
 
 export function Stats() {
-  const { log, stride, startDate, today, profile, journey } = useTrip();
+  const { log, stride, startDate, today, now, dayOf, profile, journey } = useTrip();
   const [period, setPeriod] = useState<Period>('day');
   const [unit, setUnit] = useState<'steps' | 'km'>('steps');
   const [offset, setOffset] = useState(0);
@@ -29,6 +31,9 @@ export function Stats() {
   const best = bestDay(log, startDate);
   const eta = estimateArrival(log, stride, startDate, today);
   const { longest } = streak(log, profile.goal, startDate, today);
+  const day = dayOf(today);
+  const frodo = frodoKm(day - 1 + (now.getHours() * 60 + now.getMinutes()) / 1440);
+  const gap = frodo - journey.km;
 
   const value = (steps: number) => (unit === 'steps' ? steps : stepsToKm(steps, stride));
   const format = (v: number) => (unit === 'steps' ? `${formatInt(v)} pasos` : `${formatKm(v)} km`);
@@ -138,6 +143,32 @@ export function Stats() {
             <dt>Llegada estimada</dt>
             <dd>{journey.finished ? 'Ya has llegado' : eta ? formatFullDay(eta) : 'Faltan datos'}</dd>
             {!journey.finished && <dd className="muted">{eta ? 'Con tu media actual' : 'Hacen falta tres días'}</dd>}
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Frente a Frodo</h2>
+        <dl className="facts">
+          <div>
+            <dt>Su día {formatInt(Math.min(day, LAST_DAY))}</dt>
+            <dd>{formatKm(frodo)} km</dd>
+            <dd className="muted">{Math.abs(gap) < 0.5 ? 'Vais a la par' : gap > 0 ? `Te saca ${formatKm(gap)} km` : `Le sacas ${formatKm(-gap)} km`}</dd>
+          </div>
+          <div>
+            <dt>Pasó por donde estás</dt>
+            <dd>El día {formatInt(frodoDayAt(journey.km))}</dd>
+            <dd className="muted">Tú vas por el día {formatInt(day)}</dd>
+          </div>
+          <div>
+            <dt>Viaje entero</dt>
+            <dd>{LAST_DAY} días</dd>
+            <dd className="muted">{journey.finished ? 'Tú también lo has terminado' : eta ? `El tuyo, unos ${formatInt(dayOf(eta))}` : 'El tuyo está por ver'}</dd>
+          </div>
+          <div>
+            <dt>Ritmo medio</dt>
+            <dd>{formatKm(ROUTE_KM / LAST_DAY)} km al día</dd>
+            <dd className="muted">El tuyo, {formatKm(journey.walkedKm / day)} km</dd>
           </div>
         </dl>
       </section>

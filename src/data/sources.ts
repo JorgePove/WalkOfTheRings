@@ -1,4 +1,5 @@
 import type { DateKey } from '../domain/dates';
+import type { Companion } from './invite';
 
 /**
  * Puntos de conexión para las próximas fases. La web no los usa todavía.
@@ -13,16 +14,7 @@ export interface StepSource {
   readDays(from: DateKey, to: DateKey): Promise<Record<DateKey, number>>;
 }
 
-/** Otra persona del grupo, tal como se verá en el mapa común. */
-export interface Companion {
-  id: string;
-  name: string;
-  cloak: string;
-  km: number;
-  updatedAt: string;
-}
-
-/** Servicio online que comparte el avance entre amigos. */
+/** Servicio online que comparte el avance entre amigos sin tener que mandar enlaces. */
 export interface CompanyService {
   publish(me: Omit<Companion, 'updatedAt'>): Promise<void>;
   list(): Promise<Companion[]>;

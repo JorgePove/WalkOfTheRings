@@ -36,9 +36,9 @@ La memoria del proyecto son los archivos de `docs/`. Este repositorio es la fuen
 
 | Carpeta | Contenido |
 | --- | --- |
-| `src/domain/` | Reglas del viaje, sin interfaz: ruta, pasos a km, llegadas, sucesos, logros, estadísticas. Con tests |
-| `src/data/` | Guardado local, modo de prueba y los enganches para Health Connect y el mapa común |
-| `src/scene/` | Paisaje, plantas, luz, caminante y mapa, dibujados en Canvas |
+| `src/domain/` | Reglas del viaje, sin interfaz: ruta, pasos a km, llegadas, sucesos, historia, calendario de la Comunidad, puntos del mapa, logros, estadísticas. Con tests |
+| `src/data/` | Guardado local, enlaces para compartir, modo de prueba y los enganches para Health Connect y el mapa común |
+| `src/scene/` | Paisaje, plantas, luz, caminante y los dos mapas, dibujados en Canvas |
 | `src/ui/` | Piezas de interfaz |
 | `src/screens/` | Pantallas |
 | `src/styles/` | Colores y estilos, claro y oscuro |
@@ -47,4 +47,6 @@ La memoria del proyecto son los archivos de `docs/`. Este repositorio es la fuen
 
 - En Ajustes, «Explorar el camino» recorre las etapas a cualquier hora y con cualquier tiempo, sin tocar los datos.
 - `/lab.html?etapas=hills,ash&horas=8,13,23` (solo en desarrollo) pinta varios paisajes a la vez. También admite `w`, `h`, `cols`, `km` y `tiempo`.
+- `/lab.html?mapa=x,y,zoom&w=&h=` pinta un trozo del mapa de la Tierra Media, en millas desde Hobbiton. Con `noche=1`, de noche; con `limpio`, sin la ruta.
+- En el modo de prueba, la pantalla Camino tiene botones para saltar de suceso en suceso.
 - Los dibujos usan azar determinista (`hash`): el mismo kilómetro se ve siempre igual. Si cambias una semilla, cambia el paisaje entero.

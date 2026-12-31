@@ -9,6 +9,7 @@ import { SettingsScreen } from '../screens/SettingsScreen';
 import { Stats } from '../screens/Stats';
 import { Trail } from '../screens/Trail';
 import { Welcome } from '../screens/Welcome';
+import { InviteSheet } from '../ui/Company';
 import { href, useRoute, type Route } from './router';
 import { TripProvider, useTrip } from './trip';
 
@@ -67,6 +68,7 @@ function Shell() {
       <main key={route}>
         <Screen />
       </main>
+      <InviteSheet />
       <nav className="tabs" aria-label="Secciones">
         {TABS.map(({ route: to, name, icon: Icon }) => (
           <a key={to} href={href(to)} aria-current={route === to ? 'page' : undefined}>

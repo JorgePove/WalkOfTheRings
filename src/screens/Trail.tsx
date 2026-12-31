@@ -1,43 +1,55 @@
-import { Plus, Settings } from 'lucide-react';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Plus, Settings } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useInvite } from '../app/invites';
 import { href } from '../app/router';
 import { useTrip } from '../app/trip';
 import { setDemo } from '../data/demo';
 import { markSeen, useData } from '../data/store';
 import type { Weather } from '../domain/events';
 import { formatInt, formatKm, formatPercent, relativeDay } from '../domain/format';
-import { stepsToKm, type Arrival } from '../domain/journey';
+import { stepsToKm } from '../domain/journey';
 import { ROUTE_KM, STAGES } from '../domain/route';
-import { EventIcon } from '../ui/EventIcon';
+import { stopsAfter, type Stop } from '../domain/stops';
+import { nextStory, STORY, type LivedStory, type StoryEvent } from '../domain/story';
+import { EventIcon, StoryIcon } from '../ui/EventIcon';
 import { Landscape } from '../ui/Landscape';
 import { LogSteps } from '../ui/LogSteps';
 import { Meter } from '../ui/Meter';
-import { Sheet } from '../ui/Sheet';
-import { Still } from '../ui/Still';
+import { StopsSheet } from '../ui/Stops';
+import { StorySheet } from '../ui/Story';
 import { usePanelInset } from '../ui/usePanelInset';
+
+/** Al estrenar la app se ve primero el paisaje, y luego se cuenta el principio de la historia. */
+const OPENING_MS = 1400;
 
 /** Pantalla principal: el paisaje donde está el caminante y el resumen de hoy. */
 export function Trail() {
   const trip = useTrip();
-  const { journey, demo, today, log, stride, profile, events, now, weather, cloak } = trip;
+  const { journey, demo, today, log, stride, profile, events, stories, now, weather, cloak } = trip;
   const { seenKm } = useData();
   const panelRef = useRef<HTMLDivElement>(null);
   const inset = usePanelInset(panelRef);
   const [tone, setTone] = useState<'light' | 'dark'>('light');
   const [logging, setLogging] = useState(false);
-  const [news, setNews] = useState<Arrival[]>([]);
+  const [stops, setStops] = useState<Stop[]>([]);
+  const [story, setStory] = useState<StoryEvent | null>(null);
+  const invite = useInvite();
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const arrive = useCallback(() => {
     if (demo) return;
-    const reached = journey.arrivals.filter((a) => a.place.km > seenKm && a.place.km > 0);
-    if (reached.length) setNews(reached);
-    markSeen(journey.km);
-  }, [demo, journey, seenKm]);
+    const passed = stopsAfter(seenKm, journey.arrivals, stories);
+    if (!passed.length) return markSeen(journey.km);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStops(passed), journey.km === 0 ? OPENING_MS : 0);
+  }, [demo, journey, stories, seenKm]);
 
   const steps = log[today]?.steps ?? 0;
   const { previousPlace, nextPlace, stage, stageIndex } = journey;
   const latest = events.at(-1);
-  const last = news.at(-1);
+  const lastStory = stories.at(-1);
+  const ahead = nextStory(journey.km);
   const legLength = nextPlace ? nextPlace.km - previousPlace.km : 1;
 
   const label = useMemo(() => `Paisaje de la etapa ${stage.name}, con tu caminante en el kilómetro ${formatKm(journey.km)}.`, [stage.name, journey.km]);
@@ -46,7 +58,7 @@ export function Trail() {
     <div className="trail">
       <Landscape
         km={journey.km}
-        from={demo ? journey.km : Math.min(seenKm, journey.km)}
+        from={demo ? journey.km : Math.min(Math.max(0, seenKm), journey.km)}
         date={now}
         weather={weather}
         cloak={cloak}
@@ -103,38 +115,76 @@ export function Trail() {
             </p>
           )}
           <p className="leg-total">
-            Llevas {formatKm(journey.km)} de {formatInt(ROUTE_KM)} km ({formatPercent(journey.fraction)})
+            <span>
+              Llevas {formatKm(journey.km)} de {formatInt(ROUTE_KM)} km ({formatPercent(journey.fraction)})
+            </span>
+            {ahead && <span className="leg-story">Suceso a {formatKm(Math.max(0.1, ahead.km - journey.km))} km</span>}
           </p>
         </div>
 
-        {latest && !demo && (
-          <a className="event-row" href={href('diario')}>
-            <EventIcon kind={latest.kind} />
-            <span>
-              <strong>{latest.title}</strong> <span className="event-when">{relativeDay(latest.date, today)}</span>
-              <span className="event-text">{latest.text}</span>
-            </span>
-          </a>
+        {demo ? (
+          <DemoStory last={lastStory} onOpen={setStory} />
+        ) : lastStory && (!latest || lastStory.story.km >= latest.km) ? (
+          <StoryRow lived={lastStory} when={relativeDay(lastStory.date, today)} onOpen={setStory} />
+        ) : (
+          latest && (
+            <a className="event-row" href={href('diario')}>
+              <EventIcon kind={latest.kind} />
+              <span>
+                <strong>{latest.title}</strong> <span className="event-when">{relativeDay(latest.date, today)}</span>
+                <span className="event-text">{latest.text}</span>
+              </span>
+            </a>
+          )
         )}
       </section>
 
       <LogSteps open={logging} onClose={() => setLogging(false)} />
 
-      <Sheet open={news.length > 0} onClose={() => setNews([])} title={last ? last.place.name : ''}>
-        {last && (
-          <div className="arrival">
-            <Still place={last.place} cloak={cloak} />
-            <p className="arrival-text">{last.place.text}</p>
-            <p className="muted">
-              {last.place.km === ROUTE_KM ? 'Has llegado al final.' : `Has llegado al kilómetro ${formatInt(last.place.km)}.`}
-              {news.length > 1 && ` Por el camino has pasado por ${news.length - 1 === 1 ? 'otro lugar' : `otros ${news.length - 1} lugares`}: están en tu diario.`}
-            </p>
-            <button type="button" className="button primary wide" onClick={() => setNews([])}>
-              {last.place.km === ROUTE_KM ? 'Mirar atrás' : 'Seguir andando'}
-            </button>
-          </div>
-        )}
-      </Sheet>
+      {/* Si hay una invitación en pantalla, los sucesos esperan su turno. */}
+      <StopsSheet
+        stops={invite ? NONE : stops}
+        onRead={markSeen}
+        onClose={() => {
+          setStops(NONE);
+          markSeen(journey.km);
+        }}
+      />
+      <StorySheet story={story} onClose={() => setStory(null)} />
+    </div>
+  );
+}
+
+const NONE: Stop[] = [];
+
+function StoryRow({ lived, when, onOpen }: { lived: LivedStory; when?: string; onOpen: (story: StoryEvent) => void }) {
+  return (
+    <button type="button" className="event-row" onClick={() => onOpen(lived.story)}>
+      <StoryIcon story={lived.story} />
+      <span>
+        <strong>{lived.story.title}</strong> {when && <span className="event-when">{when}</span>}
+        <span className="event-text">{lived.story.text}</span>
+      </span>
+    </button>
+  );
+}
+
+/** En el modo de prueba se puede ir de suceso en suceso. */
+function DemoStory({ last, onOpen }: { last?: LivedStory; onOpen: (story: StoryEvent) => void }) {
+  const { demo, journey } = useTrip();
+  const before = last && STORY.findLast((s) => s.km < last.story.km);
+  const after = nextStory(journey.km);
+  const jump = (to: StoryEvent) => setDemo({ ...demo!, km: to.km });
+
+  return (
+    <div className="demo-story">
+      <button type="button" className="icon-button" disabled={!before} onClick={() => jump(before!)} aria-label="Ir al suceso anterior">
+        <ChevronLeft aria-hidden="true" />
+      </button>
+      {last && <StoryRow lived={last} onOpen={onOpen} />}
+      <button type="button" className="icon-button" disabled={!after} onClick={() => jump(after!)} aria-label="Ir al suceso siguiente">
+        <ChevronRight aria-hidden="true" />
+      </button>
     </div>
   );
 }

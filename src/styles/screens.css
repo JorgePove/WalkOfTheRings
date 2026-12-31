@@ -128,17 +128,67 @@
 }
 
 .leg-total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
   color: var(--ink-2);
   font-size: 1rem;
+}
+
+/* El mismo rombo que marca los sucesos en los mapas. */
+.leg-story::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 0.4375rem 1px 0;
+  border-radius: 2px;
+  background: #d9541e;
+  rotate: 45deg;
+  content: '';
 }
 
 .event-row {
   display: flex;
   gap: 0.75rem;
-  padding-top: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 0 0;
+  border: 0;
   border-top: 1px solid var(--line);
+  background: none;
   color: inherit;
+  text-align: left;
   text-decoration: none;
+}
+
+.event-row > svg {
+  flex: none;
+  border-radius: 50%;
+}
+
+/* Los sucesos de la historia son largos: aquí solo asoma el principio. */
+button.event-row .event-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.demo-story {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  margin-inline: -0.75rem;
+}
+
+.demo-story .event-row {
+  grid-column: 2;
+  padding: 0;
+  border: 0;
+}
+
+.demo-story > :last-child {
+  grid-column: 3;
 }
 
 .event-row strong {
@@ -263,15 +313,20 @@
   position: sticky;
   top: var(--banner, 0px);
   z-index: 3;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding: calc(var(--safe-top) + 0.75rem) 1.25rem 0.75rem;
   background: var(--bg);
 }
 
 .map-head h1 {
-  font-size: 1.625rem;
+  font-size: 1.75rem;
+}
+
+.map-head .segments {
+  grid-column: 1 / -1;
 }
 
 .map-head p {
@@ -329,7 +384,7 @@
   border-radius: 8px;
   background: #1a312b;
   color: #f8f4e6;
-  font: 700 1.0625rem/1.35 var(--serif);
+  font: 400 1.1875rem/1.25 var(--title);
   translate: 0 -50%;
 }
 
@@ -413,7 +468,8 @@
 }
 
 .here span {
-  order: -1;
+  position: absolute;
+  top: calc(100% + 8px);
   padding: 0 0.5rem;
   border-radius: 8px;
   background: var(--lantern);
@@ -431,10 +487,7 @@
 }
 
 .company {
-  display: flex;
-  gap: 0.75rem;
   padding: 1.25rem 1.25rem 0;
-  color: var(--ink-2);
 }
 
 /* ------------------------------------------------------------- Diario */

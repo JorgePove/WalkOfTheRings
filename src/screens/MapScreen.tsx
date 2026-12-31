@@ -1,26 +1,30 @@
-import { LocateFixed, Users } from 'lucide-react';
+import { LocateFixed, UserPlus } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTrip } from '../app/trip';
-import { formatFullDay, formatInt, formatKm, plural } from '../domain/format';
-import { dailyAverage, stepsToKm } from '../domain/journey';
+import { cloakColor } from '../data/cloaks';
+import { useData } from '../data/store';
+import { routePoint } from '../domain/atlas';
+import { frodoKm } from '../domain/fellowship';
+import { formatInt, formatKm } from '../domain/format';
 import { PLACES, ROUTE_KM, STAGES, type Place, type Stage } from '../domain/route';
+import { STORY, type StoryEvent } from '../domain/story';
 import { drawMapBand } from '../scene/mapband';
-import { Sheet } from '../ui/Sheet';
-import { Still } from '../ui/Still';
+import { CompanySheet } from '../ui/Company';
+import { SANS, textWidth, TITLE } from '../ui/measure';
+import { PlaceSheet } from '../ui/PlaceSheet';
+import { Portrait } from '../ui/Portrait';
+import { StorySheet } from '../ui/Story';
+import { useDarkMode } from '../ui/useDarkMode';
 import { Walker } from '../ui/Walker';
+import { openWorldAt, showMap, useMapView, useMapVisits } from './mapState';
+import { WorldView } from './WorldView';
 
 const PX_PER_KM = 1.5;
 const MIN_STAGE = 290;
 const TOP_SPACE = 190;
 const BOTTOM_SPACE = 90;
-const SANS = '"Alegreya Sans", system-ui, sans-serif';
-const SERIF = '"Alegreya Variable", Georgia, serif';
-
-const ruler = document.createElement('canvas').getContext('2d')!;
-const textWidth = (text: string, font: string) => {
-  ruler.font = font;
-  return ruler.measureText(text).width;
-};
+/** Separación mínima entre dos figuras al lado del sendero. */
+const FIGURE_GAP = 74;
 
 /** Hueco de una etiqueta: en el lado contrario al que se inclina el sendero, y en dos líneas si no cabe en una. */
 interface Spot {
@@ -74,7 +78,7 @@ function layoutTrail(width: number) {
   });
   // El rótulo de cada etapa sube desde su comienzo hasta encontrar un hueco entre los lugares.
   const names = STAGES.map((stage) => {
-    const needed = textWidth(stage.name, `700 17px ${SERIF}`) + 22;
+    const needed = textWidth(stage.name, `19px ${TITLE}`) + 24;
     let name = spot(yOf(stage.from) - 30, needed, 36);
     while (labels.some((l) => l.side === name.side && Math.abs(l.y - name.y) < (l.height + name.height) / 2 + 3)) name = spot(name.y - 3, needed, 36);
     return name;
@@ -84,12 +88,42 @@ function layoutTrail(width: number) {
 
 type TrailLayout = ReturnType<typeof layoutTrail>;
 
+/** El mapa, en sus dos vistas: el sendero hacia arriba y la Tierra Media entera. */
 export function MapScreen() {
-  const { journey, cloak, profile, demo } = useTrip();
+  const { journey } = useTrip();
+  const view = useMapView();
+  const visits = useMapVisits();
+
+  return (
+    <div className="screen map-screen" data-view={view}>
+      <header className="map-head">
+        <h1>{view === 'trail' ? 'El camino' : 'Tierra Media'}</h1>
+        <p>
+          Km {formatKm(journey.km)} de {formatInt(ROUTE_KM)}
+        </p>
+        <div className="segments" role="group" aria-label="Vista del mapa">
+          <button type="button" aria-pressed={view === 'trail'} onClick={() => showMap('trail')}>
+            Sendero
+          </button>
+          <button type="button" aria-pressed={view === 'world'} onClick={() => showMap('world')}>
+            Tierra Media
+          </button>
+        </div>
+      </header>
+      {view === 'trail' ? <TrailView /> : <WorldView key={visits} />}
+    </div>
+  );
+}
+
+function TrailView() {
+  const { journey, cloak, profile, demo, dayOf, today, now } = useTrip();
+  const { companions } = useData();
   const boxRef = useRef<HTMLDivElement>(null);
   const hereRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [selected, setSelected] = useState<Place | null>(null);
+  const [story, setStory] = useState<StoryEvent | null>(null);
+  const [inviting, setInviting] = useState(false);
   const [away, setAway] = useState(false);
   const night = useDarkMode();
 
@@ -118,15 +152,32 @@ export function MapScreen() {
     return () => observer.disconnect();
   }, [layout]);
 
-  return (
-    <div className="screen map-screen">
-      <header className="map-head">
-        <h1>El camino</h1>
-        <p>
-          Km {formatKm(journey.km)} de {formatInt(ROUTE_KM)}
-        </p>
-      </header>
+  // Frodo y los amigos, al lado del sendero al que se inclina: en el otro van los rótulos.
+  const others = useMemo(() => {
+    if (!layout) return [];
+    const frodo = frodoKm(dayOf(today) - 1 + (now.getHours() * 60 + now.getMinutes()) / 1440);
+    const all = [
+      { id: 'frodo', name: 'Frodo y Sam', km: frodo, cloak: null },
+      ...companions.map((c) => ({ id: c.id, name: c.name, km: c.km, cloak: cloakColor(c.cloak) })),
+    ].sort((a, b) => b.km - a.km);
+    let last = -Infinity;
+    return all.map((p) => {
+      let y = Math.max(layout.yOf(p.km), last + FIGURE_GAP);
+      let offset = 46;
+      // Al lado de tu figura hace falta más hueco. Si no lo hay, se sitúa delante o detrás.
+      if (Math.abs(y - hereY) < FIGURE_GAP) {
+        const x = layout.xOf(y);
+        if (Math.min(x, width - x) - 34 > 76) offset = 76;
+        else y = p.km > journey.km ? hereY - FIGURE_GAP : hereY + FIGURE_GAP;
+      }
+      last = y;
+      const x = layout.xOf(y);
+      return { ...p, y, x: x + (x > width / 2 ? 1 : -1) * offset };
+    });
+  }, [layout, companions, dayOf, today, now, width, hereY, journey.km]);
 
+  return (
+    <>
       <div className="map" ref={boxRef} style={{ height: layout?.total }}>
         {layout && (
           <>
@@ -148,6 +199,16 @@ export function MapScreen() {
             ))}
 
             <ul className="markers">
+              {STORY.map((s) => {
+                if (PLACES.some((p) => p.km === s.km)) return null;
+                const y = layout.yOf(s.km);
+                const reached = s.km <= journey.km;
+                return (
+                  <li key={s.id} style={{ top: y, left: layout.xOf(y) }}>
+                    <button type="button" className="story-dot" data-reached={reached} onClick={() => setStory(s)} aria-label={reached ? s.title : `Suceso por descubrir, km ${formatInt(s.km)}`} />
+                  </li>
+                );
+              })}
               {PLACES.map((place, i) => {
                 const { y, side, room } = layout.labels[i];
                 const reached = place.km <= journey.km;
@@ -175,6 +236,13 @@ export function MapScreen() {
               })}
             </ul>
 
+            {others.map((p) => (
+              <button key={p.id} type="button" className="fellow" style={{ top: p.y, left: p.x }} onClick={() => openWorldAt(routePoint(p.km), p.id)} aria-label={`${p.name}, km ${formatInt(p.km)}. Ver en la Tierra Media`}>
+                {p.cloak ? <Walker cloak={p.cloak} size={50} /> : <Portrait who="frodo" size={38} />}
+                <span>{p.name}</span>
+              </button>
+            ))}
+
             <div ref={hereRef} className="here" style={{ top: hereY, left: layout.xOf(hereY) }}>
               <Walker cloak={cloak} size={62} />
               <span>{demo ? 'Prueba' : profile.name || 'Tú'}</span>
@@ -190,45 +258,17 @@ export function MapScreen() {
         </button>
       )}
 
-      <p className="company">
-        <Users aria-hidden="true" />
-        Por ahora viajas en solitario. Cuando conectemos la app a un servicio online, tus amigos aparecerán en este mismo camino.
-      </p>
+      <div className="company">
+        <button type="button" className="button wide" onClick={() => setInviting(true)}>
+          <UserPlus aria-hidden="true" />
+          Compartir el viaje
+        </button>
+      </div>
 
       <PlaceSheet place={selected} onClose={() => setSelected(null)} />
-    </div>
-  );
-}
-
-function PlaceSheet({ place, onClose }: { place: Place | null; onClose: () => void }) {
-  const { journey, cloak, log, startDate, today, stride } = useTrip();
-  const arrival = place && journey.arrivals.find((a) => a.place.id === place.id);
-  const left = place ? place.km - journey.km : 0;
-  const average = dailyAverage(log, startDate, today);
-  const days = average ? Math.ceil(left / stepsToKm(average, stride)) : null;
-  const known = place && (arrival || place.kind === 'place' || place === journey.nextPlace);
-
-  return (
-    <Sheet open={place !== null} onClose={onClose} title={place ? (known ? place.name : 'Por descubrir') : ''}>
-      {place && (
-        <div className="arrival">
-          {arrival ? (
-            <>
-              <Still place={place} cloak={cloak} />
-              <p className="arrival-text">{place.text}</p>
-              <p className="muted">
-                Kilómetro {formatInt(place.km)}. {place.km === 0 ? 'Saliste' : 'Llegaste'} el {formatFullDay(arrival.date)}.
-              </p>
-            </>
-          ) : (
-            <p className="arrival-text">
-              Está en el kilómetro {formatInt(place.km)}. Te faltan {formatKm(left)} km
-              {days ? `: ${days === 1 ? 'cerca de un día' : `unos ${plural(days, 'día', 'días')}`} a tu ritmo actual.` : '.'}
-            </p>
-          )}
-        </div>
-      )}
-    </Sheet>
+      <StorySheet story={story} onClose={() => setStory(null)} />
+      <CompanySheet open={inviting} onClose={() => setInviting(false)} />
+    </>
   );
 }
 
@@ -264,16 +304,4 @@ function Band({ stage, index, layout, width, night }: { stage: Stage; index: num
   }, [stage, index, layout, top, height, width, night]);
 
   return <canvas ref={ref} className="map-band" style={{ top, width, height }} aria-hidden="true" />;
-}
-
-function useDarkMode(): boolean {
-  const query = '(prefers-color-scheme: dark)';
-  const [dark, setDark] = useState(() => matchMedia(query).matches);
-  useEffect(() => {
-    const media = matchMedia(query);
-    const change = () => setDark(media.matches);
-    media.addEventListener('change', change);
-    return () => media.removeEventListener('change', change);
-  }, []);
-  return dark;
 }

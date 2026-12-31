@@ -1,10 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cloakColor } from '../data/cloaks';
 import { demoLog, useDemo, type Demo } from '../data/demo';
 import { strideOf, useData, type Profile } from '../data/store';
-import { fromKey, toKey, type DateKey } from '../domain/dates';
+import { daysBetween, fromKey, toKey, type DateKey } from '../domain/dates';
 import { livedEvents, type LivedEvent, type Weather } from '../domain/events';
 import { buildJourney, type DayLog, type Journey } from '../domain/journey';
+import { livedStories, type LivedStory } from '../domain/story';
 
 /** Todo lo que las pantallas necesitan saber del viaje, calculado una sola vez. */
 export interface Trip {
@@ -17,6 +18,10 @@ export interface Trip {
   today: DateKey;
   journey: Journey;
   events: LivedEvent[];
+  /** Sucesos de la historia por los que ya se ha pasado. */
+  stories: LivedStory[];
+  /** Día de viaje en una fecha: el de la salida es el 1. */
+  dayOf: (date: DateKey) => number;
   weather: Weather;
   demo: Demo | null;
 }
@@ -55,6 +60,9 @@ export function TripProvider({ profile, children }: { profile: Profile; children
   const journey = useMemo(() => buildJourney(log, stride, startDate), [log, stride, startDate]);
   const events = useMemo(() => livedEvents(log, stride, startDate, profile.seed), [log, stride, startDate, profile.seed]);
 
+  const stories = useMemo(() => livedStories(log, stride, startDate), [log, stride, startDate]);
+  const dayOf = useCallback((date: DateKey) => daysBetween(startDate, date) + 1, [startDate]);
+
   const now = useMemo(() => {
     if (demo?.hour == null) return realNow;
     const date = fromKey(today);
@@ -65,7 +73,7 @@ export function TripProvider({ profile, children }: { profile: Profile; children
   const latest = events.findLast((e) => e.weather);
   const weather = demo?.weather ?? (latest?.weather && journey.km - latest.km < WEATHER_LASTS_KM ? latest.weather : 'clear');
 
-  const trip: Trip = { profile, cloak: cloakColor(profile.cloak), stride, log, startDate, now, today, journey, events, weather, demo };
+  const trip: Trip = { profile, cloak: cloakColor(profile.cloak), stride, log, startDate, now, today, journey, events, stories, dayOf, weather, demo };
   return <TripContext value={trip}>{children}</TripContext>;
 }
 
