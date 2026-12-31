@@ -3,11 +3,14 @@ import { daysBetween, fromKey, type DateKey } from './dates';
 const grouping = { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions;
 const whole = new Intl.NumberFormat('es-ES', { ...grouping, maximumFractionDigits: 0 });
 const tenth = new Intl.NumberFormat('es-ES', { ...grouping, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const upToTenth = new Intl.NumberFormat('es-ES', { ...grouping, maximumFractionDigits: 1 });
 
 export const formatInt = (n: number) => whole.format(n);
 
-/** Kilómetros: con un decimal hasta 100 y sin decimales a partir de ahí. */
-export const formatKm = (km: number) => (km < 99.95 ? tenth.format(km) : whole.format(km));
+/** Kilómetros: con un decimal hasta 100, si hace falta, y sin decimales a partir de ahí. */
+export const formatKm = (km: number) => (km < 99.95 ? upToTenth.format(km) : whole.format(km));
+/** Lo mismo para una columna: siempre con el decimal, para que las cifras queden alineadas. */
+export const formatKmCell = (km: number) => (km < 99.95 ? tenth.format(km) : whole.format(km));
 
 export const formatPercent = (fraction: number) => `${fraction > 0 && fraction < 0.1 ? tenth.format(fraction * 100) : whole.format(Math.floor(fraction * 100))} %`;
 

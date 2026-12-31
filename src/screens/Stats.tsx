@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTrip } from '../app/trip';
 import { frodoDayAt, frodoKm, LAST_DAY } from '../domain/fellowship';
-import { formatDay, formatFullDay, formatInt, formatKm, formatLongDay, formatMonth, formatShortMonth, weekdayLetter } from '../domain/format';
+import { formatDay, formatFullDay, formatInt, formatKm, formatKmCell, formatLongDay, formatMonth, formatShortMonth, weekdayLetter } from '../domain/format';
 import { dailyAverage, estimateArrival, stepsToKm } from '../domain/journey';
 import { ROUTE_KM } from '../domain/route';
 import { bestDay, buildBuckets, streak, weeklyRings, type Bucket, type Period } from '../domain/stats';
@@ -107,7 +107,7 @@ export function Stats() {
                 <tr key={b.start}>
                   <th scope="row">{period === 'month' ? formatMonth(b.start) : period === 'week' ? `Semana del ${formatDay(b.start)}` : formatDay(b.start)}</th>
                   <td>{formatInt(b.steps)}</td>
-                  <td>{formatKm(stepsToKm(b.steps, stride))}</td>
+                  <td>{formatKmCell(stepsToKm(b.steps, stride))}</td>
                 </tr>
               ))}
             </tbody>

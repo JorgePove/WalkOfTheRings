@@ -5,6 +5,7 @@ import { livedEvents, planEvents } from './events';
 import { buildJourney, dailyAverage, estimateArrival, estimateStride, kmToSteps, stepsToKm, type DayLog } from './journey';
 import { PLACES, ROUTE_KM, STAGES, placesOf, stageAt } from './route';
 import { bestDay, buildBuckets, streak, weeklyRings } from './stats';
+import { formatKm, formatKmCell } from './format';
 
 const START = '2026-12-01';
 const days = (...steps: number[]): DayLog =>
@@ -28,6 +29,16 @@ describe('fechas', () => {
     expect(isDateKey('2026-02-30')).toBe(false);
     expect(isDateKey('2026-02-28')).toBe(true);
     expect(isDateKey(20260228)).toBe(false);
+  });
+});
+
+describe('kilómetros escritos', () => {
+  it('llevan decimal solo si hace falta, y nunca a partir de cien', () => {
+    expect([0, 22, 56.84, 77.03, 99.96, 2862.7].map(formatKm)).toEqual(['0', '22', '56,8', '77', '100', '2.863']);
+  });
+
+  it('en una columna lo llevan siempre', () => {
+    expect([5, 12.34, 140].map(formatKmCell)).toEqual(['5,0', '12,3', '140']);
   });
 });
 
