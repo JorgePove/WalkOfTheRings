@@ -1,6 +1,6 @@
 # Instrucciones para Claude
 
-App Android personal: pasos reales convertidos en avance de la Comarca a Mordor. Responde en español.
+App personal para el usuario y sus amigos: pasos reales convertidos en avance de la Comarca a Mordor. Ahora es una web en GitHub Pages; después será una APK para Android. Responde en español.
 
 La memoria del proyecto son los archivos de `docs/`. Este repositorio es la fuente de verdad: lo que no esté aquí no lo sabrá la siguiente sesión.
 
@@ -17,10 +17,34 @@ La memoria del proyecto son los archivos de `docs/`. Este repositorio es la fuen
 3. Si ha cambiado el objetivo o el alcance, actualiza `docs/PROYECTO.md`.
 4. Haz commit del trabajo y de las notas juntos, y `git push`.
 5. Comprueba con `git status -sb` que no queda nada por subir. Si el push falla, díselo al usuario.
+6. La subida publica la web: comprueba que la acción «Publicar la web» termina bien.
 
 ## Reglas
 
-- El repositorio es público: no subas datos personales, correos, contraseñas, claves de firma, tokens ni datos reales de pasos o salud.
+- El repositorio y la web son públicos: no subas datos personales, correos, contraseñas, claves de firma, tokens ni datos reales de pasos o salud.
 - No uses `git push --force`.
-- No empieces a desarrollar la app hasta que el usuario lo pida.
 - La identidad de git de esta copia es local y usa el correo `noreply` de GitHub. En una copia nueva hay que volver a configurarla.
+- Arte y textos originales: nada copiado de las películas, los libros u otras apps.
+- Los textos de la app tutean y no presuponen el género de quien camina.
+
+## Comandos
+
+- `npm run dev`: http://localhost:5190
+- `npm test`, `npm run typecheck`, `npm run build`
+
+## Estructura
+
+| Carpeta | Contenido |
+| --- | --- |
+| `src/domain/` | Reglas del viaje, sin interfaz: ruta, pasos a km, llegadas, sucesos, logros, estadísticas. Con tests |
+| `src/data/` | Guardado local, modo de prueba y los enganches para Health Connect y el mapa común |
+| `src/scene/` | Paisaje, plantas, luz, caminante y mapa, dibujados en Canvas |
+| `src/ui/` | Piezas de interfaz |
+| `src/screens/` | Pantallas |
+| `src/styles/` | Colores y estilos, claro y oscuro |
+
+## Para probar
+
+- En Ajustes, «Explorar el camino» recorre las etapas a cualquier hora y con cualquier tiempo, sin tocar los datos.
+- `/lab.html?etapas=hills,ash&horas=8,13,23` (solo en desarrollo) pinta varios paisajes a la vez. También admite `w`, `h`, `cols`, `km` y `tiempo`.
+- Los dibujos usan azar determinista (`hash`): el mismo kilómetro se ve siempre igual. Si cambias una semilla, cambia el paisaje entero.

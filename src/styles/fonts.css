@@ -1,0 +1,38 @@
+/*
+ * Alegreya y Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), licencia SIL OFL 1.1.
+ * Solo el juego latino, que cubre el español: el resto no hace falta y pesaría en el APK.
+ */
+@font-face {
+  font-family: 'Alegreya Variable';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 800;
+  font-display: swap;
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-800-normal.woff2') format('woff2');
+}

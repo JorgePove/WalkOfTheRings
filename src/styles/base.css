@@ -1,0 +1,165 @@
+:root {
+  color-scheme: light dark;
+
+  /* Claro: mañana de niebla. */
+  --bg: #e7ede8;
+  --surface: #f7faf6;
+  --surface-2: #dbe5dd;
+  --ink: #17302a;
+  --ink-2: #4a5f58;
+  --line: #c3d1c8;
+  --field-line: #7d9188;
+  --link: #1c5f4a;
+  --lantern: #f3b54a;
+  --lantern-press: #e6a434;
+  --on-lantern: #2b1c05;
+  --data: #14805a;
+  --data-soft: #cfe3d8;
+  --danger: #9c3322;
+  --veil: #e7ede8;
+  --wood: #e6c593;
+  --wood-2: #d9b178;
+  --wood-line: #a9784a;
+  --bark: #6b4a32;
+  --shadow: 0 -8px 30px rgb(12 28 24 / 0.16);
+
+  --serif: 'Alegreya Variable', Georgia, serif;
+  --sans: 'Alegreya Sans', system-ui, sans-serif;
+  --nav: 66px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --column: 600px;
+}
+
+/* Oscuro: noche de farol. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1918;
+    --surface: #162422;
+    --surface-2: #22342f;
+    --ink: #e9f1eb;
+    --ink-2: #a6bab2;
+    --line: #2e423d;
+    --field-line: #6f877e;
+    --link: #92d3b8;
+    --data: #45a07f;
+    --data-soft: #21403a;
+    --danger: #f29b86;
+    --veil: #0e1918;
+    --wood: #cfa972;
+    --wood-2: #bd9359;
+    --wood-line: #7f5832;
+    --bark: #4b3322;
+    --shadow: 0 -8px 30px rgb(0 0 0 / 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.45 var(--sans);
+  font-variant-numeric: lining-nums;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--link);
+}
+
+svg.lucide {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lantern);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: appear 180ms ease-out;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}

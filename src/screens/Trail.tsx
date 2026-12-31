@@ -1,0 +1,180 @@
+import { Plus, Settings } from 'lucide-react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { href } from '../app/router';
+import { useTrip } from '../app/trip';
+import { setDemo } from '../data/demo';
+import { markSeen, useData } from '../data/store';
+import type { Weather } from '../domain/events';
+import { formatInt, formatKm, formatPercent, relativeDay } from '../domain/format';
+import { stepsToKm, type Arrival } from '../domain/journey';
+import { ROUTE_KM, STAGES } from '../domain/route';
+import { EventIcon } from '../ui/EventIcon';
+import { Landscape } from '../ui/Landscape';
+import { LogSteps } from '../ui/LogSteps';
+import { Meter } from '../ui/Meter';
+import { Sheet } from '../ui/Sheet';
+import { Still } from '../ui/Still';
+import { usePanelInset } from '../ui/usePanelInset';
+
+/** Pantalla principal: el paisaje donde está el caminante y el resumen de hoy. */
+export function Trail() {
+  const trip = useTrip();
+  const { journey, demo, today, log, stride, profile, events, now, weather, cloak } = trip;
+  const { seenKm } = useData();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const inset = usePanelInset(panelRef);
+  const [tone, setTone] = useState<'light' | 'dark'>('light');
+  const [logging, setLogging] = useState(false);
+  const [news, setNews] = useState<Arrival[]>([]);
+
+  const arrive = useCallback(() => {
+    if (demo) return;
+    const reached = journey.arrivals.filter((a) => a.place.km > seenKm && a.place.km > 0);
+    if (reached.length) setNews(reached);
+    markSeen(journey.km);
+  }, [demo, journey, seenKm]);
+
+  const steps = log[today]?.steps ?? 0;
+  const { previousPlace, nextPlace, stage, stageIndex } = journey;
+  const latest = events.at(-1);
+  const last = news.at(-1);
+  const legLength = nextPlace ? nextPlace.km - previousPlace.km : 1;
+
+  const label = useMemo(() => `Paisaje de la etapa ${stage.name}, con tu caminante en el kilómetro ${formatKm(journey.km)}.`, [stage.name, journey.km]);
+
+  return (
+    <div className="trail">
+      <Landscape
+        km={journey.km}
+        from={demo ? journey.km : Math.min(seenKm, journey.km)}
+        date={now}
+        weather={weather}
+        cloak={cloak}
+        inset={inset}
+        label={label}
+        onTone={setTone}
+        onArrive={arrive}
+      />
+
+      <header className="trail-head" data-tone={tone}>
+        <div>
+          <h1>{stage.name}</h1>
+          <p>
+            Etapa {stageIndex + 1} de {STAGES.length}
+          </p>
+        </div>
+        <a className="icon-button on-sky" href={href('ajustes')} aria-label="Ajustes">
+          <Settings aria-hidden="true" />
+        </a>
+      </header>
+
+      <section className="panel" ref={panelRef} aria-label="Tu avance">
+        {demo ? (
+          <DemoControls />
+        ) : (
+          <div className="today">
+            <p className="today-steps">
+              <strong>{formatInt(steps)}</strong> pasos hoy
+            </p>
+            <p className="today-detail">
+              {formatKm(stepsToKm(steps, stride))} km · {steps >= profile.goal ? 'meta cumplida' : `meta de ${formatInt(profile.goal)}`}
+            </p>
+            <button type="button" className="button primary" onClick={() => setLogging(true)} aria-label="Anotar pasos">
+              <Plus aria-hidden="true" />
+              <span>
+                Anotar<span className="if-room"> pasos</span>
+              </span>
+            </button>
+          </div>
+        )}
+
+        <div className="leg">
+          {nextPlace ? (
+            <>
+              <p className="leg-next">
+                <strong>{nextPlace.name}</strong>
+                <span>a {formatKm(Math.max(0.1, nextPlace.km - journey.km))} km</span>
+              </p>
+              <Meter value={(journey.km - previousPlace.km) / legLength} label={`Avance de ${previousPlace.name} a ${nextPlace.name}`} />
+            </>
+          ) : (
+            <p className="leg-next">
+              <strong>Has llegado al final del camino</strong>
+            </p>
+          )}
+          <p className="leg-total">
+            Llevas {formatKm(journey.km)} de {formatInt(ROUTE_KM)} km ({formatPercent(journey.fraction)})
+          </p>
+        </div>
+
+        {latest && !demo && (
+          <a className="event-row" href={href('diario')}>
+            <EventIcon kind={latest.kind} />
+            <span>
+              <strong>{latest.title}</strong> <span className="event-when">{relativeDay(latest.date, today)}</span>
+              <span className="event-text">{latest.text}</span>
+            </span>
+          </a>
+        )}
+      </section>
+
+      <LogSteps open={logging} onClose={() => setLogging(false)} />
+
+      <Sheet open={news.length > 0} onClose={() => setNews([])} title={last ? last.place.name : ''}>
+        {last && (
+          <div className="arrival">
+            <Still place={last.place} cloak={cloak} />
+            <p className="arrival-text">{last.place.text}</p>
+            <p className="muted">
+              {last.place.km === ROUTE_KM ? 'Has llegado al final.' : `Has llegado al kilómetro ${formatInt(last.place.km)}.`}
+              {news.length > 1 && ` Por el camino has pasado por ${news.length - 1 === 1 ? 'otro lugar' : `otros ${news.length - 1} lugares`}: están en tu diario.`}
+            </p>
+            <button type="button" className="button primary wide" onClick={() => setNews([])}>
+              {last.place.km === ROUTE_KM ? 'Mirar atrás' : 'Seguir andando'}
+            </button>
+          </div>
+        )}
+      </Sheet>
+    </div>
+  );
+}
+
+const WEATHERS: { id: Weather; name: string }[] = [
+  { id: 'clear', name: 'Despejado' },
+  { id: 'rain', name: 'Lluvia' },
+  { id: 'mist', name: 'Niebla' },
+  { id: 'snow', name: 'Nieve' },
+];
+
+function DemoControls() {
+  const { demo, now, journey } = useTrip();
+  if (!demo) return null;
+  const hour = demo.hour ?? now.getHours() + now.getMinutes() / 60;
+  const clock = `${String(Math.floor(hour)).padStart(2, '0')}:${String(Math.round((hour % 1) * 60)).padStart(2, '0')}`;
+
+  return (
+    <div className="demo">
+      <p className="demo-head">
+        <strong>Modo de prueba</strong>
+        <button type="button" className="link-button" onClick={() => setDemo(null)}>
+          Salir
+        </button>
+      </p>
+      <label className="slider">
+        <span>Km {formatInt(journey.km)}</span>
+        <input type="range" min={0} max={ROUTE_KM} step={1} value={demo.km} onChange={(e) => setDemo({ ...demo, km: Number(e.target.value) })} />
+      </label>
+      <label className="slider">
+        <span>{clock} h</span>
+        <input type="range" min={0} max={23.75} step={0.25} value={hour} onChange={(e) => setDemo({ ...demo, hour: Number(e.target.value) })} />
+      </label>
+      <div className="segments" role="group" aria-label="Tiempo">
+        {WEATHERS.map((w) => (
+          <button key={w.id} type="button" aria-pressed={(demo.weather ?? 'clear') === w.id} onClick={() => setDemo({ ...demo, weather: w.id })}>
+            {w.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

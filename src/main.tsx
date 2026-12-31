@@ -1,0 +1,18 @@
+import './styles/fonts.css';
+import './styles/base.css';
+import './styles/components.css';
+import './styles/screens.css';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from './app/App';
+
+// Los mojones del paisaje y las etiquetas del mapa se miden y se dibujan en un lienzo:
+// la letra tiene que estar cargada antes.
+const faces = ['500 16px "Alegreya Sans"', '700 16px "Alegreya Sans"', '800 16px "Alegreya Sans"', '700 16px "Alegreya Variable"'];
+await Promise.all(faces.map((face) => document.fonts.load(face))).catch(() => undefined);
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
