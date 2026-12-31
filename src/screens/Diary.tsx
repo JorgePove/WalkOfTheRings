@@ -122,6 +122,7 @@ function NoteSheet({ editing, km, today, onClose }: { editing: Note | 'new' | nu
 
 function NoteForm({ note, km, today, onDone }: { note: Note | null; km: number; today: DateKey; onDone: () => void }) {
   const [text, setText] = useState(note?.text ?? '');
+  const [confirming, setConfirming] = useState(false);
   const clean = text.trim();
 
   const submit = (event: FormEvent) => {
@@ -146,12 +147,13 @@ function NoteForm({ note, km, today, onDone }: { note: Note | null; km: number; 
           type="button"
           className="button danger wide"
           onClick={() => {
+            if (!confirming) return setConfirming(true);
             deleteNote(note.id);
             onDone();
           }}
         >
           <Trash2 aria-hidden="true" />
-          Borrar nota
+          {confirming ? 'Sí, borrar para siempre' : 'Borrar nota'}
         </button>
       )}
     </form>

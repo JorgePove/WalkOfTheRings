@@ -23,6 +23,7 @@ _Última actualización: 2026-12-31_
 - Los pasos se escriben a mano: una web no puede leer el podómetro ni Health Connect.
 - Los datos están solo en el navegador de cada persona. No hay cuentas ni servidor.
 - El mapa enseña a una sola persona.
+- Hace falta conexión para abrir la web. En la APK los archivos irán dentro.
 - Solo se ha probado en el navegador de escritorio, simulando móvil, tableta y escritorio. Falta un móvil real.
 
 ## Ahora toca

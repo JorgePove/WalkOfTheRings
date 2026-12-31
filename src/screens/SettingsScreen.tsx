@@ -20,7 +20,8 @@ export function SettingsScreen() {
   const fileRef = useRef<HTMLInputElement>(null);
   const estimate = estimateStride(profile.heightCm);
   const [name, setName] = useState(profile.name);
-  useEffect(() => setName(profile.name), [profile.name]);
+  // Al recuperar una copia cambia el nombre; al escribir, se respeta el espacio final.
+  useEffect(() => setName((typed) => (typed.trim() === profile.name ? typed : profile.name)), [profile.name]);
 
   const exportData = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' }));

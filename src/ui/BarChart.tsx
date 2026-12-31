@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { formatInt } from '../domain/format';
 
 export interface Bar {
   id: string;
@@ -22,11 +21,18 @@ const TOP = 26;
 const AXIS = 26;
 const LEFT = 46;
 
-function niceMax(value: number): number {
-  if (value <= 0) return 1;
-  const power = 10 ** Math.floor(Math.log10(value));
-  const step = [1, 2, 4, 5, 10].find((s) => s * power >= value)!;
-  return step * power;
+const tickNumber = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+
+/** Marcas del eje: la escala más ajustada al valor con dos, tres o cuatro tramos redondos. */
+function niceTicks(value: number): number[] {
+  if (value <= 0) return [0, 1];
+  let best: number[] = [];
+  for (const parts of [2, 3, 4]) {
+    const power = 10 ** Math.floor(Math.log10(value / parts));
+    const step = power * [1, 2, 2.5, 5, 10].find((s) => s * power * parts >= value)!;
+    if (best.length === 0 || step * parts < best[best.length - 1]) best = Array.from({ length: parts + 1 }, (_, i) => i * step);
+  }
+  return best;
 }
 
 /** Columnas de una sola serie. Toca o enfoca una columna para leer su valor. */
@@ -44,20 +50,22 @@ export function BarChart({ bars, title, format, reference }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  const max = niceMax(Math.max(reference?.value ?? 0, ...bars.map((b) => b.value)));
+  // Un poco de aire sobre la meta, para que su línea no se confunda con la última marca.
+  const ticks = niceTicks(Math.max((reference?.value ?? 0) * 1.05, ...bars.map((b) => b.value)));
+  const max = ticks[ticks.length - 1];
   const plot = HEIGHT - TOP;
   const y = (value: number) => TOP + plot * (1 - value / max);
   const slot = (width - LEFT) / bars.length;
   const thick = Math.min(24, slot * 0.62);
   const compact = max >= 10_000;
-  const tick = (value: number) => (compact ? `${formatInt(value / 1000)} mil` : formatInt(value));
+  const tick = (value: number) => (compact && value > 0 ? `${tickNumber.format(value / 1000)} mil` : tickNumber.format(value));
   const best = bars.reduce((top, b, i) => (b.value > bars[top].value ? i : top), 0);
   const focus = active ?? (bars[best]?.value > 0 ? best : null);
 
   return (
     <div className="chart" ref={ref}>
       <svg width={width} height={HEIGHT + AXIS} role="group" aria-label={title} onPointerLeave={() => setActive(null)}>
-        {[0, max / 2, max].map((value) => (
+        {ticks.map((value) => (
           <g key={value} className="grid">
             <line x1={LEFT} x2={width} y1={y(value)} y2={y(value)} />
             <text x={LEFT - 8} y={y(value)} textAnchor="end" dominantBaseline="central">
