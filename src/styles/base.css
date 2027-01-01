@@ -158,6 +158,11 @@ svg.lucide {
   outline-offset: 2px;
 }
 
+/* Los títulos reciben el foco para que se lean primero, pero no se pulsan. */
+h2:focus-visible {
+  outline: none;
+}
+
 .muted {
   color: var(--ink-2);
   font-size: 1rem;

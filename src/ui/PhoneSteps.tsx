@@ -110,7 +110,7 @@ export function StepsSource() {
             <p className="hint">
               {counts
                 ? 'El móvil empieza a contar cuando das el permiso. Anda un poco con él encima y vuelve a mirar.'
-                : 'Tu Android no cuenta pasos sin ayuda. Instala una app que los cuente, como Google Fit o Samsung Health, y permítele guardarlos en Health Connect.'}
+                : 'Tu Android todavía no cuenta pasos por sí solo. Actualízalo desde los ajustes del móvil o instala una app que los cuente, como Samsung Health, y permítele guardarlos en Health Connect.'}
             </p>
           )}
           {unreadPast && (

@@ -20,7 +20,7 @@ Para seguir con un viaje empezado en la web: en la web, Ajustes, «Guardar copia
 De Health Connect, la parte de Android que guarda los datos de salud. La app solo lee, y solo pasos.
 
 - Desde Android 14, con las actualizaciones de Google Play al día, el móvil cuenta los pasos por sí mismo en cuanto una app tiene permiso para leerlos. Empieza a contar en ese momento.
-- También llegan los de un reloj o de otra app, como Google Fit o Samsung Health, si tienen permiso para guardarlos en Health Connect. No se cuentan dos veces.
+- También llegan los de un reloj o de otra app, como Google Health o Samsung Health, si tienen permiso para guardarlos en Health Connect. No se cuentan dos veces.
 - Con el permiso normal se ven los pasos desde 30 días antes de darlo. Si el viaje empezó antes, la app pide otro permiso más.
 - Se leen al abrir la app, al volver a ella y cada minuto mientras está en pantalla. Con la app cerrada no se lee nada.
 

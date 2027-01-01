@@ -19,7 +19,8 @@ export function Sheet({ open, onClose, title, grand, children }: Props) {
     const dialog = ref.current!;
     if (open && !dialog.open) {
       dialog.showModal();
-      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+      // Si no hay nada que rellenar, se empieza por el título y no por la X.
+      (dialog.querySelector<HTMLElement>('[data-autofocus]') ?? dialog.querySelector('h2'))?.focus();
     }
     if (!open && dialog.open) dialog.close();
   }, [open]);
@@ -35,7 +36,7 @@ export function Sheet({ open, onClose, title, grand, children }: Props) {
       {open && (
         <div className="sheet-body">
           <header className="sheet-head">
-            <h2 id={id} className={grand ? 'title' : undefined}>
+            <h2 id={id} className={grand ? 'title' : undefined} tabIndex={-1}>
               {title}
             </h2>
             <button type="button" className="icon-button" onClick={onClose} aria-label="Cerrar">

@@ -622,6 +622,17 @@
   line-height: 1;
 }
 
+/* Con el teclado abierto casi no queda cielo: el título, en una línea. */
+@media (max-width: 699px) and (max-height: 620px) {
+  .logo {
+    font-size: 1.75rem;
+  }
+
+  .logo + p {
+    display: none;
+  }
+}
+
 /* En pantallas anchas el panel flota sobre el mar y los botones van al otro lado. */
 @media (min-width: 700px) {
   .roster {
