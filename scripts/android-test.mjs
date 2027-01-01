@@ -121,8 +121,8 @@ class Page {
       else if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') this.problems.push(`${message.params.entry.text} ${message.params.entry.url ?? ''}`);
       else if (message.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(message.params.type)) this.problems.push(message.params.args.map((a) => a.value ?? a.description).join(' '));
     };
-    void this.send('Runtime.enable');
-    void this.send('Log.enable');
+    // Si la app se cierra antes de contestar, ya lo dirá el paso que la use.
+    for (const method of ['Runtime.enable', 'Log.enable']) this.send(method).catch(() => undefined);
   }
 
   send(method, params = {}) {
@@ -147,7 +147,7 @@ class Page {
 
   /** Lo que se lee: la hoja abierta o, si no hay ninguna, la pantalla. */
   text() {
-    return this.run(`([...document.querySelectorAll('dialog[open]')].at(-1) ?? document.querySelector('#root')).innerText`);
+    return this.run(`([...document.querySelectorAll('dialog[open]')].at(-1) ?? document.querySelector('#root'))?.innerText ?? ''`);
   }
 
   async reads(wanted, seconds = 15) {
@@ -281,9 +281,13 @@ const ask = (command) => {
   }
 };
 
-// Al cambiar de idioma, el emulador reinicia el sistema cuando ya parecía listo.
-for (let i = 0; i < 90 && !(ask('getprop persist.sys.locale') === 'es-ES' && /launcher/i.test(ask('dumpsys activity activities | grep -i resumedActivity')) && ask('pm path android')); i += 1) await sleep(1000);
-await sleep(3000);
+// El emulador reinicia el sistema para cambiar de idioma, cuando ya parecía listo.
+// Se espera a verlo en español y quieto en la pantalla de inicio.
+for (let i = 0, calm = 0; i < 150 && calm < 5; i += 1) {
+  const ready = ask('am get-config').includes('es-rES') && /launcher/i.test(ask('dumpsys activity activities | grep -i resumedActivity'));
+  calm = ready ? calm + 1 : 0;
+  await sleep(1000);
+}
 
 const sdk = Number(shell('getprop ro.build.version.sdk'));
 const hasHealth = sdk >= 34;

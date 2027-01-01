@@ -48,7 +48,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ['33', '34', '36.1', '37.2']
+        include:
+          - { api: '33', hour: 12 }
+          - { api: '34', hour: 22 }
+          - { api: '36.1', hour: 22 }
+          - { api: '37.2', hour: 12 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -61,7 +65,10 @@ jobs:
       - name: Arrancar el emulador
         env:
           IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
+          HOUR: ${{ matrix.hour }}
         run: |
+          # El paisaje cambia con la hora: unas pruebas son de día y otras de noche, se lancen cuando se lancen.
+          ZONE=$(printf 'Etc/GMT%+d' $((12 - (HOUR - $(date -u +%-H) + 36) % 24)))
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -74,7 +81,7 @@ jobs:
           sed -i -E '/^hw\.(lcd\.(width|height|density)|ramSize)/d' "$CONFIG"
           printf 'hw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280\nhw.ramSize=4096\n' >> "$CONFIG"
           nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-snapshot -no-boot-anim -no-metrics -gpu swiftshader_indirect -cores 4 \
-            -change-locale es-ES -timezone Europe/Madrid > emulador.log 2>&1 &
+            -change-locale es-ES -timezone "$ZONE" > emulador.log 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           timeout 400 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done' || { tail -50 emulador.log; exit 1; }
       - name: Recorrer la app

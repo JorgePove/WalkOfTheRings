@@ -95,7 +95,7 @@ Las ramas de prueba se borran después de mirarlas.
 
 Google está empezando a exigir que quien hace una app se registre, también si se reparte fuera de su tienda. Afecta primero a unos pocos países y se irá ampliando durante 2027. Una app sin registrar se seguirá pudiendo instalar, pero con más pasos: activar el modo de desarrollador, confirmarlo, reiniciar y esperar un día.
 
-Para grupos pequeños hay una cuenta gratuita de distribución limitada, de hasta 50 móviles. Solo la puede crear el usuario, con su cuenta de Google. Ahí se registran el nombre interno de la app y la huella de la clave.
+Para grupos pequeños hay una cuenta gratuita de distribución limitada, de hasta 50 móviles. Solo la puede crear el usuario, con su cuenta de Google. Ahí se registran el nombre interno de la app y la huella de la clave, y cada móvil se autoriza con un enlace o un código QR.
 
 - [Qué cambia y cuándo](https://developer.android.com/developer-verification)
 - [Cuenta de distribución limitada](https://developer.android.com/developer-verification/guides/limited-distribution)

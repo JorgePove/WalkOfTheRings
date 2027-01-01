@@ -8,6 +8,7 @@
   },
   "plugins": {
     "SystemBars": {
+      "style": "DARK",
       "insetsHandling": "native",
       "initialViewportFitValueHint": "cover"
     }

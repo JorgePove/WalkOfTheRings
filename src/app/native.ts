@@ -22,6 +22,9 @@ export function startApp() {
     if (code) location.hash = `#/unirse/${code}`;
   });
 
+  // Mientras se ve la pantalla de inicio, la hora y la batería van en claro. Desde aquí siguen el tema del móvil.
+  void SystemBars.setStyle({ style: SystemBarsStyle.Default });
+
   // En el segundo fotograma ya está dibujado el paisaje.
   requestAnimationFrame(() => requestAnimationFrame(() => void Phone.ready()));
 }
