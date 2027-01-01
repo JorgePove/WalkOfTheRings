@@ -139,6 +139,15 @@ textarea {
   color: inherit;
 }
 
+/* Al mantener pulsado un botón o un enlace no se selecciona su texto. */
+button,
+a,
+label,
+summary {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 button {
   cursor: pointer;
 }

@@ -47,7 +47,7 @@ function nodes() {
 }
 
 const labels = () => nodes().map((n) => n.label).filter(Boolean);
-const press = ({ x, y }) => shell(`input tap ${x} ${y}`);
+const press = ({ x, y }, hold) => shell(hold ? `input swipe ${x} ${y} ${x} ${y} ${hold}` : `input tap ${x} ${y}`);
 
 /** Espera a que aparezca algo en una pantalla de Android. */
 async function see(wanted, seconds = 15) {
@@ -158,8 +158,8 @@ class Page {
     }
   }
 
-  /** Toca con el dedo el botón o enlace que lleva ese texto. */
-  async tap(name) {
+  /** Toca con el dedo el botón o enlace que lleva ese texto. Con `hold`, lo mantiene pulsado esos milisegundos. */
+  async tap(name, hold) {
     const find = `(() => {
       const root = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document;
       const all = [...root.querySelectorAll('button, a, label, input, textarea')];
@@ -180,7 +180,7 @@ class Page {
     await sleep(350);
     const at = await this.run(find);
     this.#corner ??= nodes().find((n) => n.type === 'android.webkit.WebView') ?? null;
-    press({ x: Math.round(at.x + (this.#corner?.x1 ?? 0)), y: Math.round(at.y + (this.#corner?.y1 ?? 0)) });
+    press({ x: Math.round(at.x + (this.#corner?.x1 ?? 0)), y: Math.round(at.y + (this.#corner?.y1 ?? 0)) }, hold);
     await sleep(700);
   }
 
@@ -436,6 +436,13 @@ await step('Sucesos pendientes', async () => {
   const text = await page.text();
   await dismiss();
   return text.slice(0, 60).replace(/\s*\n\s*/g, ' | ');
+});
+
+await step('Mantener pulsado un botón no selecciona su texto', async () => {
+  await page.tap(hasHealth ? 'Añadir pasos' : 'Anotar pasos', 1200);
+  const selected = await page.run('getSelection().toString()');
+  check(!selected, `se selecciona «${selected}»`);
+  await dismiss();
 });
 
 if (hasHealth) {
