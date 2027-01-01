@@ -618,7 +618,7 @@ if (hasHealth) {
     shot('sin-permiso');
     await page.tap('Permitir');
     await sleep(2500);
-    await tapNative(/:id\/dont_allow$|^(No permitir|Don.t allow)$/);
+    await tapNative(/:id\/dont_allow$|^(No permitir|Don.t allow|Cancelar|Cancel)$/);
     await page.reads('La app no tiene permiso para leer los pasos.');
     shot('permiso-negado');
     await page.tap('Abrir Health Connect');
