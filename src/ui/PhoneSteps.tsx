@@ -93,7 +93,7 @@ export function StepsSource() {
       <h2>Pasos del móvil</h2>
       {access === 'denied' && (
         <>
-          <p>{refused ? 'La app no tiene permiso para leerlos. Dáselo en Health Connect, que también se llama Salud conectada: entra en los permisos de aplicaciones y elige Walk Of The Rings.' : 'Da permiso para leerlos y avanzarás solo con llevar el móvil encima.'}</p>
+          <p>{refused ? 'La app no tiene permiso para leerlos. Dáselo en Health Connect, que también se llama Salud conectada: busca ahí Walk Of The Rings y deja que lea los pasos.' : 'Da permiso para leerlos y avanzarás solo con llevar el móvil encima.'}</p>
           <div>
             <AllowButton primary />
           </div>

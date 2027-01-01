@@ -234,6 +234,10 @@ async function step(name, work) {
   } catch (error) {
     results.push(false);
     log(`FALLA ${name}: ${error.message}`);
+    if (ask('echo sigue') !== 'sigue') {
+      log('El emulador se ha caído.');
+      process.exit(2);
+    }
     try {
       shot('fallo');
       // El paso siguiente empieza con la app recién abierta.
@@ -621,7 +625,7 @@ if (hasHealth) {
     await sleep(2500);
     shot('health-connect');
     check(/health/i.test(inFront()), `no se abre Health Connect, sino ${inFront()}`);
-    // Más abajo están los permisos de cada app, como dice la ayuda de Ajustes.
+    // La ayuda de Ajustes dice que se busque ahí la app. Según la versión, sale arriba o entre los permisos, más abajo.
     shell('input swipe 360 1300 360 300 400');
     await sleep(1200);
     shot('health-connect-permisos');

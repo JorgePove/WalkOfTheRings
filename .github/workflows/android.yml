@@ -62,7 +62,7 @@ jobs:
         with:
           name: apk
           path: apk
-      - name: Arrancar el emulador
+      - name: Preparar el emulador
         env:
           IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
         run: |
@@ -77,12 +77,23 @@ jobs:
           CONFIG=$(find ~/.android ~/.config/.android -name config.ini -path '*prueba.avd*' 2> /dev/null | head -1)
           sed -i -E '/^hw\.(lcd\.(width|height|density)|ramSize)/d' "$CONFIG"
           printf 'hw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280\nhw.ramSize=4096\n' >> "$CONFIG"
+          cat > arrancar.sh <<'FIN'
           nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-snapshot -no-boot-anim -no-metrics -gpu swiftshader_indirect -cores 4 \
-            -change-locale es-ES > emulador.log 2>&1 &
-          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+            -wipe-data -change-locale es-ES > emulador.log 2>&1 &
           timeout 400 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done' || { tail -50 emulador.log; exit 1; }
+          FIN
       - name: Recorrer la app
-        run: PATH="$ANDROID_HOME/platform-tools:$PATH" node scripts/android-test.mjs apk capturas ${{ matrix.hour }}
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          for intento in 1 2 3; do
+            rm -rf capturas
+            bash arrancar.sh
+            resultado=0
+            node scripts/android-test.mjs apk capturas ${{ matrix.hour }} || resultado=$?
+            # Con un 2, lo que se ha caído es el emulador: se arranca otro y se empieza de nuevo.
+            [ "$resultado" = 2 ] || exit "$resultado"
+          done
+          exit 1
       - name: Guardar las capturas en una rama
         if: always()
         run: |

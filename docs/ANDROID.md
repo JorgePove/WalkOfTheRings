@@ -15,6 +15,13 @@ Es la misma web dentro de una app hecha con [Capacitor](https://capacitorjs.com)
 
 Para seguir con un viaje empezado en la web: en la web, Ajustes, «Guardar copia». En la app, «Recuperar una copia», antes de crear el caminante.
 
+### Si los pasos no suben
+
+1. Anda un poco y espera unos minutos. El móvil los apunta por tandas, como mucho una vez por minuto, y no cuenta los de antes de dar el permiso.
+2. En la app, Ajustes, «Pasos del móvil» dice si falta el permiso o si el móvil no cuenta por sí solo.
+3. Actualiza el móvil. En los ajustes de Android hay también una «Actualización del sistema de Google Play», que es la que trae el contador.
+4. Si usas un reloj, Samsung Health o Google Health, permite en los ajustes de esa app que guarde los pasos en Health Connect.
+
 ## De dónde salen los pasos
 
 De Health Connect, la parte de Android que guarda los datos de salud. La app solo lee, y solo pasos.

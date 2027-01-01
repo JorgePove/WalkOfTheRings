@@ -30,6 +30,7 @@ _Última actualización: 2027-01-01_
   - **Pasos automáticos** de Health Connect, sumados a los que se añaden a mano. Se leen al abrir la app, al volver a ella y cada minuto.
   - Permiso explicado en la bienvenida, y avisos en Camino y en Ajustes si falta, se quita o falla la lectura.
   - El viaje empezado en la web se sigue en la app con una copia, también desde la bienvenida.
+  - Cada cambio se guarda al momento en un archivo de la app: no se pierde nada aunque se cierre justo después.
   - Compartir con el menú de Android, guardar y recuperar archivos, botón Atrás, barra de estado, icono y pantalla de inicio propios.
   - Las invitaciones se abren en la web y pasan a la app con un botón.
   - Aviso dentro de la app cuando hay una versión nueva.
@@ -38,7 +39,7 @@ _Última actualización: 2027-01-01_
 
 ## Limitaciones actuales
 
-- **Sin probar en un móvil real.** En el emulador se ha comprobado la lectura con pasos inventados, pero no tiene contador: falta ver que el móvil cuenta por sí mismo.
+- **Sin probar en un móvil real.** En el emulador se ha comprobado la lectura con pasos inventados. Como no tiene contador, falta ver que el móvil cuenta por sí mismo; Health Connect sí anuncia que empezará a hacerlo al dar el permiso.
 - Con la app cerrada no se leen los pasos. No se pierden: se leen al abrirla.
 - Los datos están solo en el dispositivo de cada persona. No hay cuentas ni servidor.
 - Las posiciones de los amigos son las del último enlace que mandaron.
