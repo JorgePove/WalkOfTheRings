@@ -53,11 +53,13 @@ class StepsPlugin : Plugin() {
     /** Abre la pantalla de permisos de Android. Con `past` pide además los pasos de hace más de 30 días. */
     @PluginMethod
     fun request(call: PluginCall) {
-        val health = health() ?: return status(call)
-        val past = call.getBoolean("past") == true &&
-            health.features.getFeatureStatus(HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
-        asking = call
-        asker.launch(if (past) setOf(READ, PAST) else setOf(READ))
+        call.attempt {
+            val health = health() ?: return status(call)
+            val past = call.getBoolean("past") == true &&
+                health.features.getFeatureStatus(HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
+            asker.launch(if (past) setOf(READ, PAST) else setOf(READ))
+            asking = call
+        }
     }
 
     /** Total de cada día entre dos fechas, sin contar dos veces lo que han medido varias apps. */
@@ -77,16 +79,13 @@ class StepsPlugin : Plugin() {
         JSObject().put("days", days)
     }
 
-    /** Abre los permisos de esta app en Health Connect. */
+    /** Abre Health Connect. Los permisos de una app concreta solo los puede abrir el sistema. */
     @PluginMethod
     fun openSettings(call: PluginCall) {
-        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            Intent("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS").putExtra(Intent.EXTRA_PACKAGE_NAME, context.packageName)
-        } else {
-            Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS)
+        call.attempt {
+            activity.startActivity(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
+            call.resolve()
         }
-        activity.startActivity(intent)
-        call.resolve()
     }
 
     private fun health(): HealthConnectClient? =
@@ -99,11 +98,7 @@ class StepsPlugin : Plugin() {
 
     private fun answer(call: PluginCall, work: suspend (HealthConnectClient?) -> JSObject) {
         scope.launch {
-            try {
-                call.resolve(work(health()))
-            } catch (error: Exception) {
-                call.reject(error.message ?: error.toString(), error)
-            }
+            call.attempt { call.resolve(work(health())) }
         }
     }
 

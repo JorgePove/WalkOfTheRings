@@ -70,7 +70,7 @@ const today = () => shell('date +%F');
 const daysAgo = (n) => new Date(Date.parse(today()) - n * 86_400_000).toISOString().slice(0, 10);
 
 async function walk(day, steps) {
-  shell('logcat -c');
+  shell('logcat -b main -c');
   shell(`am broadcast --include-stopped-packages -n ${DEV}/${APP}.FakeStepsReceiver --es day ${day} --ei steps ${steps}`);
   for (let i = 0; i < 40; i += 1) {
     const line = shell('logcat -d -s FakeSteps').split('\n').find((l) => l.includes(day));
@@ -610,12 +610,13 @@ if (hasHealth) {
     await page.tap('Permitir');
     await sleep(2500);
     await tapNative(/:id\/dont_allow$|^(No permitir|Don.t allow)$/);
-    await page.reads('Sin tu permiso, la app no puede leer los pasos.');
+    await page.reads('La app no tiene permiso para leer los pasos.');
     shot('permiso-negado');
-    await page.tap('Abrir ajustes');
+    await page.tap('Abrir Health Connect');
     await sleep(2500);
-    shot('ajustes-de-android');
-    log(`      Ajustes: ${labels().join(' | ')}`);
+    shot('health-connect');
+    log(`      Health Connect: ${labels().join(' | ')}`);
+    check(/health/i.test(inFront()), `no se abre Health Connect, sino ${inFront()}`);
     shell(`pm grant ${APP} ${READ_STEPS}`);
     await open();
     await page.reads('Añadir');
@@ -657,6 +658,11 @@ await step('Ritmo del dibujo', async () => {
     times.sort((a, b) => a - b);
     return 'lienzo de ' + canvas.width + '×' + canvas.height + ', mediana ' + times[45].toFixed(0) + ' ms por fotograma, el peor ' + times.at(-1).toFixed(0);
   })()`);
+});
+
+await step('Ningún cierre inesperado', () => {
+  const crashes = shell('logcat -b crash -d').split('\n').filter((line) => line.includes(APP));
+  check(!crashes.length, crashes.slice(0, 5).join('\n'));
 });
 
 log(`Errores de la página: ${page.problems.length ? `\n${page.problems.join('\n')}` : 'ninguno'}`);

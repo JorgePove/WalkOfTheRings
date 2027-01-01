@@ -11,7 +11,7 @@ function AllowButton({ primary }: { primary?: boolean }) {
   const { refused } = useHealth();
   return (
     <button type="button" className={primary ? 'button primary' : 'button'} onClick={() => (refused ? openHealthSettings() : void allowSteps())}>
-      {refused ? 'Abrir ajustes' : 'Permitir'}
+      {refused ? 'Abrir Health Connect' : 'Permitir'}
     </button>
   );
 }
@@ -23,7 +23,7 @@ export function TrailNotice() {
   if (access === 'denied') {
     return (
       <Notice icon={Footprints} action={<AllowButton primary />}>
-        {refused ? 'Sin tu permiso, la app no puede leer los pasos.' : 'Tu móvil puede contar los pasos por ti.'}
+        {refused ? 'La app no tiene permiso para leer los pasos.' : 'Tu móvil puede contar los pasos por ti.'}
       </Notice>
     );
   }
@@ -93,7 +93,7 @@ export function StepsSource() {
       <h2>Pasos del móvil</h2>
       {access === 'denied' && (
         <>
-          <p>{refused ? 'Sin tu permiso, la app no puede leer los pasos. Dalo en los ajustes de Health Connect.' : 'Da permiso para leerlos y avanzarás solo con llevar el móvil encima.'}</p>
+          <p>{refused ? 'La app no tiene permiso para leerlos. Dáselo en Health Connect, que también se llama Salud conectada: entra en los permisos de aplicaciones y elige Walk Of The Rings.' : 'Da permiso para leerlos y avanzarás solo con llevar el móvil encima.'}</p>
           <div>
             <AllowButton primary />
           </div>
@@ -132,7 +132,7 @@ export function StepsSource() {
               </button>
             )}
             <button type="button" className="button" onClick={openHealthSettings}>
-              Ver permisos
+              Abrir Health Connect
             </button>
           </div>
         </>
