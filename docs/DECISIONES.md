@@ -18,6 +18,7 @@ El usuario autorizó crearla con esa condición. Por eso la app se genera y se f
 - Un total escrito antes de conectar el móvil no se suma: serían los mismos pasos dos veces. Vale el mayor.
 - El día en que se da el permiso, lo escrito hasta entonces sí se suma, porque el móvil empieza a contar en ese momento.
 - Si se quita el permiso o se cambia de móvil, cada día conserva su total.
+- Si se deniega el permiso, el botón abre Health Connect, sin ir directo a los permisos de la app: esa pantalla solo la puede abrir el sistema, e intentarlo cierra la app.
 - La app solo pide permiso para leer pasos. Hay un complemento oficial de Capacitor para esto, pero pide muchos más datos de salud; el código propio son unas cien líneas (`StepsPlugin.kt`).
 
 _Elegido por Claude; se puede cambiar._

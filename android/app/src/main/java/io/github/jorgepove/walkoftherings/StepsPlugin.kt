@@ -57,8 +57,8 @@ class StepsPlugin : Plugin() {
             val health = health() ?: return status(call)
             val past = call.getBoolean("past") == true &&
                 health.features.getFeatureStatus(HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
-            asker.launch(if (past) setOf(READ, PAST) else setOf(READ))
             asking = call
+            asker.launch(if (past) setOf(READ, PAST) else setOf(READ))
         }
     }
 

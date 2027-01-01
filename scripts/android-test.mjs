@@ -669,4 +669,5 @@ log(`Errores de la página: ${page.problems.length ? `\n${page.problems.join('\n
 writeFileSync(join(out, 'registro.txt'), shell(`logcat -d -v time | grep -iE "AndroidRuntime|FATAL|ANR in|${APP}|Capacitor|chromium" | tail -400 || true`));
 const failed = results.filter((ok) => !ok).length;
 log(`${results.length - failed} de ${results.length} pasos bien`);
-process.exitCode = failed ? 1 : 0;
+// La conexión con la página sigue abierta y el programa no terminaría solo.
+process.exit(failed ? 1 : 0);

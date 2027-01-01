@@ -82,7 +82,7 @@ El resto es la web. Después de cambiarla hay que compilarla y copiarla (`npm ru
 ## Probar
 
 - **En el navegador:** http://localhost:5190/?app enseña la app con un móvil inventado. Con `&no` rechaza el permiso, con `&sin` no hay Health Connect, con `&viejo` no cuenta pasos y con `&roto` falla la lectura.
-- **En un Android:** este PC no puede ejecutar un emulador porque tiene apagada la virtualización en la BIOS. Al subir la rama `android`, la acción «Probar la app de Android» recorre la app en emuladores de Android 13, 14, 16 y 17, unos de día y otros de noche (`scripts/android-test.mjs`). Tarda unos diez minutos y deja el resultado y las capturas en ramas `prueba-<número>-<versión>`:
+- **En un Android:** este PC no puede ejecutar un emulador porque tiene apagada la virtualización en la BIOS. Al subir la rama `android`, la acción «Probar la app de Android» recorre la app en emuladores de Android 13, 14, 16 y 17, unos de día y otros de noche (`scripts/android-test.mjs`). También comprueba que la app no se cierra sola en ningún momento. Tarda unos nueve minutos y deja el resultado y las capturas en ramas `prueba-<número>-<versión>`:
 
 ```sh
 git push origin main:android
