@@ -71,6 +71,7 @@ En el PC actual todo está en `D:\Android`, sin instalar nada en Windows. Esa ca
 | `…/MainActivity.kt` | Arranque y pantalla de inicio |
 | `…/StepsPlugin.kt` | Permiso y lectura de pasos. Lo usa `src/data/health.ts` |
 | `…/PhonePlugin.kt` | Compartir y guardar archivos. Lo usa `src/data/phone.ts` |
+| `…/TripFile.kt` | El viaje, en un archivo. Lo usa `src/data/store.ts` |
 | `…/PrivacyActivity.kt` | Qué hace la app con los pasos. Health Connect obliga a tenerla |
 | `android/app/src/debug/` | Solo en la copia de desarrollo: apunta pasos inventados |
 | `src/data/platform.ts` | Saber si es la app o la web, y los enlaces de descarga |

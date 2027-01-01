@@ -22,6 +22,8 @@ inline fun PluginCall.attempt(work: () -> Unit) {
 /** Lo que una página no puede hacer sola dentro de una app. */
 @CapacitorPlugin(name = "Phone")
 class PhonePlugin : Plugin() {
+    override fun load() = bridge.webView.addJavascriptInterface(TripFile(context.filesDir), "AndroidTrip")
+
     /** La web ya tiene algo que enseñar. En cuanto se pueda dibujar, se retira la pantalla de inicio. */
     @PluginMethod
     fun ready(call: PluginCall) {

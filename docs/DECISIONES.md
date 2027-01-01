@@ -23,6 +23,10 @@ El usuario autorizó crearla con esa condición. Por eso la app se genera y se f
 
 _Elegido por Claude; se puede cambiar._
 
+## 2027-01-01: En la app, el viaje se guarda en un archivo propio
+
+Lo que guarda una página tarda unos segundos en llegar al disco. En las pruebas, al cerrar la app justo después de añadir pasos, se perdían. Ahora cada cambio se escribe al momento en un archivo de la app (`TripFile.kt`), con el mismo contenido que una copia de seguridad. La web sigue usando el almacenamiento del navegador. _Elegido por Claude; se puede cambiar._
+
 ## 2027-01-01: La app de Android es la misma web, dentro de Capacitor
 
 Una sola base de código: lo que se cambia en la web llega a la app. El código propio de Android se limita a lo que una web no puede hacer: leer pasos, compartir, guardar archivos y recibir enlaces. La app lleva todo dentro y funciona sin conexión. _Elegido por Claude; se puede cambiar._

@@ -189,7 +189,7 @@ class Page {
   }
 
   data() {
-    return this.run(`JSON.parse(localStorage.getItem('walk-of-the-rings'))`);
+    return this.run('JSON.parse(AndroidTrip.load())');
   }
 }
 
@@ -454,16 +454,31 @@ if (hasHealth) {
     await page.reads('9.800 pasos hoy', 80);
     shot('al-minuto');
   });
-
-  await step('Añadir los pasos dados sin el móvil', async () => {
-    await page.tap('Añadir pasos');
-    await page.tap('+1.000');
-    await sleep(500);
-    shot('anadir');
-    await page.tap('Guardar');
-    await page.reads('10.800 pasos hoy');
-  });
 }
+
+await step('Añadir pasos a mano y cerrar la app justo después', async () => {
+  await page.tap(hasHealth ? 'Añadir pasos' : 'Anotar pasos');
+  await page.tap('+1.000');
+  await sleep(500);
+  shot('anadir');
+  await page.tap('Guardar');
+  close();
+  await open();
+  await sleep(1500);
+  await dismiss();
+  await page.reads(hasHealth ? '10.800 pasos hoy' : '1.000 pasos hoy');
+});
+
+await step('Ampliar el mapa con dos dedos', async () => {
+  await dismiss();
+  await page.go('mapa');
+  await page.reads(/Tierra Media/);
+  await page.run(`document.querySelector('.map-head .segments button[aria-pressed="false"]')?.innerText.includes('Tierra') && document.querySelector('.map-head .segments button[aria-pressed="false"]').click(); new Promise((done) => setTimeout(done, 1500))`);
+  shot('tierra-media');
+  await page.send('Input.synthesizePinchGesture', { x: 200, y: 400, scaleFactor: 2.5, gestureSourceType: 'touch' });
+  await sleep(1500);
+  shot('tierra-media-ampliada');
+});
 
 // Lo que queda no depende del movimiento del paisaje, y sin él el emulador va mucho más deprisa.
 await step('Con las animaciones del móvil quitadas', async () => {
@@ -471,6 +486,7 @@ await step('Con las animaciones del móvil quitadas', async () => {
   close();
   await open();
   check(await page.run(`matchMedia('(prefers-reduced-motion: reduce)').matches`), 'la web no se entera');
+  await page.reads('pasos hoy');
 });
 
 await step('Botón Atrás', async () => {
@@ -520,17 +536,6 @@ await step('Invitación con la app cerrada, desde el botón de la web', async ()
   await page.tap('Actualizar en mi mapa');
   await back();
   check((await page.data()).companions.find((c) => c.name === 'Marta').km === 97, 'no se ha actualizado');
-});
-
-await step('Ampliar el mapa con dos dedos', async () => {
-  await dismiss();
-  await page.go('mapa');
-  await page.reads(/Tierra Media/);
-  await page.run(`document.querySelector('.map-head .segments button[aria-pressed="false"]')?.innerText.includes('Tierra') && document.querySelector('.map-head .segments button[aria-pressed="false"]').click(); new Promise((done) => setTimeout(done, 1500))`);
-  shot('tierra-media');
-  await page.send('Input.synthesizePinchGesture', { x: 200, y: 400, scaleFactor: 2.5, gestureSourceType: 'touch' });
-  await sleep(1500);
-  shot('tierra-media-ampliada');
 });
 
 await step('Cada pantalla', async () => {
@@ -615,8 +620,12 @@ if (hasHealth) {
     await page.tap('Abrir Health Connect');
     await sleep(2500);
     shot('health-connect');
-    log(`      Health Connect: ${labels().join(' | ')}`);
     check(/health/i.test(inFront()), `no se abre Health Connect, sino ${inFront()}`);
+    // Más abajo están los permisos de cada app, como dice la ayuda de Ajustes.
+    shell('input swipe 360 1300 360 300 400');
+    await sleep(1200);
+    shot('health-connect-permisos');
+    log(`      Health Connect: ${labels().join(' | ')}`);
     shell(`pm grant ${APP} ${READ_STEPS}`);
     await open();
     await page.reads('Añadir');
@@ -647,7 +656,7 @@ await step('Ritmo del dibujo', async () => {
   await open();
   return page.run(`(async () => {
     location.hash = '#/camino';
-    await new Promise((done) => setTimeout(done, 1500));
+    await new Promise((done) => setTimeout(done, 5000));
     const canvas = document.querySelector('.landscape');
     const times = [];
     let last = performance.now();

@@ -48,6 +48,12 @@ export const LIMITS = {
 } as const;
 
 const KEY = 'walk-of-the-rings';
+
+/** En la app, el viaje va a un archivo (`TripFile.kt`): el navegador tarda unos segundos en llevar al disco lo que guarda una página. */
+const file = typeof window === 'undefined' ? undefined : (window as { AndroidTrip?: { load(): string | null; save(text: string): void } }).AndroidTrip;
+const readText = () => (file ? file.load() : localStorage.getItem(KEY));
+const writeText = (text: string) => (file ? file.save(text) : localStorage.setItem(KEY, text));
+
 const EMPTY: AppData = { version: 1, profile: null, days: {}, phone: null, notes: [], companions: [], seenKm: 0 };
 
 const within = (value: unknown, [min, max]: readonly [number, number]): value is number =>
@@ -131,12 +137,12 @@ function parseText(text: string): AppData | null {
 
 function load(): AppData {
   try {
-    const text = localStorage.getItem(KEY);
+    const text = readText();
     if (!text) return EMPTY;
     const data = parseText(text);
     if (data) {
       // Los datos de versiones anteriores no traen identificador: se guarda el que se acaba de crear.
-      if (data.profile && !text.includes(`"id":"${data.profile.id}"`)) localStorage.setItem(KEY, JSON.stringify(data));
+      if (data.profile && !text.includes(`"id":"${data.profile.id}"`)) writeText(JSON.stringify(data));
       return data;
     }
     // Datos ilegibles: se apartan en lugar de sobrescribirlos.
@@ -166,7 +172,7 @@ export function update(change: (data: AppData) => AppData) {
   if (next === state) return;
   state = next;
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    writeText(JSON.stringify(state));
     saved = true;
   } catch {
     saved = false;

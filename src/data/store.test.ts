@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getData, parseData, replaceData, saveReading, setSteps, stopCounting, strideOf } from './store';
 
 const valid = {
@@ -80,5 +80,27 @@ describe('pasos que cuenta el móvil', () => {
     expect(getData().days['2027-01-02']).toEqual({ steps: 150_000, source: 'manual' });
     setSteps('2027-01-02', 900);
     expect(getData().days['2027-01-02']).toEqual({ steps: 900, source: 'manual' });
+  });
+});
+
+describe('dentro de la app', () => {
+  it('guarda el viaje en su archivo, no en el navegador, y lo encuentra al volver a abrir', async () => {
+    let text: string | null = null;
+    vi.stubGlobal('window', { AndroidTrip: { load: () => text, save: (next: string) => (text = next) }, addEventListener: () => undefined });
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => expect.unreachable() });
+    try {
+      vi.resetModules();
+      const app = await import('./store');
+      expect(app.getData().profile).toBeNull();
+      app.createProfile({ name: 'Ana', cloak: 'musgo', heightCm: 168 });
+      app.setSteps('2027-01-01', 5000);
+
+      vi.resetModules();
+      const reopened = await import('./store');
+      expect(reopened.getData()).toEqual(app.getData());
+      expect(reopened.getData().days['2027-01-01'].steps).toBe(5000);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
