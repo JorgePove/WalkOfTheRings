@@ -2,7 +2,7 @@
  * Recorre la app en un emulador de Android, como lo haría una persona, y deja capturas de cada paso.
  * Lo usa la acción «Probar la app de Android» (.github/workflows/android.yml).
  *
- * node scripts/android-test.mjs <carpeta con las dos copias de la app> <carpeta para las capturas>
+ * node scripts/android-test.mjs <carpeta con las dos copias de la app> <carpeta para las capturas> <hora del día>
  *
  * La copia de desarrollo solo sirve para apuntar pasos inventados en Health Connect. La que se prueba es la de verdad.
  */
@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [apks, out] = process.argv.slice(2);
+const [apks, out, hour] = process.argv.slice(2);
 const APP = 'io.github.jorgepove.walkoftherings';
 const DEV = `${APP}.debug`;
 const READ_STEPS = 'android.permission.health.READ_STEPS';
@@ -289,6 +289,10 @@ for (let i = 0, calm = 0; i < 150 && calm < 5; i += 1) {
   await sleep(1000);
 }
 
+// El paisaje cambia con la hora: unas pruebas son de día y otras de noche, se lancen cuando se lancen.
+const shift = ((Number(hour) - new Date().getUTCHours() + 36) % 24) - 12;
+shell(`cmd alarm set-timezone Etc/GMT${shift > 0 ? '-' : '+'}${Math.abs(shift)}`);
+
 const sdk = Number(shell('getprop ro.build.version.sdk'));
 const hasHealth = sdk >= 34;
 log(`Android ${ask('getprop ro.build.version.release')} (API ${sdk}, extensión ${ask('getprop build.version.extensions.u') || '-'}), ${ask('dumpsys webviewupdate | grep "Current WebView"')}`);
@@ -379,8 +383,9 @@ if (hasHealth) {
   });
 }
 
-const copy = `walk-of-the-rings-${today()}.json`;
+let copy;
 await step('Guardar una copia', async () => {
+  copy = `walk-of-the-rings-${today()}.json`;
   await page.go('ajustes');
   await page.tap('Guardar copia');
   await see(/^(Guardar|GUARDAR|Save|SAVE)$/, 12);
@@ -459,6 +464,14 @@ if (hasHealth) {
     await page.reads('10.800 pasos hoy');
   });
 }
+
+// Lo que queda no depende del movimiento del paisaje, y sin él el emulador va mucho más deprisa.
+await step('Con las animaciones del móvil quitadas', async () => {
+  shell('settings put global animator_duration_scale 0');
+  close();
+  await open();
+  check(await page.run(`matchMedia('(prefers-reduced-motion: reduce)').matches`), 'la web no se entera');
+});
 
 await step('Botón Atrás', async () => {
   await dismiss();
@@ -627,8 +640,11 @@ await step('Instalar encima conserva los datos', async () => {
   check(JSON.stringify((await page.data()).profile) === before, 'el perfil ha cambiado');
 });
 
-await step('Ritmo del dibujo', () =>
-  page.run(`(async () => {
+await step('Ritmo del dibujo', async () => {
+  shell('settings put global animator_duration_scale 1');
+  close();
+  await open();
+  return page.run(`(async () => {
     location.hash = '#/camino';
     await new Promise((done) => setTimeout(done, 1500));
     const canvas = document.querySelector('.landscape');
@@ -640,8 +656,8 @@ await step('Ritmo del dibujo', () =>
     });
     times.sort((a, b) => a - b);
     return 'lienzo de ' + canvas.width + '×' + canvas.height + ', mediana ' + times[45].toFixed(0) + ' ms por fotograma, el peor ' + times.at(-1).toFixed(0);
-  })()`),
-);
+  })()`);
+});
 
 log(`Errores de la página: ${page.problems.length ? `\n${page.problems.join('\n')}` : 'ninguno'}`);
 writeFileSync(join(out, 'registro.txt'), shell(`logcat -d -v time | grep -iE "AndroidRuntime|FATAL|ANR in|${APP}|Capacitor|chromium" | tail -400 || true`));

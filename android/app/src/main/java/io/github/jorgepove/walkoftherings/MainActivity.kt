@@ -21,12 +21,12 @@ class MainActivity : BridgeActivity() {
         registerPlugin(PhonePlugin::class.java)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        paintBackground()
     }
 
-    /** Retira la pantalla de inicio. */
+    /** Retira la pantalla de inicio. Hasta ahora el fondo de la web era del mismo color (capacitor.config.json). */
     fun showWeb() {
         webPainted = true
+        paintBackground()
         val screen = splash ?: return
         splash = null
         screen.view.animate().alpha(0f).setDuration(SPLASH_FADE_MS).withEndAction(screen::remove)
@@ -34,10 +34,10 @@ class MainActivity : BridgeActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        paintBackground()
+        if (webPainted) paintBackground()
     }
 
-    /** Con el color del tema no hay destellos al arrancar ni al abrir el teclado. */
+    /** Con el color del tema no hay destellos al abrir el teclado. */
     private fun paintBackground() {
         bridge?.webView?.setBackgroundColor(getColor(R.color.background))
     }
