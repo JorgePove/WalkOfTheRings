@@ -22,7 +22,7 @@ export function Welcome() {
   const [name, setName] = useState('');
   const [height, setHeight] = useState(170);
   const [cloak, setCloak] = useState<CloakId>('arcilla');
-  const [tone, setTone] = useState<'light' | 'dark'>('light');
+  const [tone, setTone] = useState<'light' | 'dark' | null>(null);
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
@@ -42,7 +42,7 @@ export function Welcome() {
   return (
     <div className="trail welcome">
       <Landscape km={0} from={0} date={now} weather="clear" cloak={cloakColor(cloak)} inset={inset} label="Colinas verdes al principio del camino, con tu caminante preparado para salir." onTone={setTone} />
-      <header className="trail-head" data-tone={tone}>
+      <header className="trail-head" data-tone={tone ?? undefined}>
         <div>
           {/* En esta letra, la mayúscula del final cierra el título como un logotipo. */}
           <h1 className="logo" aria-label="Walk of the Rings">

@@ -1,11 +1,11 @@
 package io.github.jorgepove.walkoftherings
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 
 /** Qué hace la app con los pasos. Android la abre desde su pantalla de permisos. */
-class PrivacyActivity : Activity() {
+class PrivacyActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AlertDialog.Builder(this)

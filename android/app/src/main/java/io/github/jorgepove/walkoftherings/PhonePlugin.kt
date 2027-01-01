@@ -1,6 +1,7 @@
 package io.github.jorgepove.walkoftherings
 
 import android.content.Intent
+import android.webkit.WebView
 import androidx.activity.result.ActivityResult
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
@@ -13,14 +14,14 @@ import java.io.IOException
 /** Lo que una página no puede hacer sola dentro de una app. */
 @CapacitorPlugin(name = "Phone")
 class PhonePlugin : Plugin() {
-    override fun load() {
-        ready = false
-    }
-
-    /** La web ya se ve: puede irse la pantalla de inicio. */
+    /** La web ya tiene algo que enseñar. En cuanto se pueda dibujar, se retira la pantalla de inicio. */
     @PluginMethod
     fun ready(call: PluginCall) {
-        ready = true
+        bridge.executeOnMainThread {
+            bridge.webView.postVisualStateCallback(0, object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) = (activity as MainActivity).showWeb()
+            })
+        }
         call.resolve()
     }
 
@@ -52,10 +53,5 @@ class PhonePlugin : Plugin() {
         } catch (error: IOException) {
             call.reject(error.message ?: error.toString(), error)
         }
-    }
-
-    companion object {
-        @Volatile
-        var ready = false
     }
 }

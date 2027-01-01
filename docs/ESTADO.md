@@ -1,8 +1,8 @@
 # Estado
 
-_Última actualización: 2026-12-31_
+_Última actualización: 2027-01-01_
 
-**Fase:** segunda versión web, en https://jorgepove.github.io/WalkOfTheRings/, con el mapa de la Tierra Media y la historia. Todavía sin APK. Los amigos se ven con enlaces, no en directo.
+**Fase:** primera versión de la app de Android, la 1.0.0, que cuenta los pasos sola. La web sigue en https://jorgepove.github.io/WalkOfTheRings/ con el mismo contenido y los pasos a mano. Los amigos se ven con enlaces, no en directo.
 
 ## Hecho
 
@@ -26,23 +26,33 @@ _Última actualización: 2026-12-31_
   - Frodo y los amigos también salen en el sendero, y Datos compara tu ritmo con el de Frodo.
   - El modo de prueba salta de suceso en suceso.
   - Lista de [ideas](IDEAS.md).
+- 2027-01-01: app de Android. Todo lo técnico está en [ANDROID.md](ANDROID.md).
+  - **Pasos automáticos** de Health Connect, sumados a los que se añaden a mano. Se leen al abrir la app, al volver a ella y cada minuto.
+  - Permiso explicado en la bienvenida, y avisos en Camino y en Ajustes si falta, se quita o falla la lectura.
+  - El viaje empezado en la web se sigue en la app con una copia, también desde la bienvenida.
+  - Compartir con el menú de Android, guardar y recuperar archivos, botón Atrás, barra de estado, icono y pantalla de inicio propios.
+  - Las invitaciones se abren en la web y pasan a la app con un botón.
+  - Aviso dentro de la app cuando hay una versión nueva.
+  - `npm run apk` y `npm run publicar` generan, firman y publican la app.
+  - La acción «Probar la app de Android» la recorre en emuladores de Android 13, 14, 16 y 17.
 
 ## Limitaciones actuales
 
-- Los pasos se escriben a mano: una web no puede leer el podómetro ni Health Connect.
-- Los datos están solo en el navegador de cada persona. No hay cuentas ni servidor.
+- **Sin probar en un móvil real.** En el emulador se ha comprobado la lectura con pasos inventados, pero no tiene contador: falta ver que el móvil cuenta por sí mismo.
+- Con la app cerrada no se leen los pasos. No se pierden: se leen al abrirla.
+- Los datos están solo en el dispositivo de cada persona. No hay cuentas ni servidor.
 - Las posiciones de los amigos son las del último enlace que mandaron.
 - Los kilómetros de los sucesos y el camino de cada personaje son aproximados ([RUTA.md](RUTA.md)).
-- Hace falta conexión para abrir la web. En la APK los archivos irán dentro.
-- Solo se ha probado en el navegador de escritorio, simulando móvil, tableta y escritorio. Falta un móvil real, sobre todo para el gesto de ampliar el mapa con dos dedos.
+- La web necesita conexión para abrirse. La app no.
+- No hay versión para iPhone.
 
 ## Ahora toca
 
-1. Probar en los móviles el mapa, los enlaces y los sucesos, y apuntar qué cambiar.
-2. Elegir qué se hace de [IDEAS.md](IDEAS.md). Propuesta de Claude: la APK con pasos automáticos y el mapa común en directo.
-3. Mapa común en directo: elegir servicio online y crear la cuenta (lo hace el usuario). El punto de enganche está en `src/data/sources.ts` (`CompanyService`).
-4. APK con Capacitor y lectura de pasos con Health Connect (`StepSource` en el mismo archivo). En este PC faltan Android Studio, el SDK y un JDK moderno: solo hay Java 8.
+1. Instalar la app en los móviles y comprobar que los pasos suben solos. Apuntar qué cambiar.
+2. Mapa común en directo: elegir servicio online y crear la cuenta (lo hace el usuario). El punto de enganche está en `src/data/sources.ts` (`CompanyService`).
+3. Elegir qué más se hace de [IDEAS.md](IDEAS.md).
+4. Durante 2027, decidir si se registra la app en Google ([ANDROID.md](ANDROID.md)).
 
 ## Bloqueos
 
-- Ninguno. El punto 3 necesita una cuenta creada por el usuario.
+- Ninguno. Los puntos 2 y 4 necesitan cuentas creadas por el usuario.

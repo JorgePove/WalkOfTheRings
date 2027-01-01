@@ -26,9 +26,14 @@
   justify-content: space-between;
   gap: 1rem;
   padding: calc(var(--safe-top) + 1rem) 0.75rem 0 1.25rem;
-  color: #14302a;
+  /* Hasta el primer dibujo no se sabe si el cielo es claro u oscuro. */
+  color: transparent;
   pointer-events: none;
   transition: color 400ms;
+}
+
+.trail-head[data-tone='light'] {
+  color: #14302a;
 }
 
 .trail-head[data-tone='dark'] {
@@ -811,17 +816,28 @@ button.event-row .event-text {
   stroke-width: 3;
 }
 
-.reference line {
+.reference {
   stroke: var(--ink-2);
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
 }
 
-.reference text {
-  fill: var(--ink);
-  paint-order: stroke;
-  stroke: var(--surface);
-  stroke-width: 5px;
+/* Encima del gráfico, donde no llega ninguna columna, con una muestra de la línea. */
+.chart-reference {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.chart-reference::before {
+  content: '';
+  width: 26px;
+  height: 1.5px;
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px);
 }
 
 .chart-readout {

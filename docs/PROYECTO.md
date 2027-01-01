@@ -6,8 +6,8 @@ Una app para el usuario y sus amigos que convierte sus pasos en avance por el ca
 
 ## Alcance confirmado por el usuario
 
-- Uso personal: el usuario y sus amigos, en móviles Android.
-- Primero se prueba en web. La APK viene después.
+- Uso personal: el usuario y sus amigos, en móviles con Android 14 o posterior.
+- Una web para probar y una app de Android que lee los pasos sola. La app se reparte con un enlace público.
 - **Mapa común:** cada persona avanza con sus propios pasos y todas se ven en el mismo sendero. No se suman los pasos del grupo.
 - **Estilo:** paisajes ilustrados por capas, uno por etapa, con la luz de la hora real, y un mapa completo aparte.
 - **Distancia real:** 2.863 km para todo el mundo.
@@ -19,6 +19,7 @@ Una app para el usuario y sus amigos que convierte sus pasos en avance por el ca
 
 ## Cómo funciona
 
+- En la app, los pasos salen de Health Connect y se pueden añadir a mano los que se dan sin el móvil. En la web se escriben a mano ([ANDROID.md](ANDROID.md)).
 - Los pasos se pasan a kilómetros con la zancada: medida por la persona o estimada con su altura (altura × 0,414).
 - Cuentan los pasos desde el día de inicio del viaje.
 - La ruta tiene 15 etapas y 63 lugares ([RUTA.md](RUTA.md)). Los lugares conocidos se ven desde el principio; los inventados se descubren al llegar.
@@ -40,5 +41,4 @@ La letra Ringbearer es de Pete Klassen y tiene [condiciones](DECISIONES.md): sol
 - Qué ideas de [IDEAS.md](IDEAS.md) se hacen, y en qué orden.
 - Qué servicio online guarda el mapa común. Hace falta una cuenta a nombre del usuario.
 - Qué ve cada persona de las demás: solo su posición o también sus pasos diarios.
-- De dónde lee los pasos cada móvil: Health Connect parece la mejor opción, a falta de saber qué móviles y relojes usan.
-- Versión mínima de Android de esos móviles.
+- Si el usuario registra la app en Google con la cuenta gratuita para grupos pequeños ([ANDROID.md](ANDROID.md)).

@@ -107,6 +107,8 @@ async function connect() {
 
 class Page {
   problems = [];
+  /** Dónde empieza la página en la pantalla. Preguntarlo es lento y no cambia. */
+  #corner = null;
   #next = 1;
   #waiting = new Map();
 
@@ -177,8 +179,8 @@ class Page {
     if (!spot || spot.disabled) throw new Error(`no se puede tocar «${name}»; se lee: ${(await this.text()).replace(/\s*\n\s*/g, ' | ')}`);
     await sleep(350);
     const at = await this.run(find);
-    const view = nodes().find((n) => n.type === 'android.webkit.WebView');
-    press({ x: Math.round(at.x + (view?.x1 ?? 0)), y: Math.round(at.y + (view?.y1 ?? 0)) });
+    this.#corner ??= nodes().find((n) => n.type === 'android.webkit.WebView') ?? null;
+    press({ x: Math.round(at.x + (this.#corner?.x1 ?? 0)), y: Math.round(at.y + (this.#corner?.y1 ?? 0)) });
     await sleep(700);
   }
 
@@ -193,13 +195,27 @@ class Page {
 
 let page;
 
-async function open(...args) {
-  const result = args.length ? shell(args.join(' ')) : shell(`am start -W -n ${APP}/.MainActivity`);
+async function open(start = `am start -W -n ${APP}/.MainActivity`) {
+  const result = shell(start);
   page = await connect();
   return Number(/TotalTime: (\d+)/.exec(result)?.[1] ?? 0);
 }
 
 const close = () => shell(`am force-stop ${APP}`);
+
+/** Cierra las láminas abiertas: al llegar a un lugar o a un suceso salen solas. */
+async function dismiss() {
+  for (let i = 0; i < 20; i += 1) {
+    const left = await page.run(`(async () => {
+      const sheet = [...document.querySelectorAll('dialog[open]')].at(-1);
+      if (!sheet) return false;
+      (sheet.querySelector('.primary') ?? sheet.querySelector('button')).click();
+      await new Promise((done) => setTimeout(done, 400));
+      return true;
+    })()`);
+    if (!left) return;
+  }
+}
 const back = async () => {
   shell('input keyevent KEYCODE_BACK');
   await sleep(900);
@@ -220,8 +236,11 @@ async function step(name, work) {
     log(`FALLA ${name}: ${error.message}`);
     try {
       shot('fallo');
-    } catch {
-      // Sin captura, queda el texto del fallo.
+      // El paso siguiente empieza con la app recién abierta.
+      close();
+      await open();
+    } catch (again) {
+      log(`      ${again.message}`);
     }
   }
 }
@@ -253,10 +272,23 @@ async function pickFile(name) {
   await tapNative(name);
 }
 
+/** Lo mismo que shell, pero un fallo no para nada. */
+const ask = (command) => {
+  try {
+    return shell(command);
+  } catch {
+    return '';
+  }
+};
+
+// Al cambiar de idioma, el emulador reinicia el sistema cuando ya parecía listo.
+for (let i = 0; i < 90 && !(ask('getprop persist.sys.locale') === 'es-ES' && /launcher/i.test(ask('dumpsys activity activities | grep -i resumedActivity')) && ask('pm path android')); i += 1) await sleep(1000);
+await sleep(3000);
+
 const sdk = Number(shell('getprop ro.build.version.sdk'));
 const hasHealth = sdk >= 34;
-log(`Android ${shell('getprop ro.build.version.release')} (API ${sdk}, extensión ${shell('getprop build.version.extensions.u') || '-'}), ${shell('dumpsys webviewupdate | grep "Current WebView"')}`);
-log(`Pantalla: ${shell('wm size')}, ${shell('wm density')}; idioma ${shell('getprop persist.sys.locale') || shell('getprop ro.product.locale')}; ${shell('date')}`);
+log(`Android ${ask('getprop ro.build.version.release')} (API ${sdk}, extensión ${ask('getprop build.version.extensions.u') || '-'}), ${ask('dumpsys webviewupdate | grep "Current WebView"')}`);
+log(`Pantalla: ${ask('wm size')}, ${ask('wm density')}; idioma ${ask('getprop persist.sys.locale')}; ${ask('date')}`);
 
 shell('settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global hide_error_dialogs 1; settings put secure show_ime_with_hard_keyboard 1');
 adb('install', join(apks, 'release/app-release.apk'));
@@ -273,11 +305,19 @@ if (hasHealth) {
 
 await step('Arranca', async () => {
   const ms = await open();
-  shot('arranque');
   await page.reads('¿Cómo te llamas?');
   await sleep(1500);
   shot('bienvenida');
   return `${ms} ms hasta la pantalla de inicio`;
+});
+
+await step('De la pantalla de inicio a la web, sin blancos', async () => {
+  close();
+  await sleep(1000);
+  shell(`am start -n ${APP}/.MainActivity`);
+  for (let i = 0; i < 9; i += 1) shot('arranque');
+  await open();
+  await page.reads('¿Cómo te llamas?');
 });
 
 await step('Encaje en la pantalla', async () => {
@@ -309,10 +349,11 @@ await step('Bienvenida con el teclado', async () => {
 if (hasHealth) {
   await step('Permiso para leer los pasos', async () => {
     await page.reads('Camina con el móvil encima');
+    await sleep(1500);
     shot('pedir-permiso');
     await page.tap('Leer mis pasos');
     await allowInHealthConnect();
-    await page.reads('La herencia de Bilbo');
+    await page.reads('En marcha');
     await sleep(1500);
     shot('primer-suceso');
     await page.tap('En marcha');
@@ -380,9 +421,7 @@ await step('Sucesos pendientes', async () => {
   await sleep(6500);
   shot('sucesos');
   const text = await page.text();
-  for (let i = 0; i < 12 && (await page.run(`document.querySelector('dialog[open]') !== null`)); i += 1) {
-    await page.run(`[...document.querySelectorAll('dialog[open] .primary')].at(-1).click(); new Promise((done) => setTimeout(done, 400))`);
-  }
+  await dismiss();
   return text.slice(0, 60).replace(/\s*\n\s*/g, ' | ');
 });
 
@@ -392,7 +431,13 @@ if (hasHealth) {
     await sleep(1500);
     await walk(today(), 9000);
     shell(`am start -n ${APP}/.MainActivity`);
-    await page.reads('9.000 pasos hoy', 20);
+    // Con estos pasos se llega a un lugar y sale su lámina.
+    await page.reads('El roble de cuatro ramas', 20);
+    await page.reads('Has llegado al kilómetro 22', 20);
+    await sleep(1500);
+    shot('llegada');
+    await dismiss();
+    await page.reads('9.000 pasos hoy');
   });
 
   await step('Y también con la app abierta', async () => {
@@ -412,6 +457,7 @@ if (hasHealth) {
 }
 
 await step('Botón Atrás', async () => {
+  await dismiss();
   await page.tap(hasHealth ? 'Añadir pasos' : 'Anotar pasos');
   await page.reads('Otro día');
   await back();
@@ -452,7 +498,7 @@ await step('Invitación con la app abierta', async () => {
 await step('Invitación con la app cerrada, desde el botón de la web', async () => {
   close();
   const newer = Buffer.from(JSON.stringify([1, 'amiga00002', 'Marta', 'musgo', 97, today()])).toString('base64url');
-  await open(`am start -W '"intent://unirse/${newer}#Intent;scheme=walkoftherings;package=${APP};end"'`);
+  await open(`am start -W 'intent://unirse/${newer}#Intent;scheme=walkoftherings;package=${APP};end'`);
   await page.reads('Actualizar en mi mapa');
   await page.tap('Actualizar en mi mapa');
   await back();
@@ -460,6 +506,7 @@ await step('Invitación con la app cerrada, desde el botón de la web', async ()
 });
 
 await step('Ampliar el mapa con dos dedos', async () => {
+  await dismiss();
   await page.go('mapa');
   await page.reads(/Tierra Media/);
   await page.run(`document.querySelector('.map-head .segments button[aria-pressed="false"]')?.innerText.includes('Tierra') && document.querySelector('.map-head .segments button[aria-pressed="false"]').click(); new Promise((done) => setTimeout(done, 1500))`);
@@ -504,7 +551,7 @@ await step('Privacidad', async () => {
 await step('Letra grande', async () => {
   close();
   shell('settings put system font_scale 1.3');
-  await open();
+  const ms = await open();
   await page.reads('pasos hoy');
   await sleep(2500);
   shot('letra-grande');
@@ -514,6 +561,7 @@ await step('Letra grande', async () => {
   close();
   shell('settings put system font_scale 1.0');
   await open();
+  return `arranca en ${ms} ms`;
 });
 
 await step('Aviso de versión nueva', async () => {

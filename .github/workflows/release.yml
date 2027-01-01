@@ -1,0 +1,31 @@
+name: Publicar la app
+
+# `npm run publicar` sube la app ya firmada en una rama `version-x.y.z`.
+# Aquí se comprueba la firma, se crea la versión y se borra la rama.
+on:
+  push:
+    branches: ['version-*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Comprobar la firma
+        run: |
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$SIGNER" verify --print-certs walk-of-the-rings.apk | tee firma.txt
+          grep -q "$(tr -d '[:space:]' < android/firma.sha256)" firma.txt
+      - name: Crear la versión
+        run: |
+          VERSION="${GITHUB_REF_NAME#version-}"
+          test "$VERSION" = "$(node -p "require('./package.json').version")"
+          gh release create "v$VERSION" walk-of-the-rings.apk --title "$VERSION" --notes-file novedades.md --target "$(git rev-parse HEAD~1)"
+      - run: git push origin --delete "$GITHUB_REF_NAME"

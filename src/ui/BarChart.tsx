@@ -16,8 +16,8 @@ interface Props {
   reference?: { value: number; label: string };
 }
 
-const HEIGHT = 190;
-const TOP = 26;
+const HEIGHT = 176;
+const TOP = 12;
 const AXIS = 26;
 const LEFT = 46;
 
@@ -64,6 +64,11 @@ export function BarChart({ bars, title, format, reference }: Props) {
 
   return (
     <div className="chart" ref={ref}>
+      {reference && (
+        <p className="chart-reference" aria-hidden="true">
+          {reference.label}
+        </p>
+      )}
       <svg width={width} height={HEIGHT + AXIS} role="group" aria-label={title} onPointerLeave={() => setActive(null)}>
         {ticks.map((value) => (
           <g key={value} className="grid">
@@ -103,14 +108,7 @@ export function BarChart({ bars, title, format, reference }: Props) {
             </g>
           );
         })}
-        {reference && reference.value <= max && (
-          <g className="reference" aria-hidden="true">
-            <line x1={LEFT} x2={width} y1={y(reference.value)} y2={y(reference.value)} />
-            <text x={width} y={y(reference.value) - 7} textAnchor="end">
-              {reference.label}
-            </text>
-          </g>
-        )}
+        {reference && <line className="reference" aria-hidden="true" x1={LEFT} x2={width} y1={y(reference.value)} y2={y(reference.value)} />}
       </svg>
       <p className="chart-readout" aria-live="polite">
         {focus === null ? (

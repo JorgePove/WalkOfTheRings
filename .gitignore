@@ -6,6 +6,8 @@ dist/
 # Secretos y firma
 *.jks
 *.keystore
+*.p12
+firma.properties
 keystore.properties
 google-services.json
 .env

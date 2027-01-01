@@ -31,7 +31,7 @@ export function Trail() {
   const { seenKm, phone } = useData();
   const panelRef = useRef<HTMLDivElement>(null);
   const inset = usePanelInset(panelRef);
-  const [tone, setTone] = useState<'light' | 'dark'>('light');
+  const [tone, setTone] = useState<'light' | 'dark' | null>(null);
   useStatusBar(tone);
   const [logging, setLogging] = useState(false);
   const [stops, setStops] = useState<Stop[]>([]);
@@ -71,7 +71,7 @@ export function Trail() {
         onArrive={arrive}
       />
 
-      <header className="trail-head" data-tone={tone}>
+      <header className="trail-head" data-tone={tone ?? undefined}>
         <div>
           <h1>{stage.name}</h1>
           <p>

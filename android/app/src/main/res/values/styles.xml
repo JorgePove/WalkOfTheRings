@@ -16,9 +16,7 @@
     </style>
 
     <!-- Solo se ve el cuadro de diálogo. -->
-    <style name="AppTheme.Dialog" parent="@android:style/Theme.DeviceDefault.DayNight">
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowActionBar">false</item>
+    <style name="AppTheme.Dialog">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>

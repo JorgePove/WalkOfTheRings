@@ -15,6 +15,7 @@
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/backup_rules"
+        android:fullBackupContent="@xml/backup_rules_old"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
@@ -37,7 +38,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="walkoftherings" android:host="unirse" />
+                <data android:scheme="${linkScheme}" android:host="unirse" />
             </intent-filter>
         </activity>
 

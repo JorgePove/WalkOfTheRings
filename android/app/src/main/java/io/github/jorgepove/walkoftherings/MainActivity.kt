@@ -4,20 +4,32 @@ import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.splashscreen.SplashScreenViewProvider
 import com.getcapacitor.BridgeActivity
 
 class MainActivity : BridgeActivity() {
+    private var webPainted = false
+    private var splash: SplashScreenViewProvider? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        val splash = installSplashScreen()
+        // La pantalla de inicio tapa la web hasta que está dibujada, con un tope por si algo falla.
+        installSplashScreen().setOnExitAnimationListener { screen ->
+            splash = screen
+            if (webPainted) showWeb() else screen.view.postDelayed(::showWeb, SPLASH_LIMIT_MS)
+        }
         registerPlugin(StepsPlugin::class.java)
         registerPlugin(PhonePlugin::class.java)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         paintBackground()
+    }
 
-        // La pantalla de inicio se queda hasta que la web ha pintado, con un tope por si algo falla.
-        val limit = System.currentTimeMillis() + SPLASH_LIMIT_MS
-        splash.setKeepOnScreenCondition { !PhonePlugin.ready && System.currentTimeMillis() < limit }
+    /** Retira la pantalla de inicio. */
+    fun showWeb() {
+        webPainted = true
+        val screen = splash ?: return
+        splash = null
+        screen.view.animate().alpha(0f).setDuration(SPLASH_FADE_MS).withEndAction(screen::remove)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -31,6 +43,7 @@ class MainActivity : BridgeActivity() {
     }
 
     private companion object {
-        const val SPLASH_LIMIT_MS = 4000L
+        const val SPLASH_LIMIT_MS = 8000L
+        const val SPLASH_FADE_MS = 200L
     }
 }

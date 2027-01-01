@@ -29,12 +29,14 @@ android {
         minSdk = rootProject.ext.minSdkVersion
         versionCode = major * 10000 + minor * 100 + patch
         versionName = appVersion
+        manifestPlaceholders = [linkScheme: 'walkoftherings']
     }
 
     signingConfigs {
         if (signing.storeFile) {
             release {
-                storeFile = file(signing.storeFile)
+                // Junto a las contraseñas, para poder mover la carpeta entera.
+                storeFile = new File(file(signingPath).parentFile, signing.storeFile)
                 storePassword = signing.storePassword
                 keyAlias = signing.keyAlias
                 keyPassword = signing.keyPassword
@@ -46,6 +48,7 @@ android {
         debug {
             // Así convive en el mismo móvil con la app de verdad.
             applicationIdSuffix = '.debug'
+            manifestPlaceholders = [linkScheme: 'walkoftherings-debug']
         }
         release {
             minifyEnabled = true

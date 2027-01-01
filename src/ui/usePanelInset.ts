@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 
 /** Lo que el paisaje asoma por debajo de las esquinas redondeadas del panel. */
 const OVERLAP = 26;
@@ -18,7 +19,8 @@ export function usePanelInset(ref: RefObject<HTMLElement | null>): number {
       const floating = box.width < innerWidth * 0.8;
       setInset(floating ? innerHeight - box.bottom : Math.min(innerHeight - box.top - OVERLAP, innerHeight * 0.7));
     };
-    const observer = new ResizeObserver(measure);
+    // Así el paisaje se ajusta en el mismo fotograma en que cambia el panel.
+    const observer = new ResizeObserver(() => flushSync(measure));
     observer.observe(panel);
     window.addEventListener('resize', measure);
     measure();

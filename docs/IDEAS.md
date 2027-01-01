@@ -6,19 +6,20 @@ El esfuerzo es una estimación: **poco**, **medio** o **mucho**.
 
 ## Por dónde empezaría
 
-1. **App de Android que lea los pasos sola.** Mientras haya que escribirlos a mano, la gente se cansa.
-2. **Mapa común en directo y avisos.** Es lo que hace volver: ver que alguien te ha adelantado.
-3. **Objetos, jinetes y mapa por descubrir.** Dan un motivo para andar hoy, no solo para llegar algún día.
-4. **Postales y resumen de la semana.** Para presumir en el grupo.
+1. **Mapa común en directo y avisos.** Es lo que hace volver: ver que alguien te ha adelantado.
+2. **Objetos, jinetes y mapa por descubrir.** Dan un motivo para andar hoy, no solo para llegar algún día.
+3. **Postales y resumen de la semana.** Para presumir en el grupo.
+
+Ya está hecho: los pasos automáticos, con la app de Android.
 
 ## La base
 
 | Idea | Qué aporta | Esfuerzo | Necesita |
 | --- | --- | --- | --- |
-| Pasos automáticos | Lee los de Health Connect, incluidos los del reloj si su app los comparte, y rellena los días que falten | Mucho | APK |
 | Mapa común en directo | Las posiciones se actualizan solas, sin mandar enlaces. Grupos con un código para entrar | Mucho | Servicio online |
-| Avisos | «Has llegado a Bree», «Lucía te ha adelantado», «Te faltan 800 pasos para el próximo suceso» | Medio | APK |
-| Widget en la pantalla de inicio | Tu paisaje, tus kilómetros y el próximo lugar sin abrir la app | Medio | APK |
+| Avisos | «Has llegado a Bree», «Lucía te ha adelantado», «Te faltan 800 pasos para el próximo suceso». Hay que leer los pasos con la app cerrada, que es otro permiso | Medio | Nada |
+| Widget en la pantalla de inicio | Tu paisaje, tus kilómetros y el próximo lugar sin abrir la app | Medio | Nada |
+| Enlaces que abren la app | Ahora se abren en la web, y de ahí a la app con un botón. Irían directos | Poco | Otro repositorio, `jorgepove.github.io` |
 | Copia automática | Cambiar de móvil sin perder el viaje | Medio | Servicio online |
 | Abrir sin conexión | La web instalada funciona en el monte | Poco | Nada |
 
@@ -53,7 +54,7 @@ El esfuerzo es una estimación: **poco**, **medio** o **mucho**.
 | Llegar en una fecha | Eliges cuándo quieres llegar y te dice cuánto andar al día. Por ejemplo, a tiempo del 25 de marzo | Poco | Nada |
 | Días de descanso | Uno o dos por semana que no rompen la racha | Poco | Nada |
 | Meta que se adapta | Propone subirla o bajarla según tu último mes | Poco | Nada |
-| Bici, carrera y nado | También cuentan, con una equivalencia clara | Medio | Mejor con la APK |
+| Bici, carrera y nado | También cuentan, con una equivalencia clara | Medio | Nada |
 | Calendario del año | Cada día, un cuadro más oscuro cuanto más anduviste | Poco | Nada |
 | Resumen de la semana | Los domingos: kilómetros, lugares, sucesos y a quién has pasado | Medio | Nada |
 
@@ -62,7 +63,7 @@ El esfuerzo es una estimación: **poco**, **medio** o **mucho**.
 | Idea | Qué aporta | Esfuerzo | Necesita |
 | --- | --- | --- | --- |
 | Postales | Una imagen de cada lugar o suceso, con tu caminante y tu fecha, para mandarla | Poco | Nada |
-| Fotos en el diario | Las de tus paseos de verdad, junto al lugar del viaje. No salen del móvil | Medio | Mejor con la APK |
+| Fotos en el diario | Las de tus paseos de verdad, junto al lugar del viaje. No salen del móvil | Medio | Nada |
 | Libro del viaje | Al terminar, el diario entero en un PDF con láminas, notas y fotos | Medio | Nada |
 | Más caminantes | Hobbit, elfo, enano o montaraz, con sus complementos, y un poni desde Bree | Medio | Nada |
 | Sonido ambiente | Pasos, lluvia, río o viento según la etapa. Grabaciones libres o propias, y apagado de serie | Medio | Nada |

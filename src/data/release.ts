@@ -41,11 +41,11 @@ export function useNewVersion(): string | null {
     fetch(LATEST_RELEASE_URL, { headers: { Accept: 'application/vnd.github+json' } })
       .then((response) => (response.ok ? response.json() : null))
       .then((release: { tag_name?: unknown } | null) => {
-        if (typeof release?.tag_name !== 'string') return;
-        localStorage.setItem(KEY, JSON.stringify({ checkedAt: Date.now(), version: release.tag_name } satisfies Seen));
-        setLatest(release.tag_name);
+        const version = typeof release?.tag_name === 'string' ? release.tag_name : (seen?.version ?? '');
+        localStorage.setItem(KEY, JSON.stringify({ checkedAt: Date.now(), version } satisfies Seen));
+        setLatest(version);
       })
-      // Sin conexión no pasa nada: se pregunta otro día.
+      // Sin conexión no pasa nada: se pregunta la próxima vez.
       .catch(() => undefined);
   }, []);
 

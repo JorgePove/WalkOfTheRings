@@ -77,7 +77,6 @@ jobs:
             -change-locale es-ES -timezone Europe/Madrid > emulador.log 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           timeout 400 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done' || { tail -50 emulador.log; exit 1; }
-          sleep 20
       - name: Recorrer la app
         run: PATH="$ANDROID_HOME/platform-tools:$PATH" node scripts/android-test.mjs apk capturas
       - name: Guardar las capturas en una rama

@@ -22,7 +22,7 @@ export function startApp() {
     if (code) location.hash = `#/unirse/${code}`;
   });
 
-  // En el segundo fotograma ya se ve el paisaje.
+  // En el segundo fotograma ya está dibujado el paisaje.
   requestAnimationFrame(() => requestAnimationFrame(() => void Phone.ready()));
 }
 

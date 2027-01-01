@@ -11,7 +11,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "apk": "node scripts/apk.mjs",
+    "publicar": "node scripts/release.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

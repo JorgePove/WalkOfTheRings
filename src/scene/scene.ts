@@ -134,6 +134,8 @@ export class Scene {
     this.clouds.key = '';
     this.paintOverlay();
     this.dirty = true;
+    // Cambiar de tamaño borra el lienzo: se repinta ya, sin dejar un fotograma en blanco.
+    if (this.last) this.render(performance.now());
   }
 
   set(view: SceneView) {

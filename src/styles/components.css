@@ -10,6 +10,7 @@
   border: 1.5px solid var(--field-line);
   border-radius: 14px;
   background: transparent;
+  color: var(--ink);
   font-weight: 700;
   text-decoration: none;
   transition: background 120ms;

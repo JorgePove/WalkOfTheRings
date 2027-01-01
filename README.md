@@ -2,9 +2,8 @@
 
 Convierte los pasos de cada día en un viaje a pie de 2.863 km, de Hobbiton al Monte del Destino. Es de uso personal, para su autor y sus amigos.
 
-**Web:** https://jorgepove.github.io/WalkOfTheRings/
-
-**Estado:** segunda versión web, con el mapa de la Tierra Media y los sucesos de la historia. Los pasos se anotan a mano; la app para Android que los lea sola vendrá después.
+- **App para Android:** [descargar la última versión](https://github.com/JorgePove/WalkOfTheRings/releases/latest/download/walk-of-the-rings.apk). Cuenta los pasos sola, con Health Connect ([cómo se instala](docs/ANDROID.md#instalarla-en-un-móvil)).
+- **Web:** https://jorgepove.github.io/WalkOfTheRings/. Los pasos se anotan a mano.
 
 ## Desarrollo
 
@@ -15,9 +14,11 @@ npm install
 npm run dev      # http://localhost:5190
 npm test
 npm run build    # comprueba los tipos y compila en dist/
+npm run apk      # genera la app de Android, firmada
+npm run publicar -- "Qué hay de nuevo"
 ```
 
-Cada subida a `main` ejecuta los tests, compila y publica la web ([deploy.yml](.github/workflows/deploy.yml)).
+Cada subida a `main` ejecuta los tests, compila y publica la web ([deploy.yml](.github/workflows/deploy.yml)). Para la app de Android hacen falta más herramientas y la clave: está todo en [docs/ANDROID.md](docs/ANDROID.md).
 
 ## Qué hay aquí
 
@@ -27,6 +28,7 @@ Cada subida a `main` ejecuta los tests, compila y publica la web ([deploy.yml](.
 | [docs/ESTADO.md](docs/ESTADO.md) | En qué punto está el proyecto y qué toca ahora |
 | [docs/DECISIONES.md](docs/DECISIONES.md) | Decisiones tomadas y su motivo |
 | [docs/RUTA.md](docs/RUTA.md) | De dónde salen las distancias, las fechas y los sucesos |
+| [docs/ANDROID.md](docs/ANDROID.md) | La app de Android: instalar, publicar, firmar y probar |
 | [docs/IDEAS.md](docs/IDEAS.md) | Ideas para más adelante |
 | [CLAUDE.md](CLAUDE.md) | Instrucciones para Claude, incluida la sincronización con GitHub |
 

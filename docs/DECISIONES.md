@@ -2,6 +2,34 @@
 
 La más reciente, arriba. Si una decisión se cambia, se añade otra que la sustituye en lugar de borrarla.
 
+## 2027-01-01: La app se reparte con un enlace público de GitHub
+
+Elegido por el usuario. Cada versión es una «release» del repositorio y el enlace lleva siempre a la última. Es un toque desde la web, cualquiera con el enlace puede descargarla y la app avisa cuando hay otra más nueva. Todos tienen Android 14 o posterior.
+
+Google quiere que quien hace apps se registre, también fuera de su tienda. De momento no afecta aquí; las opciones están en [ANDROID.md](ANDROID.md).
+
+## 2027-01-01: La clave de la app solo está en el PC del usuario
+
+El usuario autorizó crearla con esa condición. Por eso la app se genera y se firma en su PC, y GitHub solo comprueba la firma y publica. La clave está en una carpeta al lado de la del proyecto: no dentro, para que nunca se suba, ni en `D:\Android`, que se puede borrar.
+
+## 2027-01-01: Los pasos salen de Health Connect, y lo escrito a mano se suma
+
+- Se guardan aparte los que cuenta el móvil y los que se escriben. El total del día es la suma, así que se puede añadir lo andado sin el móvil encima.
+- Un total escrito antes de conectar el móvil no se suma: serían los mismos pasos dos veces. Vale el mayor.
+- El día en que se da el permiso, lo escrito hasta entonces sí se suma, porque el móvil empieza a contar en ese momento.
+- Si se quita el permiso o se cambia de móvil, cada día conserva su total.
+- La app solo pide permiso para leer pasos. Hay un complemento oficial de Capacitor para esto, pero pide muchos más datos de salud; el código propio son unas cien líneas (`StepsPlugin.kt`).
+
+_Elegido por Claude; se puede cambiar._
+
+## 2027-01-01: La app de Android es la misma web, dentro de Capacitor
+
+Una sola base de código: lo que se cambia en la web llega a la app. El código propio de Android se limita a lo que una web no puede hacer: leer pasos, compartir, guardar archivos y recibir enlaces. La app lleva todo dentro y funciona sin conexión. _Elegido por Claude; se puede cambiar._
+
+## 2027-01-01: La app se prueba en emuladores de GitHub
+
+El PC del usuario tiene apagada la virtualización en la BIOS y no puede ejecutar un emulador. La acción «Probar la app de Android» recorre la app entera en cuatro versiones de Android cada vez que se sube la rama `android`. No sustituye a un móvil real, sobre todo para el contador de pasos. _Elegido por Claude; se puede cambiar._
+
 ## 2026-12-31: La letra de los títulos es Ringbearer, con sus condiciones
 
 El usuario la eligió y mandó el archivo. Su licencia (Pete Klassen, 2002) solo permite un uso privado y gratuito, sin modificarla. Para repartirla hay que incluir todos los archivos originales.
