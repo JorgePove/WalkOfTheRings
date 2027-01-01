@@ -1,13 +1,8 @@
 import { addDays, daysBetween, type DateKey } from './dates';
 import { PLACES, ROUTE_KM, stageAt, stageIndexAt, type Place, type Stage } from './route';
 
-export interface DayRecord {
-  steps: number;
-  /** De dónde salen los pasos. En la web, siempre a mano. */
-  source: 'manual' | 'health';
-}
-
-export type DayLog = Record<DateKey, DayRecord>;
+/** Total de pasos de cada día. */
+export type DayLog = Record<DateKey, { steps: number }>;
 
 export interface Arrival {
   place: Place;

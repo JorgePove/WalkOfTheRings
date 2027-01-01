@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { isDateKey, toKey, type DateKey } from '../domain/dates';
-import { estimateStride, type DayLog } from '../domain/journey';
+import { estimateStride } from '../domain/journey';
+import { addReading, MAX_STEPS, settle, type DayRecord, type PhoneSteps, type StepBook } from '../domain/steps';
 import { isCloak, type CloakId } from './cloaks';
 import { isId, NAME_MAX, newId, parseCompanion, type Companion } from './invite';
 
@@ -27,10 +28,9 @@ export interface Note {
   text: string;
 }
 
-export interface AppData {
+export interface AppData extends StepBook {
   version: 1;
   profile: Profile | null;
-  days: DayLog;
   notes: Note[];
   /** Amigos y familia, con la posición que mandaron por última vez. */
   companions: Companion[];
@@ -42,13 +42,13 @@ export const LIMITS = {
   height: [100, 230],
   stride: [30, 130],
   goal: [1000, 50_000],
-  steps: [0, 150_000],
+  steps: [0, MAX_STEPS],
   name: NAME_MAX,
   note: 1000,
 } as const;
 
 const KEY = 'walk-of-the-rings';
-const EMPTY: AppData = { version: 1, profile: null, days: {}, notes: [], companions: [], seenKm: 0 };
+const EMPTY: AppData = { version: 1, profile: null, days: {}, phone: null, notes: [], companions: [], seenKm: 0 };
 
 const within = (value: unknown, [min, max]: readonly [number, number]): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
@@ -69,6 +69,15 @@ function parseProfile(raw: unknown): Profile | null {
   };
 }
 
+const isSteps = (value: unknown): value is number => within(value, LIMITS.steps) && value > 0;
+
+function parsePhone(raw: unknown): PhoneSteps | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const { from, to, days } = raw as Record<string, unknown>;
+  if (!isDateKey(from) || !isDateKey(to) || typeof days !== 'object' || days === null) return null;
+  return { from, to, days: Object.fromEntries(Object.entries(days).filter(([date, steps]) => isDateKey(date) && isSteps(steps))) };
+}
+
 /** Comprueba unos datos leídos de fuera. Devuelve null si no son de esta app. */
 export function parseData(raw: unknown): AppData | null {
   if (typeof raw !== 'object' || raw === null) return null;
@@ -77,12 +86,12 @@ export function parseData(raw: unknown): AppData | null {
   const profile = parseProfile(data.profile);
   if (data.profile !== null && !profile) return null;
 
-  const days: DayLog = {};
+  const days: Record<DateKey, DayRecord> = {};
   if (typeof data.days === 'object' && data.days !== null) {
     for (const [date, value] of Object.entries(data.days)) {
       const record = value as { steps?: unknown; source?: unknown } | null;
-      if (!isDateKey(date) || !record || !within(record.steps, LIMITS.steps) || record.steps === 0) continue;
-      days[date] = { steps: Math.round(record.steps), source: record.source === 'health' ? 'health' : 'manual' };
+      if (!isDateKey(date) || !record || !isSteps(record.steps)) continue;
+      days[date] = { steps: Math.round(record.steps), source: record.source === 'extra' ? 'extra' : 'manual' };
     }
   }
 
@@ -103,7 +112,13 @@ export function parseData(raw: unknown): AppData | null {
   }
 
   const seenKm = typeof data.seenKm === 'number' && data.seenKm >= -1 ? data.seenKm : 0;
-  return { version: 1, profile, days, notes, companions: [...companions.values()], seenKm };
+  return { version: 1, profile, days, phone: parsePhone(data.phone), notes, companions: [...companions.values()], seenKm };
+}
+
+/** Lee el texto de una copia de seguridad. Devuelve null si no lo es. */
+export function parseBackup(text: string): AppData | null {
+  const data = parseText(text);
+  return data?.profile ? data : null;
 }
 
 function parseText(text: string): AppData | null {
@@ -147,7 +162,9 @@ export function getData(): AppData {
 }
 
 export function update(change: (data: AppData) => AppData) {
-  state = change(state);
+  const next = change(state);
+  if (next === state) return;
+  state = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
     saved = true;
@@ -187,14 +204,33 @@ export function updateProfile(change: Partial<Profile>) {
   update((data) => (data.profile ? { ...data, profile: { ...data.profile, ...change } } : data));
 }
 
-/** Guarda el total de pasos de un día. Con 0 se borra la anotación. */
+/** Guarda lo escrito a mano para un día: el total o, si los pasos los cuenta el móvil, lo que se ha andado sin él. Con 0 se borra. */
 export function setSteps(date: DateKey, steps: number) {
   update((data) => {
     const days = { ...data.days };
-    if (steps > 0) days[date] = { steps, source: 'manual' };
+    if (steps > 0) days[date] = { steps, source: data.phone ? 'extra' : 'manual' };
     else delete days[date];
     return { ...data, days };
   });
+}
+
+const sameDays = (a: PhoneSteps, b: PhoneSteps) => Object.entries(a.days).every(([date, steps]) => b.days[date] === steps);
+
+/** Guarda lo que ha contado el móvil. */
+export function saveReading(reading: PhoneSteps) {
+  const days: PhoneSteps['days'] = {};
+  for (const [date, steps] of Object.entries(reading.days)) days[date] = Math.min(MAX_STEPS, Math.round(steps));
+  update((data) => {
+    const book = addReading(data, { ...reading, days });
+    // Se lee cada minuto: si no hay nada nuevo, no se vuelve a guardar todo.
+    const same = data.phone && book.phone!.from === data.phone.from && book.phone!.to === data.phone.to && sameDays(book.phone!, data.phone);
+    return same ? data : { ...data, ...book };
+  });
+}
+
+/** Ya no se pueden leer los pasos del móvil. Lo que había contado se conserva. */
+export function stopCounting() {
+  update((data) => (data.phone ? { ...data, ...settle(data) } : data));
 }
 
 export function markSeen(km: number) {
@@ -227,8 +263,9 @@ export function removeCompanion(id: string) {
   update((data) => ({ ...data, companions: data.companions.filter((c) => c.id !== id) }));
 }
 
+/** Cambia todo por lo que trae una copia. Lo que contó otro móvil queda como escrito a mano, y este empieza a contar desde aquí. */
 export function replaceData(data: AppData) {
-  update(() => data);
+  update(() => ({ ...data, ...settle(data) }));
 }
 
 export function eraseAll() {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Walk Of The Rings</string>
+    <string name="privacy_title">Qué hace la app con tus pasos</string>
+    <string name="privacy_text">Lee de Health Connect cuántos pasos das cada día y los convierte en kilómetros de tu viaje. No lee nada más ni escribe datos de salud.\n\nTodo se guarda en tu móvil. Si tienes activada la copia de seguridad de Android, también va en ella, cifrada. La app no tiene servidor ni publicidad.\n\nAl compartir tu viaje, el enlace lleva tu nombre, el color de tu capa, el kilómetro por el que vas y la fecha. Nunca tus pasos.\n\nUna vez al día, la app pregunta a GitHub si hay una versión nueva. No le manda ningún dato tuyo.\n\nPuedes quitar el permiso cuando quieras en Health Connect.</string>
+</resources>

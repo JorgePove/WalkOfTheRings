@@ -8,7 +8,7 @@ import { livedStories } from './story';
 const START = '2026-12-01';
 /** Con una zancada de 100 cm, mil pasos son un kilómetro. */
 const walked = (...km: number[]) => {
-  const log: DayLog = Object.fromEntries(km.map((n, i) => [addDays(START, i), { steps: n * 1000, source: 'manual' as const }]));
+  const log: DayLog = Object.fromEntries(km.map((n, i) => [addDays(START, i), { steps: n * 1000 }]));
   const journey = buildJourney(log, 100, START);
   return { journey, stops: (seenKm: number) => stopsAfter(seenKm, journey.arrivals, livedStories(log, 100, START)) };
 };

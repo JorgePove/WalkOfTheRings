@@ -1,0 +1,67 @@
+import groovy.json.JsonSlurper
+
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def healthConnectVersion = rootProject.ext.healthConnectVersion
+
+// La versión es la de package.json: 1.2.3 es la 10203 para Android.
+def appVersion = new JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+// La clave que firma la app no está en el repositorio. local.properties dice dónde buscarla.
+def readProperties = { file ->
+    def values = new Properties()
+    if (file.exists()) file.withInputStream { values.load(it) }
+    values
+}
+def signingPath = readProperties(rootProject.file('local.properties'))['signing.file']
+def signing = signingPath ? readProperties(file(signingPath)) : new Properties()
+
+android {
+    namespace = 'io.github.jorgepove.walkoftherings'
+    compileSdk = rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        // No se puede cambiar: para Android, otro nombre es otra app.
+        applicationId = 'io.github.jorgepove.walkoftherings'
+        minSdk = rootProject.ext.minSdkVersion
+        versionCode = major * 10000 + minor * 100 + patch
+        versionName = appVersion
+    }
+
+    signingConfigs {
+        if (signing.storeFile) {
+            release {
+                storeFile = file(signing.storeFile)
+                storePassword = signing.storePassword
+                keyAlias = signing.keyAlias
+                keyPassword = signing.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Así convive en el mismo móvil con la app de verdad.
+            applicationIdSuffix = '.debug'
+        }
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // Sin la clave, como en las pruebas de GitHub, se firma con la de desarrollo. Esa copia no se reparte.
+            signingConfig = signing.storeFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "androidx.health.connect:connect-client:$healthConnectVersion"
+}
+
+apply from: 'capacitor.build.gradle'

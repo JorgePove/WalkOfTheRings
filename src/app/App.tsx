@@ -1,6 +1,7 @@
 import { BookOpen, ChartColumn, Flame, Footprints, Map as MapIcon, type LucideIcon } from 'lucide-react';
 import { useLayoutEffect } from 'react';
 import { setDemo } from '../data/demo';
+import { isApp } from '../data/platform';
 import { useData, useSaved } from '../data/store';
 import { Challenges } from '../screens/Challenges';
 import { Diary } from '../screens/Diary';
@@ -54,7 +55,7 @@ function Shell() {
     <>
       {!saved && (
         <p className="banner" role="alert">
-          Este navegador no deja guardar datos. Lo que anotes ahora se perderá al cerrar.
+          {isApp ? 'No se pueden guardar los datos en este móvil.' : 'Este navegador no deja guardar datos.'} Lo que hagas ahora se perderá al cerrar.
         </p>
       )}
       {demo && route !== 'camino' && (

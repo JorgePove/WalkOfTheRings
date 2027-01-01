@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cloakColor } from '../data/cloaks';
 import { demoLog, useDemo, type Demo } from '../data/demo';
+import { useStepSync } from '../data/health';
 import { strideOf, useData, type Profile } from '../data/store';
 import { daysBetween, fromKey, toKey, type DateKey } from '../domain/dates';
 import { livedEvents, type LivedEvent, type Weather } from '../domain/events';
 import { buildJourney, type DayLog, type Journey } from '../domain/journey';
+import { dayTotals } from '../domain/steps';
 import { livedStories, type LivedStory } from '../domain/story';
 
 /** Todo lo que las pantallas necesitan saber del viaje, calculado una sola vez. */
@@ -46,16 +48,17 @@ export function useNow(): Date {
 }
 
 export function TripProvider({ profile, children }: { profile: Profile; children: ReactNode }) {
-  const { days } = useData();
+  const { days, phone } = useData();
   const demo = useDemo();
   const realNow = useNow();
+  useStepSync(realNow, profile.startDate);
   const today = toKey(realNow);
   const stride = strideOf(profile);
   const demoKm = demo?.km ?? null;
 
   const { log, startDate } = useMemo(
-    () => (demoKm === null ? { log: days, startDate: profile.startDate } : demoLog(demoKm, stride, today)),
-    [days, demoKm, profile.startDate, stride, today],
+    () => (demoKm === null ? { log: dayTotals({ days, phone }), startDate: profile.startDate } : demoLog(demoKm, stride, today)),
+    [days, phone, demoKm, profile.startDate, stride, today],
   );
   const journey = useMemo(() => buildJourney(log, stride, startDate), [log, stride, startDate]);
   const events = useMemo(() => livedEvents(log, stride, startDate, profile.seed), [log, stride, startDate, profile.seed]);

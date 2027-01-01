@@ -1,10 +1,12 @@
-import { Share2, Trash2, UserPlus } from 'lucide-react';
+import { Share2, Smartphone, Trash2, UserPlus } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { dismissInvite, useInvite } from '../app/invites';
 import { go } from '../app/router';
 import { useTrip } from '../app/trip';
 import { cloakColor } from '../data/cloaks';
-import { inviteUrl, readInvite, type Companion } from '../data/invite';
+import { encodeInvite, inviteUrl, readInvite, type Companion } from '../data/invite';
+import { shareLink } from '../data/phone';
+import { isAndroidWeb, openInAppUrl } from '../data/platform';
 import { removeCompanion, saveCompanion, useData } from '../data/store';
 import { routePoint } from '../domain/atlas';
 import { routeWhere } from '../domain/fellowship';
@@ -23,14 +25,9 @@ function ShareButton() {
     const url = inviteUrl({ id: profile.id, name: profile.name, cloak: profile.cloak, km: journey.km, updatedAt: today });
     const text = `Voy por el kilómetro ${formatKm(journey.km)} del camino a Mordor. Abre el enlace para verme en tu mapa:`;
     try {
-      if (navigator.share) await navigator.share({ title: 'Walk of the Rings', text, url });
-      else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setMessage('Enlace copiado. Pégalo en un mensaje.');
-      }
-    } catch (error) {
-      // Cerrar el menú de compartir no es un fallo.
-      if ((error as Error).name !== 'AbortError') setMessage(`No se ha podido compartir. Copia este enlace: ${url}`);
+      setMessage((await shareLink(text, url)) === 'copied' ? 'Enlace copiado. Pégalo en un mensaje.' : '');
+    } catch {
+      setMessage(`No se ha podido compartir. Copia este enlace: ${url}`);
     }
   };
 
@@ -112,6 +109,17 @@ function CompanyForm() {
   );
 }
 
+/** Desde un enlace abierto en el navegador del móvil, lleva la invitación a la app. */
+export function OpenInApp({ friend }: { friend: Companion }) {
+  if (!isAndroidWeb) return null;
+  return (
+    <a className="button wide" href={openInAppUrl(encodeInvite(friend))}>
+      <Smartphone aria-hidden="true" />
+      Abrir en la app
+    </a>
+  );
+}
+
 /** Pregunta qué hacer con el enlace con el que se ha abierto la app. */
 export function InviteSheet() {
   const invite = useInvite();
@@ -165,6 +173,7 @@ export function InviteSheet() {
               {known ? 'Actualizar en mi mapa' : 'Añadir a mi mapa'}
             </button>
           )}
+          <OpenInApp friend={friend} />
         </div>
       )}
       {own && <p>Mándaselo a las personas con las que quieras compartir el viaje: cuando lo abran, te verán en su mapa.</p>}

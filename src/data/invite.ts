@@ -1,6 +1,7 @@
 import { isDateKey, type DateKey } from '../domain/dates';
 import { ROUTE_KM } from '../domain/route';
 import { isCloak, type CloakId } from './cloaks';
+import { isApp, WEB_URL } from './platform';
 
 /** Alguien con quien se comparte el viaje: su posición la última vez que mandó su enlace. */
 export interface Companion {
@@ -56,4 +57,5 @@ export function readInvite(text: string): Companion | null {
   return /^[\w-]+$/.test(code) ? decodeInvite(code) : null;
 }
 
-export const inviteUrl = (me: Companion) => `${location.origin}${location.pathname}#/unirse/${encodeInvite(me)}`;
+/** Enlace que se puede abrir en cualquier sitio: dentro de la app, la dirección propia no sirve fuera. */
+export const inviteUrl = (me: Companion) => `${isApp ? WEB_URL : location.origin + location.pathname}#/unirse/${encodeInvite(me)}`;

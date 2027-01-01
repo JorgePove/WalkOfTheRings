@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- El fondo es el mismo que el de la web: src/styles/base.css. -->
+    <color name="background">#e7ede8</color>
+    <color name="brand">#16302b</color>
+    <color name="accent">#1c5f4a</color>
+</resources>

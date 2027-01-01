@@ -45,7 +45,7 @@ export function demoLog(km: number, strideCm: number, today: DateKey): { log: Da
   const startDate = addDays(today, -Math.max(0, amounts.length - 1));
   const log: DayLog = {};
   amounts.forEach((steps, i) => {
-    log[addDays(startDate, i)] = { steps, source: 'manual' };
+    log[addDays(startDate, i)] = { steps };
   });
   return { log, startDate };
 }

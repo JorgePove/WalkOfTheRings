@@ -153,6 +153,11 @@ export class Scene {
     this.dirty = true;
   }
 
+  /** Por dónde va el caminante ahora mismo, también a mitad de un paseo. */
+  get position() {
+    return this.km;
+  }
+
   /** Recorre el último tramo andando hasta la nueva posición. */
   walkTo(km: number, from: number) {
     const start = Math.max(from, km - 7);

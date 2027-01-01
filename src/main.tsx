@@ -6,6 +6,8 @@ import './styles/world.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { startApp } from './app/native';
+import { isApp } from './data/platform';
 
 // Los mojones del paisaje y las etiquetas del mapa se miden y se dibujan en un lienzo:
 // la letra tiene que estar cargada antes.
@@ -17,3 +19,4 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+if (isApp) startApp();

@@ -9,7 +9,7 @@ import { livedStories, nextStory, STORY } from './story';
 
 const START = '2026-12-01';
 const days = (...steps: number[]): DayLog =>
-  Object.fromEntries(steps.map((s, i) => [addDays(START, i), { steps: s, source: 'manual' as const }]));
+  Object.fromEntries(steps.map((s, i) => [addDays(START, i), { steps: s }]));
 
 const inside = ([x, y]: Point) => x > WORLD.left && x < WORLD.right && y > WORLD.top && y < WORLD.bottom;
 

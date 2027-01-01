@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.jorgepove.walkoftherings",
+  "appName": "Walk Of The Rings",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#16302b",
+    "minWebViewVersion": 111
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+name: Probar la app de Android
+
+# Para probar la app en emuladores, sube la rama `android`.
+# Las capturas quedan en ramas `prueba-<número>-<versión>`, que se borran después de mirarlas.
+on:
+  push:
+    branches: [android]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+      - run: ./gradlew assembleDebug assembleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: android/app/build/outputs/apk
+          retention-days: 3
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['33', '34', '36.1', '37.2']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: apk
+      - name: Arrancar el emulador
+        env:
+          IMAGE: system-images;android-${{ matrix.api }};google_apis;x86_64
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          TOOLS="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$TOOLS/sdkmanager" --licenses > /dev/null || true
+          "$TOOLS/sdkmanager" --install "cmdline-tools;latest" emulator "$IMAGE" > /dev/null
+          TOOLS=$(ls -d "$ANDROID_HOME"/cmdline-tools/latest* | tail -1)/bin
+          echo no | "$TOOLS/avdmanager" create avd --name prueba --package "$IMAGE" --device pixel_6
+          CONFIG=$(find ~/.android ~/.config/.android -name config.ini -path '*prueba.avd*' 2> /dev/null | head -1)
+          sed -i -E '/^hw\.(lcd\.(width|height|density)|ramSize)/d' "$CONFIG"
+          printf 'hw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280\nhw.ramSize=4096\n' >> "$CONFIG"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-snapshot -no-boot-anim -no-metrics -gpu swiftshader_indirect -cores 4 \
+            -change-locale es-ES -timezone Europe/Madrid > emulador.log 2>&1 &
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          timeout 400 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done' || { tail -50 emulador.log; exit 1; }
+          sleep 20
+      - name: Recorrer la app
+        run: PATH="$ANDROID_HOME/platform-tools:$PATH" node scripts/android-test.mjs apk capturas
+      - name: Guardar las capturas en una rama
+        if: always()
+        run: |
+          mkdir -p capturas && cp emulador.log capturas/ || true
+          cd capturas
+          if ls *.png > /dev/null 2>&1; then
+            command -v mogrify > /dev/null || sudo apt-get install -yqq imagemagick
+            mogrify -format jpg -quality 84 *.png && rm -f *.png
+            montage *.jpg -tile 5x -geometry 300x+8+8 -background '#888' -set label '%t' -pointsize 15 hoja.jpg
+          fi
+          cd ..
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q --orphan capturas
+          git rm -rfq --cached .
+          git add -f capturas
+          git commit -qm 'Capturas de la prueba'
+          git push origin HEAD:refs/heads/prueba-${{ github.run_number }}-${{ matrix.api }}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Huella y borde del tronco, sin colores. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:scaleX="0.646"
+        android:scaleY="0.646"
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:pathData="M-208 0A208 208 0 1 1 208 0A208 208 0 1 1 -208 0Z"
+            android:strokeWidth="24"
+            android:strokeColor="#ffffff" />
+        <group
+            android:rotation="14"
+            android:scaleX="1.4"
+            android:scaleY="1.4">
+            <path
+                android:fillColor="#ffffff"
+                android:pathData="M-6-112C28-114 47-86 45-50C44-24 33-2 30 22C28 34 18 40 0 40C-19 40-29 33-31 20C-34-4-47-28-46-58C-45-90-32-110-6-112Z" />
+            <path
+                android:fillColor="#ffffff"
+                android:pathData="M-29 58C-12 52 12 52 29 58C36 74 33 100 17 108C6 113-9 113-19 107C-34 98-36 74-29 58Z" />
+        </group>
+    </group>
+</vector>

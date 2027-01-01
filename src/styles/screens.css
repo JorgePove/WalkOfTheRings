@@ -246,6 +246,14 @@ button.event-row .event-text {
   line-height: 1.4;
 }
 
+.other-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+  margin-block: -0.5rem;
+}
+
 .welcome .panel {
   bottom: 0;
   max-height: 72dvh;

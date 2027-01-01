@@ -9,7 +9,7 @@ import { formatKm, formatKmCell } from './format';
 
 const START = '2026-12-01';
 const days = (...steps: number[]): DayLog =>
-  Object.fromEntries(steps.map((s, i) => [addDays(START, i), { steps: s, source: 'manual' as const }]));
+  Object.fromEntries(steps.map((s, i) => [addDays(START, i), { steps: s }]));
 
 describe('fechas', () => {
   it('suma días y meses cruzando fin de año y cambios de hora', () => {
@@ -92,7 +92,7 @@ describe('viaje', () => {
   });
 
   it('no cuenta los días anteriores al inicio', () => {
-    const log = { ...days(10_000), '2026-11-30': { steps: 50_000, source: 'manual' as const } };
+    const log = { ...days(10_000), '2026-11-30': { steps: 50_000 } };
     expect(buildJourney(log, 100, START).km).toBe(10);
   });
 
@@ -121,9 +121,9 @@ describe('estadísticas', () => {
   it('agrupa por día, semana y mes', () => {
     const today = '2026-12-31';
     const log: DayLog = {
-      '2026-12-28': { steps: 100, source: 'manual' },
-      '2026-12-31': { steps: 50, source: 'manual' },
-      '2026-12-02': { steps: 7, source: 'manual' },
+      '2026-12-28': { steps: 100 },
+      '2026-12-31': { steps: 50 },
+      '2026-12-02': { steps: 7 },
     };
     expect(buildBuckets(log, 'day', today, START).map((b) => b.steps)).toEqual([0, 0, 0, 100, 0, 0, 50]);
     expect(buildBuckets(log, 'week', today, START).at(-1)).toMatchObject({ start: '2026-12-28', end: '2027-01-03', steps: 150 });

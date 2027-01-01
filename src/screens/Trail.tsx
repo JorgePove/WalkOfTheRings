@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Plus, Settings } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useInvite } from '../app/invites';
+import { useStatusBar } from '../app/native';
 import { href } from '../app/router';
 import { useTrip } from '../app/trip';
 import { setDemo } from '../data/demo';
@@ -15,6 +16,7 @@ import { EventIcon, StoryIcon } from '../ui/EventIcon';
 import { Landscape } from '../ui/Landscape';
 import { LogSteps } from '../ui/LogSteps';
 import { Meter } from '../ui/Meter';
+import { TrailNotice } from '../ui/PhoneSteps';
 import { StopsSheet } from '../ui/Stops';
 import { StorySheet } from '../ui/Story';
 import { usePanelInset } from '../ui/usePanelInset';
@@ -26,10 +28,11 @@ const OPENING_MS = 1400;
 export function Trail() {
   const trip = useTrip();
   const { journey, demo, today, log, stride, profile, events, stories, now, weather, cloak } = trip;
-  const { seenKm } = useData();
+  const { seenKm, phone } = useData();
   const panelRef = useRef<HTMLDivElement>(null);
   const inset = usePanelInset(panelRef);
   const [tone, setTone] = useState<'light' | 'dark'>('light');
+  useStatusBar(tone);
   const [logging, setLogging] = useState(false);
   const [stops, setStops] = useState<Stop[]>([]);
   const [story, setStory] = useState<StoryEvent | null>(null);
@@ -84,20 +87,24 @@ export function Trail() {
         {demo ? (
           <DemoControls />
         ) : (
-          <div className="today">
-            <p className="today-steps">
-              <strong>{formatInt(steps)}</strong> pasos hoy
-            </p>
-            <p className="today-detail">
-              {formatKm(stepsToKm(steps, stride))} km · {steps >= profile.goal ? 'meta cumplida' : `meta de ${formatInt(profile.goal)}`}
-            </p>
-            <button type="button" className="button primary" onClick={() => setLogging(true)} aria-label="Anotar pasos">
-              <Plus aria-hidden="true" />
-              <span>
-                Anotar<span className="if-room"> pasos</span>
-              </span>
-            </button>
-          </div>
+          <>
+            <TrailNotice />
+            <div className="today">
+              <p className="today-steps">
+                <strong>{formatInt(steps)}</strong> pasos hoy
+              </p>
+              <p className="today-detail">
+                {formatKm(stepsToKm(steps, stride))} km · {steps >= profile.goal ? 'meta cumplida' : `meta de ${formatInt(profile.goal)}`}
+              </p>
+              <button type="button" className={phone ? 'button' : 'button primary'} onClick={() => setLogging(true)} aria-label={phone ? 'Añadir pasos' : 'Anotar pasos'}>
+                <Plus aria-hidden="true" />
+                <span>
+                  {phone ? 'Añadir' : 'Anotar'}
+                  <span className="if-room"> pasos</span>
+                </span>
+              </button>
+            </div>
+          </>
         )}
 
         <div className="leg">

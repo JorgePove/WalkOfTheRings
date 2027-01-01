@@ -4,7 +4,7 @@ import { Scene } from '../scene/scene';
 
 interface Props {
   km: number;
-  /** Desde dónde se anima el avance. Si es igual a `km`, no hay animación. */
+  /** Desde dónde empieza a andar al abrir la pantalla. Después sigue desde donde esté. */
   from: number;
   date: Date;
   weather: Weather;
@@ -58,9 +58,10 @@ export function Landscape({ km, from, date, weather, cloak, inset, label, onTone
   useEffect(() => {
     const scene = sceneRef.current!;
     const moved = shownKm.current !== km;
+    const start = shownKm.current === null ? from : Math.max(from, scene.position);
     shownKm.current = km;
-    const walks = moved && km - from > 0.02 && !scene.still;
-    if (walks) scene.walkTo(km, from);
+    const walks = moved && km - start > 0.02 && !scene.still;
+    if (walks) scene.walkTo(km, start);
     scene.set({ km, date: new Date(time), weather, cloak });
     if (moved && !walks) callbacks.current.onArrive?.();
     // `from` cambia al llegar y no debe repetir el paseo.
