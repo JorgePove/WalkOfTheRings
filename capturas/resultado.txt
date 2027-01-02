@@ -1,0 +1,31 @@
+El emulador se ha calmado en 43 s
+Android 13 (API 33, extensión -), Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+Pantalla: Physical size: 720x1600, Physical density: 280; idioma es-ES; Sat Jan  2 12:06:34 -09 2027
+BIEN  Arranca: 1246 ms hasta la pantalla de inicio (4 s)
+BIEN  De la pantalla de inicio a la web, sin blancos (6 s)
+BIEN  Encaje en la pantalla: {"ancho":412,"alto":818,"densidad":1.75,"arriba":0,"abajo":0,"oscuro":false,"agente":"Chrome/109.0.5414.123"}, página en 0,128 – 720,1558 (3 s)
+BIEN  Bienvenida con el teclado (10 s)
+BIEN  Sin Health Connect se anotan a mano (9 s)
+BIEN  Guardar una copia: -rw-rw---- 1 u0_a158 media_rw 374 2027-01-02 12:07 /sdcard/Download/walk-of-the-rings-2027-01-02.json (9 s)
+BIEN  Recuperar otra copia: {"2026-12-28":{"steps":4000,"source":"manual"},"2027-01-01":{"steps":5000,"source":"manual"}} (19 s)
+BIEN  Sucesos pendientes: Colinas verdes | Etapa 1 de 15 | 0 pasos hoy | 0 km · meta de 8 (9 s)
+BIEN  Mantener pulsado un botón no selecciona su texto (3 s)
+BIEN  Añadir pasos a mano y cerrar la app justo después (10 s)
+BIEN  Ampliar el mapa con dos dedos (10 s)
+BIEN  Con las animaciones del móvil quitadas (1 s)
+BIEN  Botón Atrás (9 s)
+BIEN  Compartir (12 s)
+BIEN  Invitación con la app abierta (9 s)
+BIEN  Invitación con la app cerrada, desde el botón de la web (9 s)
+BIEN  Cada pantalla (7 s)
+BIEN  Cambiar a modo oscuro con la app abierta (8 s)
+BIEN  Privacidad (7 s)
+BIEN  Letra grande: arranca en 770 ms (9 s)
+BIEN  Aviso de versión nueva: lo abre com.android.chrome (12 s)
+BIEN  Sin conexión (4 s)
+BIEN  Instalar encima conserva los datos (6 s)
+BIEN  Ritmo del dibujo: lienzo de 721×1432, mediana 17 ms por fotograma, el peor 50 (8 s)
+BIEN  Ningún cierre inesperado (0 s)
+Errores de la página: ninguno
+25 de 25 pasos bien

@@ -1,0 +1,479 @@
+01-02 21:05:12.066 I/AndroidRuntime(  965): VM exiting with result code 0, cleanup skipped.
+01-02 21:05:17.979 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:05:17.979 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:05:17.979 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:05:18.371 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:05:18.371 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:05:18.371 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:05:18.398 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:05:18.398 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:05:18.398 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:05:18.456 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:05:18.456 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:05:18.456 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:05:18.595 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:05:18.595 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:05:18.595 D/AppWidgetServiceImpl(  521): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:05:19.572 I/ActivityManager(  521): Start proc 2821:com.android.chrome/u0a125 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-02 21:05:20.122 I/ActivityManager(  521): Start proc 3038:com.google.android.webview:webview_service/u0a124 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-02 21:05:39.740 D/AndroidRuntime( 4457): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-02 21:05:39.808 I/AndroidRuntime( 4457): Using default boot image
+01-02 21:05:39.809 I/AndroidRuntime( 4457): Leaving lock profiling enabled
+01-02 21:05:41.902 I/AndroidRuntime( 4749): VM exiting with result code 0, cleanup skipped.
+01-02 21:05:50.976 I/ActivityManager( 4527): Start proc 6777:com.android.chrome/u0a125 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-02 21:05:56.903 I/AndroidRuntime( 7798): VM exiting with result code 0, cleanup skipped.
+01-02 21:05:57.003 I/AndroidRuntime( 7824): VM exiting with result code 0, cleanup skipped.
+01-02 21:05:57.103 I/AndroidRuntime( 7853): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:03.318 I/cr_CronetUrlRequestContext( 5627): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@3e4994e
+01-02 21:06:08.627 I/AndroidRuntime( 8811): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:08.748 I/AndroidRuntime( 8842): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:09.076 I/AndroidRuntime( 8943): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:20.449 I/AndroidRuntime( 9386): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:20.523 I/AndroidRuntime( 9406): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:20.588 I/AndroidRuntime( 9426): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:20.656 I/AndroidRuntime( 9445): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:27.188 I/AndroidRuntime( 9563): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:27.251 I/AndroidRuntime( 9583): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:27.312 I/AndroidRuntime( 9602): VM exiting with result code 0, cleanup skipped.
+01-02 21:06:35.059 W/ziparchive( 4527): Unable to open '/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.dm': No such file or directory
+01-02 21:06:35.060 I/PackageDexOptimizer( 4527): Running dexopt (dexoptNeeded=1) on: /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk pkg=io.github.jorgepove.walkoftherings isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/oat classLoaderContext=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]}
+01-02 21:06:35.061 V/installd(  454): DexInv: --- BEGIN '/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk' ---
+01-02 21:06:35.061 V/installd(  454): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/oat/x86_64/base.odex
+01-02 21:06:35.078 W/dex2oat64( 9727): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+01-02 21:06:35.078 I/dex2oat64( 9727): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+01-02 21:06:35.170 V/installd(  454): DexInv: --- END '/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk' (success) ---
+01-02 21:06:35.172 V/BackupManagerService( 4527): [UserID:0] restoreAtInstall pkg=io.github.jorgepove.walkoftherings token=1 restoreSet=0
+01-02 21:06:35.189 D/MediaPlayerList( 4810): Name of package changed: io.github.jorgepove.walkoftherings
+01-02 21:06:35.196 I/SdkSandboxManager( 4527): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='io.github.jorgepove.walkoftherings'}
+01-02 21:06:35.216 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:06:35.231 D/CoreBackPreview( 4527): Window{eb660f6 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5495dcd, mPriority=0}
+01-02 21:06:35.236 I/ActivityManager( 4527): Start proc 9748:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:06:35.252 I/AiAiEcho( 5477): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=6, reason=io.github.jorgepove.walkoftherings is added]
+01-02 21:06:35.297 D/CarrierSvcBindHelper( 4887): onPackageAdded: io.github.jorgepove.walkoftherings
+01-02 21:06:35.299 D/ImsResolver( 4887): maybeAddedImsService, packageName: io.github.jorgepove.walkoftherings
+01-02 21:06:35.392 D/nativeloader( 9748): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:35.393 D/nativeloader( 9748): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:35.394 D/nativeloader( 9748): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:35.412 V/GraphicsEnvironment( 9748): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:06:35.412 V/GraphicsEnvironment( 9748): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:06:35.412 I/ProximityAuth( 8873): [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.jorgepove.walkoftherings
+01-02 21:06:35.429 I/FontLog ( 8873): Package io.github.jorgepove.walkoftherings has no metadata [CONTEXT service_id=132 ]
+01-02 21:06:35.441 I/BlockstoreStorage( 8999): Clearing Blockstore Data for package io.github.jorgepove.walkoftherings [CONTEXT service_id=258 ]
+01-02 21:06:35.454 E/VerityUtils( 4527): Failed to measure fs-verity, errno 1: /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk
+01-02 21:06:35.470 D/MediaPlayerList( 4810): Name of package changed: io.github.jorgepove.walkoftherings
+01-02 21:06:35.481 W/BackupTransportManager( 4527): Package io.github.jorgepove.walkoftherings enabled setting: 0
+01-02 21:06:35.547 D/CarrierSvcBindHelper( 4887): onPackageModified: io.github.jorgepove.walkoftherings
+01-02 21:06:35.568 D/ImsResolver( 4887): maybeAddedImsService, packageName: io.github.jorgepove.walkoftherings
+01-02 21:06:35.748 I/cr_VariationsUtils( 9748): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:06:35.749 I/cr_VariationsUtils( 9748): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed"
+01-02 21:06:35.809 I/ActivityManager( 4527): Start proc 9806:com.google.android.webview:webview_service/u0a124 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-02 21:06:35.944 I/ActivityManager( 4527): Start proc 9827:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:06:36.045 I/cr_CronetUrlRequestContext( 8999): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b0bad78
+01-02 21:06:36.056 I/cr_WebViewApkApp( 9827): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:06:36.062 W/chromium( 9748): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:06:36.163 I/ActivityManager( 4527): Start proc 9867:com.google.android.webview:webview_apk/u0a124 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-02 21:06:36.191 D/Capacitor( 9748): Starting BridgeActivity
+01-02 21:06:36.251 D/CoreBackPreview( 4527): Window{b0a953c u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f1641a, mPriority=0}
+01-02 21:06:36.464 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +1s246ms
+01-02 21:06:36.492 W/cr_AWNetworkFetcherTask( 9867): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 21:06:36.542 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:06:36.578 D/CoreBackPreview( 4527): Window{eb660f6 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:06:36.578 W/InputManager-JNI( 4527): Input channel object 'eb660f6 Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:06:36.766 W/cr_AWNetworkFetcherTask( 9867): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 21:06:36.767 W/cr_AWNetworkFetcherTask( 9867): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 21:06:36.832 W/cr_AWNetworkFetcherTask( 9867): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+01-02 21:06:39.344 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 9944
+01-02 21:06:39.345 I/ActivityManager( 4527): Killing 9748:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 9944
+01-02 21:06:39.346 I/ActivityManager( 4527): Killing 9827:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i0 (adj 0): isolated not needed
+01-02 21:06:39.346 W/ActivityTaskManager( 4527): Force removing ActivityRecord{fb9df22 u0 io.github.jorgepove.walkoftherings/.MainActivity} t7 f}}: app died, no saved state
+01-02 21:06:39.356 W/InputManager-JNI( 4527): Input channel object 'b0a953c io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:06:39.409 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:06:39.413 V/ActivityManager( 4527): Got obituary of 9748:io.github.jorgepove.walkoftherings
+01-02 21:06:40.466 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:06:40.496 I/ActivityManager( 4527): Start proc 9958:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:06:40.503 D/CoreBackPreview( 4527): Window{7056ac7 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b6dca92, mPriority=0}
+01-02 21:06:40.586 D/nativeloader( 9958): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:40.592 D/nativeloader( 9958): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:40.597 D/nativeloader( 9958): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:06:40.602 V/GraphicsEnvironment( 9958): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:06:40.602 V/GraphicsEnvironment( 9958): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:06:40.738 I/ActivityManager( 4527): Start proc 9992:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:06:40.810 W/chromium( 9958): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:06:40.841 E/chromium( 9958): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:06:40.842 E/chromium( 9958): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:06:40.848 I/cr_WebViewApkApp( 9992): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:06:40.870 D/Capacitor( 9958): Starting BridgeActivity
+01-02 21:06:41.004 D/CoreBackPreview( 4527): Window{3ca85a u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f74768, mPriority=0}
+01-02 21:06:41.273 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +803ms
+01-02 21:06:41.342 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:06:41.369 D/CoreBackPreview( 4527): Window{7056ac7 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:06:41.369 W/InputManager-JNI( 4527): Input channel object '7056ac7 Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:06:43.209 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:06:44.998 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:06:45.512 D/AndroidRuntime(10116): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:06:45.515 I/AndroidRuntime(10116): Using default boot image
+01-02 21:06:45.515 I/AndroidRuntime(10116): Leaving lock profiling enabled
+01-02 21:06:45.716 D/AndroidRuntime(10116): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:06:46.840 D/AndroidRuntime(10116): Shutting down VM
+01-02 21:06:47.060 D/ProfileInstaller( 9958): Installing profile for io.github.jorgepove.walkoftherings
+01-02 21:06:48.590 D/AndroidRuntime(10144): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:06:48.605 I/AndroidRuntime(10144): Using default boot image
+01-02 21:06:48.605 I/AndroidRuntime(10144): Leaving lock profiling enabled
+01-02 21:06:48.761 D/AndroidRuntime(10144): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:06:49.896 D/AndroidRuntime(10144): Shutting down VM
+01-02 21:06:50.987 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:06:50.992 D/InputMethodManager( 9958): showSoftInput() view=com.getcapacitor.CapacitorWebView{8c92b9a VFEDHVC.. .F...... 0,0-720,1430 #7f0800d0 app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-02 21:06:51.000 D/ContentCapturePerUserService( 4527): Notified activity assist data for activity: Token{b03ae3a ActivityRecord{a830aeb u0 io.github.jorgepove.walkoftherings/.MainActivity} t8}} without a session Id
+01-02 21:06:51.001 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:06:51.208 I/AndroidIME( 5350): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0xc0a1(WebEditText) imeOptions=0x12000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+01-02 21:06:51.250 D/CoreBackPreview( 4527): Window{3ca85a u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f9d8abb, mPriority=0}
+01-02 21:06:54.899 D/CoreBackPreview( 4527): Window{3ca85a u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a16686b, mPriority=0}
+01-02 21:06:56.625 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:07:09.321 D/AndroidRuntime(10396): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:07:09.325 I/AndroidRuntime(10396): Using default boot image
+01-02 21:07:09.325 I/AndroidRuntime(10396): Leaving lock profiling enabled
+01-02 21:07:09.445 D/AndroidRuntime(10396): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:07:11.667 D/AndroidRuntime(10396): Shutting down VM
+01-02 21:07:12.908 D/AndroidRuntime(10511): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:07:12.911 I/AndroidRuntime(10511): Using default boot image
+01-02 21:07:12.911 I/AndroidRuntime(10511): Leaving lock profiling enabled
+01-02 21:07:12.994 D/AndroidRuntime(10511): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:07:13.875 I/AndroidRuntime(10530): VM exiting with result code 0, cleanup skipped.
+01-02 21:07:13.948 I/AndroidRuntime(10550): VM exiting with result code 0, cleanup skipped.
+01-02 21:07:14.020 D/AndroidRuntime(10511): Shutting down VM
+01-02 21:07:14.027 I/AndroidRuntime(10569): VM exiting with result code 0, cleanup skipped.
+01-02 21:07:14.147 I/AndroidRuntime(10589): VM exiting with result code 0, cleanup skipped.
+01-02 21:07:15.332 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:07:16.212 D/AndroidRuntime(10683): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:07:16.216 I/AndroidRuntime(10683): Using default boot image
+01-02 21:07:16.216 I/AndroidRuntime(10683): Leaving lock profiling enabled
+01-02 21:07:16.311 D/AndroidRuntime(10683): Calling main entry com.android.commands.content.Content
+01-02 21:07:16.434 D/AndroidRuntime(10683): Shutting down VM
+01-02 21:07:19.998 D/AndroidRuntime(10739): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:07:20.001 I/AndroidRuntime(10739): Using default boot image
+01-02 21:07:20.001 I/AndroidRuntime(10739): Leaving lock profiling enabled
+01-02 21:07:20.061 D/AndroidRuntime(10739): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:07:21.114 D/AndroidRuntime(10739): Shutting down VM
+01-02 21:07:22.010 D/AndroidRuntime(10766): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:07:22.013 I/AndroidRuntime(10766): Using default boot image
+01-02 21:07:22.013 I/AndroidRuntime(10766): Leaving lock profiling enabled
+01-02 21:07:22.110 D/AndroidRuntime(10766): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:07:23.396 D/AndroidRuntime(10766): Shutting down VM
+01-02 21:07:24.451 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:07:50.875 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 10875
+01-02 21:07:50.876 I/ActivityManager( 4527): Killing 9958:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 10875
+01-02 21:07:50.877 I/ActivityManager( 4527): Killing 9992:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 0): isolated not needed
+01-02 21:07:50.877 W/ActivityTaskManager( 4527): Force removing ActivityRecord{a830aeb u0 io.github.jorgepove.walkoftherings/.MainActivity} t8 f}}: app died, no saved state
+01-02 21:07:50.885 W/InputManager-JNI( 4527): Input channel object '3ca85a io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:07:50.898 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:07:50.955 V/ActivityManager( 4527): Got obituary of 9958:io.github.jorgepove.walkoftherings
+01-02 21:07:50.961 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:07:50.978 I/ActivityManager( 4527): Start proc 10888:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:07:51.016 D/CoreBackPreview( 4527): Window{562e42b u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fe38a21, mPriority=0}
+01-02 21:07:51.065 D/nativeloader(10888): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:07:51.066 D/nativeloader(10888): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:07:51.068 D/nativeloader(10888): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:07:51.097 V/GraphicsEnvironment(10888): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:07:51.113 V/GraphicsEnvironment(10888): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:07:51.260 I/cr_VariationsUtils(10888): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:07:51.308 I/ActivityManager( 4527): Start proc 10919:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:07:51.362 W/chromium(10888): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:07:51.375 I/cr_WebViewApkApp(10919): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:07:51.416 D/Capacitor(10888): Starting BridgeActivity
+01-02 21:07:51.475 D/CoreBackPreview( 4527): Window{a1f8bbc u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d37e9a, mPriority=0}
+01-02 21:07:51.659 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +696ms
+01-02 21:07:51.757 D/CoreBackPreview( 4527): Window{562e42b u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:07:51.758 W/InputManager-JNI( 4527): Input channel object '562e42b Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:07:51.779 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:07:57.600 D/ProfileInstaller(10888): Skipping profile installation for io.github.jorgepove.walkoftherings
+01-02 21:08:05.450 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 11050
+01-02 21:08:05.450 I/ActivityManager( 4527): Killing 10888:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 11050
+01-02 21:08:05.451 I/ActivityManager( 4527): Killing 10919:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i2 (adj 0): isolated not needed
+01-02 21:08:05.451 W/ActivityTaskManager( 4527): Force removing ActivityRecord{397f6e u0 io.github.jorgepove.walkoftherings/.MainActivity} t9 f}}: app died, no saved state
+01-02 21:08:05.471 W/InputManager-JNI( 4527): Input channel object 'a1f8bbc io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:08:05.484 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:08:05.493 V/ActivityManager( 4527): Got obituary of 10888:io.github.jorgepove.walkoftherings
+01-02 21:08:05.546 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:08:05.572 I/ActivityManager( 4527): Start proc 11063:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:08:05.578 D/CoreBackPreview( 4527): Window{7da3894 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@80e5332, mPriority=0}
+01-02 21:08:05.651 D/nativeloader(11063): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:05.661 D/nativeloader(11063): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:05.662 D/nativeloader(11063): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:05.675 V/GraphicsEnvironment(11063): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:08:05.676 V/GraphicsEnvironment(11063): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:08:05.778 I/cr_VariationsUtils(11063): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:08:05.808 I/ActivityManager( 4527): Start proc 11092:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:08:05.829 W/chromium(11063): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:08:05.849 E/chromium(11063): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:08:05.849 E/chromium(11063): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 21:08:05.849 E/chromium(11063): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 21:08:05.852 I/cr_WebViewApkApp(11092): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:08:05.868 D/Capacitor(11063): Starting BridgeActivity
+01-02 21:08:05.950 D/CoreBackPreview( 4527): Window{ff02c8f u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8aa6325, mPriority=0}
+01-02 21:08:06.199 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +652ms
+01-02 21:08:06.232 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:08:06.294 W/InputManager-JNI( 4527): Input channel object '7da3894 Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:08:09.569 D/AndroidRuntime(11161): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:08:09.572 I/AndroidRuntime(11161): Using default boot image
+01-02 21:08:09.572 I/AndroidRuntime(11161): Leaving lock profiling enabled
+01-02 21:08:09.635 D/AndroidRuntime(11161): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:08:10.663 D/AndroidRuntime(11161): Shutting down VM
+01-02 21:08:11.077 D/ProfileInstaller(11063): Skipping profile installation for io.github.jorgepove.walkoftherings
+01-02 21:08:15.006 I/ActivityTaskManager( 4527): moveTaskToBack: Task{2940cd0 #10 type=standard A=10174:io.github.jorgepove.walkoftherings}
+01-02 21:08:15.938 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:08:16.048 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:08:17.577 D/AndroidRuntime(11234): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:08:17.579 I/AndroidRuntime(11234): Using default boot image
+01-02 21:08:17.579 I/AndroidRuntime(11234): Leaving lock profiling enabled
+01-02 21:08:17.659 D/AndroidRuntime(11234): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:08:18.763 D/AndroidRuntime(11234): Shutting down VM
+01-02 21:08:24.098 D/AndroidRuntime(11307): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:08:24.100 I/AndroidRuntime(11307): Using default boot image
+01-02 21:08:24.100 I/AndroidRuntime(11307): Leaving lock profiling enabled
+01-02 21:08:24.162 D/AndroidRuntime(11307): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:08:25.194 D/AndroidRuntime(11307): Shutting down VM
+01-02 21:08:26.121 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:08:27.895 I/ActivityTaskManager( 4527): START u0 {act=android.intent.action.VIEW dat=walkoftherings://unirse/... flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:08:37.085 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 11382
+01-02 21:08:37.085 I/ActivityManager( 4527): Killing 11063:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 11382
+01-02 21:08:37.088 I/ActivityManager( 4527): Killing 11092:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i3 (adj 0): isolated not needed
+01-02 21:08:37.092 W/ActivityTaskManager( 4527): Force removing ActivityRecord{dea77ce u0 io.github.jorgepove.walkoftherings/.MainActivity} t10 f}}: app died, no saved state
+01-02 21:08:37.094 W/InputManager-JNI( 4527): Input channel object 'ff02c8f io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:08:37.101 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:08:37.121 V/ActivityManager( 4527): Got obituary of 11063:io.github.jorgepove.walkoftherings
+01-02 21:08:37.183 I/ActivityTaskManager( 4527): START u0 {act=android.intent.action.VIEW dat=walkoftherings://unirse/... flg=0x10000000 pkg=io.github.jorgepove.walkoftherings cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:08:37.199 I/ActivityManager( 4527): Start proc 11398:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:08:37.219 D/CoreBackPreview( 4527): Window{66662fa u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1991308, mPriority=0}
+01-02 21:08:37.314 D/nativeloader(11398): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:37.314 D/nativeloader(11398): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:37.315 D/nativeloader(11398): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:08:37.333 V/GraphicsEnvironment(11398): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:08:37.334 V/GraphicsEnvironment(11398): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:08:37.442 I/cr_VariationsUtils(11398): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:08:37.459 I/ActivityManager( 4527): Start proc 11426:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:08:37.485 W/chromium(11398): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:08:37.490 I/cr_WebViewApkApp(11426): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:08:37.517 E/chromium(11398): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 21:08:37.517 E/chromium(11398): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 21:08:37.534 D/Capacitor(11398): Starting BridgeActivity
+01-02 21:08:37.629 D/CoreBackPreview( 4527): Window{9948c09 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@db8f02f, mPriority=0}
+01-02 21:08:37.790 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +599ms
+01-02 21:08:37.808 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:08:37.896 D/CoreBackPreview( 4527): Window{66662fa u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:08:37.897 W/InputManager-JNI( 4527): Input channel object '66662fa Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:08:42.579 D/AndroidRuntime(11501): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:08:42.582 I/AndroidRuntime(11501): Using default boot image
+01-02 21:08:42.582 I/AndroidRuntime(11501): Leaving lock profiling enabled
+01-02 21:08:42.639 D/AndroidRuntime(11501): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:08:42.918 D/ProfileInstaller(11398): Skipping profile installation for io.github.jorgepove.walkoftherings
+01-02 21:08:43.659 D/AndroidRuntime(11501): Shutting down VM
+01-02 21:08:54.108 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:08:54.207 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:08:54.352 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:01.242 I/ActivityTaskManager( 4527): START u0 {act=androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.PrivacyActivity} from uid 2000
+01-02 21:09:01.279 D/CoreBackPreview( 4527): Window{851922c u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3f33d56, mPriority=0}
+01-02 21:09:01.283 D/CoreBackPreview( 4527): Window{1f1fac4 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8fdd8e2, mPriority=0}
+01-02 21:09:01.520 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.PrivacyActivity: +276ms
+01-02 21:09:03.400 D/AndroidRuntime(11608): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:09:03.403 I/AndroidRuntime(11608): Using default boot image
+01-02 21:09:03.403 I/AndroidRuntime(11608): Leaving lock profiling enabled
+01-02 21:09:03.467 D/AndroidRuntime(11608): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:09:04.496 D/AndroidRuntime(11608): Shutting down VM
+01-02 21:09:05.341 D/CoreBackPreview( 4527): Window{851922c u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity}: Setting back callback null
+01-02 21:09:05.343 W/InputManager-JNI( 4527): Input channel object '851922c io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:05.424 D/CoreBackPreview( 4527): Window{1f1fac4 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity}: Setting back callback null
+01-02 21:09:05.425 W/InputManager-JNI( 4527): Input channel object '1f1fac4 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.PrivacyActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:05.435 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:06.289 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:06.346 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:06.407 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:07.801 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 11654
+01-02 21:09:07.801 I/ActivityManager( 4527): Killing 11398:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 11654
+01-02 21:09:07.802 I/ActivityManager( 4527): Killing 11426:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i4 (adj 0): isolated not needed
+01-02 21:09:07.802 W/ActivityTaskManager( 4527): Force removing ActivityRecord{d8075f0 u0 io.github.jorgepove.walkoftherings/.MainActivity} t11 f}}: app died, no saved state
+01-02 21:09:07.804 W/InputManager-JNI( 4527): Input channel object '9948c09 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:07.809 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:09:07.842 V/ActivityManager( 4527): Got obituary of 11398:io.github.jorgepove.walkoftherings
+01-02 21:09:07.885 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:07.924 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:07.937 I/ActivityManager( 4527): Start proc 11672:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:07.991 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:08.018 D/nativeloader(11672): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:08.019 D/nativeloader(11672): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:08.020 D/nativeloader(11672): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:08.026 V/GraphicsEnvironment(11672): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:09:08.027 V/GraphicsEnvironment(11672): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:09:08.095 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:08.352 I/cr_VariationsUtils(11672): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:09:08.384 I/ActivityManager( 4527): Start proc 11715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:08.424 W/chromium(11672): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:09:08.446 I/cr_WebViewApkApp(11715): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:09:08.454 E/chromium(11672): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:09:08.456 E/chromium(11672): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-02 21:09:08.456 E/chromium(11672): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 21:09:08.476 D/Capacitor(11672): Starting BridgeActivity
+01-02 21:09:08.529 D/CoreBackPreview( 4527): Window{2a2d3df u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3722f5, mPriority=0}
+01-02 21:09:08.707 I/WindowManager( 4527): Screen frozen for +846ms due to Window{2a2d3df u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:08.709 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +770ms
+01-02 21:09:08.761 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:14.011 D/ProfileInstaller(11672): Skipping profile installation for io.github.jorgepove.walkoftherings
+01-02 21:09:16.012 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 11810
+01-02 21:09:16.013 I/ActivityManager( 4527): Killing 11672:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 11810
+01-02 21:09:16.015 I/ActivityManager( 4527): Killing 11715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i5 (adj 0): isolated not needed
+01-02 21:09:16.015 W/ActivityTaskManager( 4527): Force removing ActivityRecord{1e84890 u0 io.github.jorgepove.walkoftherings/.MainActivity} t12 f}}: app died, no saved state
+01-02 21:09:16.018 W/InputManager-JNI( 4527): Input channel object '2a2d3df io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:16.035 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:09:16.067 V/ActivityManager( 4527): Got obituary of 11672:io.github.jorgepove.walkoftherings
+01-02 21:09:16.104 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:16.135 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:16.164 I/ActivityManager( 4527): Start proc 11827:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:16.207 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:16.302 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, true)
+01-02 21:09:16.337 D/nativeloader(11827): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:16.338 D/nativeloader(11827): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:16.338 D/nativeloader(11827): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:16.363 V/GraphicsEnvironment(11827): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:09:16.364 V/GraphicsEnvironment(11827): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:09:16.514 I/cr_VariationsUtils(11827): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:09:16.551 I/ActivityManager( 4527): Start proc 11867:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:16.579 W/chromium(11827): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:09:16.590 I/cr_WebViewApkApp(11867): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:09:16.607 E/chromium(11827): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:09:16.608 E/chromium(11827): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 21:09:16.608 E/chromium(11827): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 21:09:16.631 D/Capacitor(11827): Starting BridgeActivity
+01-02 21:09:16.667 D/CoreBackPreview( 4527): Window{b50d276 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@14964e4, mPriority=0}
+01-02 21:09:16.849 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +711ms
+01-02 21:09:16.858 I/WindowManager( 4527): Screen frozen for +775ms due to Window{b50d276 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:16.934 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:21.961 D/AndroidRuntime(11941): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 21:09:21.963 I/AndroidRuntime(11941): Using default boot image
+01-02 21:09:21.963 I/AndroidRuntime(11941): Leaving lock profiling enabled
+01-02 21:09:22.032 D/AndroidRuntime(11941): Calling main entry com.android.commands.uiautomator.Launcher
+01-02 21:09:22.444 D/ProfileInstaller(11827): Skipping profile installation for io.github.jorgepove.walkoftherings
+01-02 21:09:23.062 D/AndroidRuntime(11941): Shutting down VM
+01-02 21:09:24.035 I/ActivityTaskManager( 4527): START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} from uid 10125
+01-02 21:09:24.283 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8496cbb, mPriority=-1}
+01-02 21:09:24.283 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0675d8, mPriority=0}
+01-02 21:09:24.632 I/ActivityTaskManager( 4527): Displayed com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity: +536ms
+01-02 21:09:25.206 I/ActivityManager( 4527): Start proc 12016:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai0 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:25.231 I/cr_SplitCompatApp(12016): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 isIsolated=true
+01-02 21:09:25.237 I/ActivityManager( 4527): Start proc 12040:com.android.chrome:privileged_process0/u0a125 for service {com.android.chrome/org.chromium.content.app.PrivilegedProcessService0}
+01-02 21:09:25.292 E/cr_ChromiumAndroidLinker(12040): ReserveAddressWithHint: Address range starting at 0x73b59dd4a000 was not free to use
+01-02 21:09:25.313 E/cr_ChromiumAndroidLinker(12040): RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+01-02 21:09:25.313 E/cr_ChromiumAndroidLinker(12040): CompareRelroAndReplaceItBy: RELRO is not identical
+01-02 21:09:26.361 D/AppWidgetServiceImpl( 4527): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 21:09:26.361 D/AppWidgetServiceImpl( 4527): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 21:09:26.361 D/AppWidgetServiceImpl( 4527): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 21:09:28.822 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:28.931 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@abeb09d, mPriority=-1}
+01-02 21:09:28.945 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:29.172 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 12121
+01-02 21:09:29.173 I/ActivityManager( 4527): Killing 11827:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 12121
+01-02 21:09:29.174 I/ActivityManager( 4527): Killing 11867:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i6 (adj 0): isolated not needed
+01-02 21:09:29.178 W/ActivityTaskManager( 4527): Force removing ActivityRecord{28b9212 u0 io.github.jorgepove.walkoftherings/.MainActivity} t13 f}}: app died, no saved state
+01-02 21:09:29.180 W/InputManager-JNI( 4527): Input channel object 'b50d276 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:29.195 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:09:29.199 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ed35d27, mPriority=0}
+01-02 21:09:29.201 V/ActivityManager( 4527): Got obituary of 11827:io.github.jorgepove.walkoftherings
+01-02 21:09:29.304 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:29.349 D/CoreBackPreview( 4527): Window{a492ddf u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6960cf5, mPriority=0}
+01-02 21:09:29.351 I/ActivityManager( 4527): Start proc 12144:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:29.489 D/nativeloader(12144): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:29.489 D/nativeloader(12144): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:29.490 D/nativeloader(12144): Configuring classloader-namespace for other apk /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:29.506 V/GraphicsEnvironment(12144): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:09:29.507 V/GraphicsEnvironment(12144): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:09:29.682 I/cr_VariationsUtils(12144): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:09:29.702 I/ActivityManager( 4527): Start proc 12202:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:29.739 I/cr_WebViewApkApp(12202): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:09:29.739 W/chromium(12144): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:09:29.763 E/chromium(12144): [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+01-02 21:09:29.763 E/chromium(12144): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.jorgepove.walkoftherings/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 21:09:29.763 E/chromium(12144): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-02 21:09:29.763 E/chromium(12144): [ERROR:disk_cache.cc(205)] Unable to create cache
+01-02 21:09:29.784 D/Capacitor(12144): Starting BridgeActivity
+01-02 21:09:29.823 D/CoreBackPreview( 4527): Window{d847157 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a74cbf3, mPriority=0}
+01-02 21:09:29.983 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +676ms
+01-02 21:09:29.984 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c72a710, mPriority=-1}
+01-02 21:09:30.031 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:30.072 D/CoreBackPreview( 4527): Window{a492ddf u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:09:30.072 W/InputManager-JNI( 4527): Input channel object 'a492ddf Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:09:30.856 I/AndroidRuntime( 4810): VM exiting with result code 0, cleanup skipped.
+01-02 21:09:33.312 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=-1: installPackageLI
+01-02 21:09:33.312 I/PackageManager( 4527): Update package io.github.jorgepove.walkoftherings code path from /data/app/~~vRWT1ljN4eNZ7zOwuDcUJw==/io.github.jorgepove.walkoftherings-Lc34OTmGdleL884DEK2SHg== to /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==; Retain data and using new
+01-02 21:09:33.395 I/ActivityManager( 4527): Killing 12144:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to installPackageLI
+01-02 21:09:33.398 W/ziparchive( 4527): Unable to open '/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.dm': No such file or directory
+01-02 21:09:33.398 I/PackageDexOptimizer( 4527): Running dexopt (dexoptNeeded=1) on: /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk pkg=io.github.jorgepove.walkoftherings isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/oat classLoaderContext=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]}
+01-02 21:09:33.399 V/installd(  454): DexInv: --- BEGIN '/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk' ---
+01-02 21:09:33.399 V/installd(  454): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/oat/x86_64/base.odex
+01-02 21:09:33.411 I/WindowManager( 4527): WIN DEATH: Window{d847157 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:33.411 W/InputManager-JNI( 4527): Input channel object 'd847157 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:33.412 W/dex2oat64(12337): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:37 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+01-02 21:09:33.412 I/dex2oat64(12337): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA== --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+01-02 21:09:33.447 I/ActivityManager( 4527): Killing 12202:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i7 (adj 0): isolated not needed
+01-02 21:09:33.449 W/ActivityTaskManager( 4527): Force removing ActivityRecord{33e08e7 u0 io.github.jorgepove.walkoftherings/.MainActivity} t15 f}}: app died, no saved state
+01-02 21:09:33.466 V/ActivityManager( 4527): Got obituary of 12144:io.github.jorgepove.walkoftherings
+01-02 21:09:33.476 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d65bc4, mPriority=0}
+01-02 21:09:33.809 V/installd(  454): DexInv: --- END '/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk' (success) ---
+01-02 21:09:33.858 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: pkg removed
+01-02 21:09:33.897 I/SdkSandboxManager( 4527): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='io.github.jorgepove.walkoftherings'}
+01-02 21:09:33.897 I/SdkSandboxManager( 4527): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='io.github.jorgepove.walkoftherings'}
+01-02 21:09:33.921 I/Telecom ( 4527): CarModeTracker: Package io.github.jorgepove.walkoftherings is not tracked.: SSH.oR@AZo
+01-02 21:09:33.932 W/AlarmManager( 4527): Package io.github.jorgepove.walkoftherings, uid 10174 lost permission to set exact alarms!
+01-02 21:09:33.951 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:34.013 D/CoreBackPreview( 4527): Window{5b9704f u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a78ace5, mPriority=0}
+01-02 21:09:34.019 E/VerityUtils( 4527): Failed to measure fs-verity, errno 1: /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk
+01-02 21:09:34.096 I/ActivityManager( 4527): Start proc 12388:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:34.149 E/VerityUtils( 4527): Failed to measure fs-verity, errno 1: /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk
+01-02 21:09:34.188 I/ProximityAuth( 8873): [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.jorgepove.walkoftherings
+01-02 21:09:34.195 D/nativeloader(12388): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:34.196 D/nativeloader(12388): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:34.197 D/nativeloader(12388): Configuring classloader-namespace for other apk /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:34.223 W/SQLiteLog( 8999): (28) double-quoted string literal: "io.github.jorgepove.walkoftherings"
+01-02 21:09:34.225 V/GraphicsEnvironment(12388): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:09:34.228 V/GraphicsEnvironment(12388): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:09:34.248 I/FontLog ( 8873): Package io.github.jorgepove.walkoftherings has no metadata [CONTEXT service_id=132 ]
+01-02 21:09:34.400 I/cr_VariationsUtils(12388): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:09:34.486 I/ActivityManager( 4527): Start proc 12451:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:34.545 I/cr_WebViewApkApp(12451): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:09:34.547 W/chromium(12388): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:09:34.612 D/Capacitor(12388): Starting BridgeActivity
+01-02 21:09:34.654 D/CoreBackPreview( 4527): Window{bc0db35 u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b5de13b, mPriority=0}
+01-02 21:09:34.794 D/CarrierSvcBindHelper( 4887): onPackageUpdateFinished: io.github.jorgepove.walkoftherings
+01-02 21:09:34.795 D/CarrierSvcBindHelper( 4887): onPackageModified: io.github.jorgepove.walkoftherings
+01-02 21:09:34.934 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +981ms
+01-02 21:09:34.979 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3abaf9d, mPriority=-1}
+01-02 21:09:35.029 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:35.098 D/CoreBackPreview( 4527): Window{5b9704f u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback null
+01-02 21:09:35.098 W/InputManager-JNI( 4527): Input channel object '5b9704f Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:09:35.150 D/ImsResolver( 4887): maybeAddedImsService, packageName: io.github.jorgepove.walkoftherings
+01-02 21:09:38.731 I/ActivityManager( 4527): Force stopping io.github.jorgepove.walkoftherings appid=10174 user=0: from pid 12629
+01-02 21:09:38.732 I/ActivityManager( 4527): Killing 12388:io.github.jorgepove.walkoftherings/u0a174 (adj 0): stop io.github.jorgepove.walkoftherings due to from pid 12629
+01-02 21:09:38.733 I/ActivityManager( 4527): Killing 12451:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i8 (adj 0): isolated not needed
+01-02 21:09:38.733 W/ActivityTaskManager( 4527): Force removing ActivityRecord{c5495fe u0 io.github.jorgepove.walkoftherings/.MainActivity} t16 f}}: app died, no saved state
+01-02 21:09:38.744 W/InputManager-JNI( 4527): Input channel object 'bc0db35 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 21:09:38.764 D/CarrierSvcBindHelper( 4887): onHandleForceStop: [io.github.jorgepove.walkoftherings]
+01-02 21:09:38.780 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2961cb4, mPriority=0}
+01-02 21:09:38.788 I/ActivityTaskManager( 4527): START u0 {flg=0x10000000 cmp=io.github.jorgepove.walkoftherings/.MainActivity} from uid 2000
+01-02 21:09:38.793 D/CoreBackPreview( 4527): Window{1fa9f11 u0 Splash Screen io.github.jorgepove.walkoftherings}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2198e77, mPriority=0}
+01-02 21:09:38.794 V/ActivityManager( 4527): Got obituary of 12388:io.github.jorgepove.walkoftherings
+01-02 21:09:38.800 I/ActivityManager( 4527): Start proc 12638:io.github.jorgepove.walkoftherings/u0a174 for next-top-activity {io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}
+01-02 21:09:38.825 D/CoreBackPreview( 4527): Window{a7f159f u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e00c04e, mPriority=-1}
+01-02 21:09:38.859 D/nativeloader(12638): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:38.859 D/nativeloader(12638): Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:38.863 D/nativeloader(12638): Configuring classloader-namespace for other apk /data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~wctZo4JEQ7M2XuxfJFHkUg==/io.github.jorgepove.walkoftherings-pVovPMKX7PfbP7xCIhERSA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jorgepove.walkoftherings
+01-02 21:09:38.867 V/GraphicsEnvironment(12638): ANGLE Developer option for 'io.github.jorgepove.walkoftherings' set to: 'default'
+01-02 21:09:38.867 V/GraphicsEnvironment(12638): ANGLE GameManagerService for io.github.jorgepove.walkoftherings: false
+01-02 21:09:38.944 I/cr_VariationsUtils(12638): Failed reading seed file "/data/user/0/io.github.jorgepove.walkoftherings/app_webview/variations_seed_new"
+01-02 21:09:38.978 I/ActivityManager( 4527): Start proc 12666:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {io.github.jorgepove.walkoftherings/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 21:09:39.007 W/chromium(12638): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 21:09:39.020 I/cr_WebViewApkApp(12666): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 21:09:39.028 E/chromium(12638): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:09:39.029 E/chromium(12638): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-02 21:09:39.076 D/Capacitor(12638): Starting BridgeActivity
+01-02 21:09:39.181 D/CoreBackPreview( 4527): Window{a899c1f u0 io.github.jorgepove.walkoftherings/io.github.jorgepove.walkoftherings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b5db3b, mPriority=0}
+01-02 21:09:39.426 I/ActivityTaskManager( 4527): Displayed io.github.jorgepove.walkoftherings/.MainActivity: +615ms
+01-02 21:09:39.470 I/GoogleInputMethodService( 5350): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.jorgepove.walkoftherings fieldId=2131230928 fieldName=null extras=null}, false)
+01-02 21:09:39.619 W/InputManager-JNI( 4527): Input channel object '1fa9f11 Splash Screen io.github.jorgepove.walkoftherings (client)' was disposed without first being removed with the input manager!
+01-02 21:09:44.387 D/ProfileInstaller(12638): Installing profile for io.github.jorgepove.walkoftherings
