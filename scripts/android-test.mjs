@@ -177,11 +177,24 @@ class Page {
       spot = await this.run(find);
     }
     if (!spot || spot.disabled) throw new Error(`no se puede tocar «${name}»; se lee: ${(await this.text()).replace(/\s*\n\s*/g, ' | ')}`);
-    await sleep(350);
-    const at = await this.run(find);
+    // Las hojas salen desde abajo: se espera a que el botón esté quieto.
+    for (let i = 0, last; i < 10 && last !== spot.y; i += 1) {
+      last = spot.y;
+      await sleep(350);
+      spot = (await this.run(find)) ?? spot;
+    }
     this.#corner ??= nodes().find((n) => n.type === 'android.webkit.WebView') ?? null;
-    press({ x: Math.round(at.x + (this.#corner?.x1 ?? 0)), y: Math.round(at.y + (this.#corner?.y1 ?? 0)) }, hold);
-    await sleep(700);
+    const at = { x: Math.round(spot.x + (this.#corner?.x1 ?? 0)), y: Math.round(spot.y + (this.#corner?.y1 ?? 0)) };
+    // Cuando el emulador se atasca, un toque corto puede contar como largo y la página no lo recibe.
+    for (let i = 0; i < 3; i += 1) {
+      if (i) log(`      El toque en «${name}» no ha llegado; se repite.`);
+      await this.run(`window.touched = false; addEventListener('click', () => { window.touched = true; }, { capture: true, once: true })`);
+      press(at, hold);
+      await sleep(700);
+      // Si el toque ha abierto otra app, puede que la página ya no conteste.
+      const touched = await Promise.race([this.run('window.touched').catch(() => true), sleep(3000).then(() => true)]);
+      if (hold || touched !== false) return;
+    }
   }
 
   go(route) {
@@ -238,6 +251,7 @@ async function step(name, work) {
       log('El emulador se ha caído.');
       process.exit(2);
     }
+    log(`      Delante está ${ask('dumpsys activity activities | grep -i resumedActivity').match(/u0 (\S+)/)?.[1] ?? 'nada'}.`);
     try {
       shot('fallo');
       // El paso siguiente empieza con la app recién abierta.
@@ -296,6 +310,19 @@ for (let i = 0, calm = 0; i < 150 && calm < 5; i += 1) {
 // El paisaje cambia con la hora: unas pruebas son de día y otras de noche, se lancen cuando se lancen.
 const shift = ((Number(hour) - new Date().getUTCHours() + 36) % 24) - 12;
 shell(`cmd alarm set-timezone Etc/GMT${shift > 0 ? '-' : '+'}${Math.abs(shift)}`);
+
+// Recién arrancado, Android sigue preparando cosas por detrás y todo va a tirones. Se espera a que se calme.
+const ticks = () => ask('head -1 /proc/stat').split(/\s+/).slice(1, 9).map(Number);
+async function idle() {
+  const before = ticks();
+  await sleep(2000);
+  const spent = ticks().map((n, i) => n - before[i]);
+  return (spent[3] + spent[4]) / spent.reduce((a, b) => a + b);
+}
+ask('logcat -G 16M');
+const arrived = Date.now();
+for (let calm = 0; calm < 3 && Date.now() - arrived < 120_000; ) calm = (await idle()) > 0.6 ? calm + 1 : 0;
+log(`El emulador se ha calmado en ${Math.round((Date.now() - arrived) / 1000)} s`);
 
 const sdk = Number(shell('getprop ro.build.version.sdk'));
 const hasHealth = sdk >= 34;
@@ -680,13 +707,18 @@ await step('Ritmo del dibujo', async () => {
   })()`);
 });
 
+// Android cierra sin avisar una app que tarda más de cinco segundos en responder a un toque. También cuenta.
 await step('Ningún cierre inesperado', () => {
-  const crashes = shell('logcat -b crash -d').split('\n').filter((line) => line.includes(APP));
+  const mine = (line) => line.includes(APP) && !line.includes(DEV);
+  const crashes = shell('logcat -b crash -d').split('\n').filter(mine);
+  const stuck = ask('logcat -b main,system -d -v time | grep -A 6 "ANR in"').split('\n');
+  if (stuck.some(mine)) writeFileSync(join(out, 'parada.txt'), ask('dumpsys dropbox --print data_app_anr'));
   check(!crashes.length, crashes.slice(0, 5).join('\n'));
+  check(!stuck.some(mine), stuck.slice(0, 7).join('\n'));
 });
 
 log(`Errores de la página: ${page.problems.length ? `\n${page.problems.join('\n')}` : 'ninguno'}`);
-writeFileSync(join(out, 'registro.txt'), shell(`logcat -d -v time | grep -iE "AndroidRuntime|FATAL|ANR in|${APP}|Capacitor|chromium" | tail -400 || true`));
+writeFileSync(join(out, 'registro.txt'), shell(`logcat -d -v time | grep -iE "AndroidRuntime|FATAL|ANR in|${APP}|Capacitor|chromium" | tail -8000 || true`));
 const failed = results.filter((ok) => !ok).length;
 log(`${results.length - failed} de ${results.length} pasos bien`);
 // La conexión con la página sigue abierta y el programa no terminaría solo.
